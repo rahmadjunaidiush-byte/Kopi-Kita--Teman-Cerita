@@ -1,0 +1,482 @@
+const menuItems = [
+  {
+    id: "caramel-latte",
+    name: "Caramel Latte",
+    category: "coffee",
+    categoryLabel: "LATTE",
+    badge: "Favorit",
+    price: 20000,
+    unit: "gelas",
+    description: "Espresso lembut berpadu susu segar dan sirup karamel hangat dengan rasa manis yang seimbang.",
+    image: "../assets/images/Kopi Kita Caramel Latte Delight.png",
+    featured: true
+  },
+  {
+    id: "mocha",
+    name: "Mocha",
+    category: "coffee",
+    categoryLabel: "CHOCOLATE COFFEE",
+    badge: "Manis & kaya",
+    price: 20000,
+    unit: "gelas",
+    description: "Harmoni espresso pekat dan cokelat klasik dengan krim lembut di atasnya, pas untuk pencinta rasa kaya.",
+    image: "../assets/images/Kopi Kita Mocha.png",
+    featured: true
+  },
+  {
+    id: "americano",
+    name: "Americano",
+    category: "coffee",
+    categoryLabel: "KOPI HITAM",
+    badge: "Kopi hitam",
+    price: 19000,
+    unit: "gelas",
+    description: "Seduhan espresso murni yang bersih dan tegas, menonjolkan aroma biji kopi panggang tanpa tambahan gula.",
+    image: "../assets/images/Americano.png",
+    featured: true
+  },
+  {
+    id: "cappuccino",
+    name: "Cappuccino",
+    category: "coffee",
+    categoryLabel: "MILK COFFEE",
+    badge: "Klasik",
+    price: 18000,
+    unit: "gelas",
+    description: "Keseimbangan klasik antara espresso berkarakter, susu hangat, dan microfoam tebal bertabur cokelat.",
+    image: "../assets/images/Cappucino.jpeg",
+    featured: false
+  },
+  {
+    id: "taro-latte",
+    name: "Taro Latte",
+    category: "non-coffee",
+    categoryLabel: "TARO LATTE",
+    badge: "Non-kopi",
+    price: 20000,
+    unit: "gelas",
+    description: "Rasa talas lembut dengan tekstur creamy dan manis ringan, menyegarkan untuk dinikmati kapan saja.",
+    image: "../assets/images/Taro Latte.jpeg",
+    featured: false
+  },
+  {
+    id: "matcha-latte",
+    name: "Matcha Latte",
+    category: "non-coffee",
+    categoryLabel: "MATCHA",
+    badge: "Non-kopi",
+    price: 22000,
+    unit: "gelas",
+    description: "Bubuk matcha pilihan dengan aroma teh hijau khas yang earthy, berpadu susu dingin yang halus.",
+    image: "../assets/images/Matcha.jpeg",
+    featured: false
+  },
+  {
+    id: "pandan-latte",
+    name: "Pandan Latte",
+    category: "non-coffee",
+    categoryLabel: "SIGNATURE NON-COFFEE",
+    badge: "Baru",
+    price: 20000,
+    unit: "gelas",
+    description: "Wangi pandan alami berpadu susu creamy yang ringan, menghadirkan sensasi manis tropis yang menenangkan.",
+    image: "../assets/images/pandan-latte.jpg",
+    featured: false
+  },
+  {
+    id: "milk-oreo",
+    name: "Milk Oreo",
+    category: "non-coffee",
+    categoryLabel: "CREAMY MILK",
+    badge: "Baru",
+    price: 20000,
+    unit: "gelas",
+    description: "Susu dingin segar dengan remahan biskuit Oreo melimpah, renyah dan manis di setiap tegukan.",
+    image: "../assets/images/milk-oreo.jpg",
+    featured: false
+  },
+  {
+    id: "red-velvet",
+    name: "Red Velvet",
+    category: "non-coffee",
+    categoryLabel: "VELVET SERIES",
+    badge: "Baru",
+    price: 20000,
+    unit: "gelas",
+    description: "Perpaduan cokelat ringan dan sentuhan vanila lembut dengan warna merah elegan yang memikat.",
+    image: "../assets/images/red-velvet.jpg",
+    featured: false
+  },
+  {
+    id: "roti-bakar-cokelat-keju",
+    name: "Roti Bakar Cokelat Keju",
+    category: "snack",
+    categoryLabel: "MAKANAN",
+    badge: "Camilan",
+    price: 10000,
+    unit: "porsi",
+    description: "Roti panggang renyah di luar dan empuk di dalam, dilumuri saus cokelat manis serta parutan keju gurih.",
+    image: "../assets/images/roti-bakar-cokelat-keju.jpeg",
+    featured: false
+  },
+  {
+    id: "kentang-goreng",
+    name: "Kentang Goreng",
+    category: "snack",
+    categoryLabel: "MAKANAN",
+    badge: "Camilan",
+    price: 10000,
+    unit: "porsi",
+    description: "Potongan kentang goreng keemasan yang garing di luar dan lembut di dalam, lengkap dengan saus cocol.",
+    image: "../assets/images/kentang-goreng.jpeg",
+    featured: false
+  },
+  {
+    id: "donat-cokelat",
+    name: "Donat Cokelat",
+    category: "dessert",
+    categoryLabel: "DESSERT",
+    badge: "Camilan manis",
+    price: 10000,
+    unit: "porsi",
+    description: "Donat klasik bertekstur empuk dengan lapisan glasir cokelat pekat, teman serasi untuk kopi hitam.",
+    image: "../assets/images/donat-cokelat.jpeg",
+    featured: false
+  }
+];
+
+const itemMap = Object.fromEntries(menuItems.map((item) => [item.id, item]));
+const storageKey = "kopi-kita-cart";
+const cart = loadMenuCart();
+
+const featuredGrid = document.getElementById("featured-products");
+const productGrid = document.getElementById("menu-product-grid");
+const emptyState = document.getElementById("menu-empty-state");
+const catalogCount = document.getElementById("catalog-count");
+const showMoreBtn = document.getElementById("show-more");
+const filterButtons = [...document.querySelectorAll(".menu-filter")];
+
+const cartDrawer = document.getElementById("menu-cart-drawer");
+const cartBackdrop = document.getElementById("menu-cart-backdrop");
+const cartItemsEl = document.getElementById("menu-cart-items");
+const cartEmptyEl = document.getElementById("menu-cart-empty");
+const cartTotalEl = document.getElementById("menu-cart-total");
+const checkoutEl = document.getElementById("menu-checkout");
+const drawerCountEl = document.getElementById("drawer-item-count");
+const cartCountEl = document.querySelector(".menu-cart-count");
+const cartTriggerEl = document.querySelector(".menu-cart-trigger");
+const toastEl = document.getElementById("menu-toast");
+
+let activeCategory = "all";
+let expanded = false;
+let toastTimer;
+
+function loadMenuCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+    return Object.fromEntries(
+      Object.entries(raw)
+        .filter(([id, qty]) => itemMap[id] && Number.isInteger(qty) && qty > 0)
+        .map(([id, qty]) => [id, Math.min(qty, 99)])
+    );
+  } catch {
+    return {};
+  }
+}
+
+function saveMenuCart() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(cart));
+  } catch {
+    showMenuToast("Keranjang gagal disimpan di perangkat ini.");
+  }
+}
+
+function formatRupiah(amount) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(amount);
+}
+
+function showMenuToast(message) {
+  if (!toastEl) return;
+  window.clearTimeout(toastTimer);
+  toastEl.textContent = message;
+  toastEl.classList.add("is-visible");
+  toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+}
+
+function renderFeatured() {
+  if (!featuredGrid) return;
+  const featured = menuItems.filter((item) => item.featured).slice(0, 3);
+  featuredGrid.innerHTML = featured.map((item) => `
+    <article class="featured-card">
+      <div class="featured-photo">
+        <img src="${item.image}" alt="${item.name}" loading="lazy">
+      </div>
+      <div class="featured-info">
+        <div>
+          <p class="menu-eyebrow">${item.categoryLabel}</p>
+          <h2>${item.name}</h2>
+          <p>${item.description}</p>
+        </div>
+        <div class="featured-bottom">
+          <strong>${formatRupiah(item.price)}</strong>
+          <button class="featured-order" type="button" data-add="${item.id}">+ Keranjang</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderCatalog() {
+  if (!productGrid) return;
+  const filtered = activeCategory === "all"
+    ? menuItems
+    : menuItems.filter((item) => item.category === activeCategory);
+
+  const visibleLimit = 8;
+  const visibleItems = expanded ? filtered : filtered.slice(0, visibleLimit);
+
+  if (catalogCount) {
+    catalogCount.textContent = `Menampilkan ${visibleItems.length} dari ${filtered.length} menu`;
+  }
+
+  if (emptyState) {
+    emptyState.hidden = filtered.length > 0;
+  }
+
+  productGrid.innerHTML = visibleItems.map((item) => `
+    <article class="menu-product-card" data-id="${item.id}">
+      <button class="menu-product-photo" type="button" aria-label="Foto ${item.name}">
+        <img src="${item.image}" alt="${item.name}" loading="lazy">
+        <span class="menu-product-badge">${item.badge}</span>
+      </button>
+      <div class="menu-product-info">
+        <p class="menu-product-category">${item.categoryLabel}</p>
+        <div class="menu-product-title-row">
+          <h3>${item.name}</h3>
+          <span class="menu-product-price">${formatRupiah(item.price)}</span>
+        </div>
+        <p class="menu-product-description">${item.description}</p>
+        <div class="menu-product-actions">
+          <button class="menu-quick-order" type="button" data-add="${item.id}">Pesan Sekarang →</button>
+          <button class="menu-add-button" type="button" data-add="${item.id}" aria-label="Tambah ${item.name} ke keranjang">
+            <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true">
+              <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="19" r="1.3" fill="currentColor"/>
+              <circle cx="18" cy="19" r="1.3" fill="currentColor"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  if (showMoreBtn) {
+    const hasMore = filtered.length > visibleLimit;
+    showMoreBtn.hidden = !hasMore;
+    showMoreBtn.setAttribute("aria-expanded", String(expanded));
+    showMoreBtn.innerHTML = expanded
+      ? 'Tampilkan Lebih Sedikit <span aria-hidden="true">↑</span>'
+      : 'Lihat Menu Lainnya <span aria-hidden="true">↓</span>';
+  }
+}
+
+function createCheckoutUrl(entries, totalPrice) {
+  const lines = entries.map(([id, qty]) => {
+    const item = itemMap[id];
+    return `- ${item.name} x${qty} — ${formatRupiah(item.price * qty)}`;
+  });
+  const message = [
+    "Halo Kopi Kita! Saya ingin memesan:",
+    "",
+    ...lines,
+    "",
+    `Total: ${formatRupiah(totalPrice)}`,
+    "Mohon info ketersediaan dan biaya pengantaran. Terima kasih!"
+  ].join("\n");
+  return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
+}
+
+function renderMenuCart() {
+  const entries = Object.entries(cart);
+  const totalItems = entries.reduce((sum, [, qty]) => sum + qty, 0);
+  const totalPrice = entries.reduce((sum, [id, qty]) => sum + itemMap[id].price * qty, 0);
+
+  if (cartCountEl) cartCountEl.textContent = String(totalItems);
+  if (cartTriggerEl) cartTriggerEl.setAttribute("aria-label", `Buka keranjang, ${totalItems} produk`);
+  if (drawerCountEl) drawerCountEl.textContent = `${totalItems} item`;
+  if (cartTotalEl) cartTotalEl.textContent = formatRupiah(totalPrice);
+  if (cartEmptyEl) cartEmptyEl.hidden = entries.length > 0;
+  if (cartItemsEl) {
+    cartItemsEl.hidden = entries.length === 0;
+    cartItemsEl.innerHTML = entries.map(([id, qty]) => {
+      const item = itemMap[id];
+      return `
+        <article class="menu-cart-line">
+          <img class="menu-cart-thumb" src="${item.image}" alt="${item.name}" loading="lazy">
+          <div class="menu-cart-line-content">
+            <div class="menu-cart-line-top">
+              <div>
+                <h3>${item.name}</h3>
+                <p>${formatRupiah(item.price)} / ${item.unit}</p>
+              </div>
+              <strong class="menu-cart-line-total">${formatRupiah(item.price * qty)}</strong>
+            </div>
+            <div class="menu-cart-line-bottom">
+              <div class="menu-quantity-control">
+                <button type="button" data-cart-action="decrease" data-id="${id}" aria-label="Kurangi ${item.name}">−</button>
+                <span>${qty}</span>
+                <button type="button" data-cart-action="increase" data-id="${id}" aria-label="Tambah ${item.name}">+</button>
+              </div>
+              <button class="menu-remove-item" type="button" data-cart-action="remove" data-id="${id}">Hapus</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join("");
+  }
+
+  if (checkoutEl) {
+    checkoutEl.classList.toggle("is-disabled", entries.length === 0);
+    checkoutEl.setAttribute("aria-disabled", String(entries.length === 0));
+    checkoutEl.href = entries.length ? createCheckoutUrl(entries, totalPrice) : "#";
+  }
+}
+
+function addItemToCart(id) {
+  if (!itemMap[id]) return;
+  cart[id] = Math.min((cart[id] || 0) + 1, 99);
+  saveMenuCart();
+  renderMenuCart();
+  const card = productGrid?.querySelector(`.menu-product-card[data-id="${id}"]`);
+  if (card) {
+    card.classList.remove("is-added");
+    requestAnimationFrame(() => card.classList.add("is-added"));
+  }
+  showMenuToast(`${itemMap[id].name} ditambahkan ke keranjang!`);
+}
+
+function openMenuCart() {
+  if (!cartDrawer || !cartBackdrop) return;
+  cartDrawer.classList.add("is-open");
+  cartDrawer.setAttribute("aria-hidden", "false");
+  cartBackdrop.hidden = false;
+  requestAnimationFrame(() => cartBackdrop.classList.add("is-visible"));
+  document.body.classList.add("menu-drawer-open");
+}
+
+function closeMenuCart() {
+  if (!cartDrawer || !cartBackdrop) return;
+  cartDrawer.classList.remove("is-open");
+  cartDrawer.setAttribute("aria-hidden", "true");
+  cartBackdrop.classList.remove("is-visible");
+  document.body.classList.remove("menu-drawer-open");
+  window.setTimeout(() => {
+    if (!cartDrawer.classList.contains("is-open")) cartBackdrop.hidden = true;
+  }, 260);
+}
+
+function initPageTransitions() {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const markReady = () => {
+    document.body.classList.remove("page-leaving");
+    document.body.classList.add("page-ready");
+  };
+  requestAnimationFrame(markReady);
+  window.addEventListener("pageshow", markReady);
+  if (prefersReducedMotion) return;
+
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a[href]");
+    if (!link) return;
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (link.target === "_blank" || link.hasAttribute("download")) return;
+    const rawHref = link.getAttribute("href") || "";
+    if (!rawHref || rawHref.startsWith("#")) return;
+    let targetUrl;
+    try {
+      targetUrl = new URL(link.href, window.location.href);
+    } catch {
+      return;
+    }
+    if (targetUrl.origin !== window.location.origin) return;
+    if (targetUrl.pathname === window.location.pathname && targetUrl.hash) return;
+    event.preventDefault();
+    document.body.classList.add("page-leaving");
+    window.setTimeout(() => {
+      window.location.href = targetUrl.href;
+    }, 200);
+  });
+}
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    activeCategory = btn.dataset.category || "all";
+    expanded = false;
+    filterButtons.forEach((other) => {
+      const isActive = other === btn;
+      other.classList.toggle("is-active", isActive);
+      other.setAttribute("aria-pressed", String(isActive));
+    });
+    renderCatalog();
+  });
+});
+
+if (showMoreBtn) {
+  showMoreBtn.addEventListener("click", () => {
+    expanded = !expanded;
+    renderCatalog();
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const addTarget = event.target.closest("[data-add]");
+  if (addTarget) addItemToCart(addTarget.dataset.add);
+
+  const actionTarget = event.target.closest("[data-cart-action]");
+  if (actionTarget) {
+    const { cartAction, id } = actionTarget.dataset;
+    if (!itemMap[id]) return;
+    if (cartAction === "increase") cart[id] = Math.min((cart[id] || 0) + 1, 99);
+    if (cartAction === "decrease") {
+      if (cart[id] > 1) cart[id] -= 1;
+      else delete cart[id];
+    }
+    if (cartAction === "remove") delete cart[id];
+    saveMenuCart();
+    renderMenuCart();
+  }
+
+  if (event.target.closest(".menu-cart-trigger")) openMenuCart();
+  if (event.target.closest(".menu-drawer-close") || event.target === cartBackdrop || event.target.closest(".menu-continue")) {
+    closeMenuCart();
+  }
+
+  if (event.target.closest(".menu-toggle")) {
+    const toggle = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".main-nav");
+    if (toggle && nav) {
+      const isOpen = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", isOpen);
+      toggle.classList.toggle("is-open", isOpen);
+      toggle.setAttribute("aria-expanded", String(isOpen));
+    }
+  }
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") closeMenuCart();
+});
+
+const yearEl = document.getElementById("menu-year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+initPageTransitions();
+renderFeatured();
+renderCatalog();
+renderMenuCart();

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#38251C">
+  <title>Pesan &amp; Reservasi — Kopi Kita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+</head>
+<body class="rsvp-page">
+  <header class="site-header page-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Kopi Kita, ke beranda">
+        <span class="brand-mark" aria-hidden="true">K<span>K</span></span>
+        <span class="brand-copy"><strong>Kopi Kita</strong><small>Teman Cerita</small></span>
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-label="Buka navigasi" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link" href="../index.html">Beranda</a>
+        <a class="nav-link" href="menu.html">Menu</a>
+        <a class="nav-link is-active" href="rsvp.html" aria-current="page">Pesan</a>
+        <a class="nav-link" href="space.html">Ruang</a>
+        <a class="nav-link" href="about.html">Tentang Kami</a>
+        <a class="nav-link" href="../index.html#promo">Promo</a>
+        <a class="nav-link" href="#kontak">Kontak</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-trigger button button-gold" type="button" aria-label="Buka keranjang, 0 produk">
+          Keranjang <span class="cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <p class="eyebrow">Pesan &amp; Reservasi</p>
+        <h1>Buat waktumu <em>lebih nikmat.</em></h1>
+        <p>Pesan kopi pilihanmu lebih dulu atau reservasi meja hangat untuk berkumpul bersama teman di Kopi Kita.</p>
+        <a class="button button-gold" href="menu.html">Jelajahi Semua Menu <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="rsvp-grid">
+        <div class="rsvp-summary-panel reveal">
+          <p class="eyebrow">Konfirmasi Cepat</p>
+          <h2>Siapkan mejamu sebelum tiba</h2>
+          <p>Isi detail singkat di samping, lalu kirim langsung ke WhatsApp barista kami agar pesanan atau meja favoritmu siap saat kamu datang.</p>
+          <div class="rsvp-highlights">
+            <span>✦ Buka setiap hari · 15.00 — 23.00 WIB</span>
+            <span>✦ Buleleng, Bali · Tersedia area indoor &amp; meja cerita</span>
+            <span>✦ Potongan khusus pengunjung baru di kasir kedai</span>
+          </div>
+        </div>
+
+        <form class="rsvp-form reveal" id="rsvp-form">
+          <div class="rsvp-form-row">
+            <div class="rsvp-field">
+              <label for="rsvp-name">Nama Kamu</label>
+              <input id="rsvp-name" type="text" placeholder="Contoh: Raka" required>
+            </div>
+            <div class="rsvp-field">
+              <label for="rsvp-type">Keperluan</label>
+              <select id="rsvp-type">
+                <option value="Pesan Minuman">Pesan Minuman</option>
+                <option value="Reservasi Meja">Reservasi Meja</option>
+                <option value="Pesan &amp; Reservasi">Pesan &amp; Reservasi Meja</option>
+              </select>
+            </div>
+          </div>
+          <div class="rsvp-form-row">
+            <div class="rsvp-field">
+              <label for="rsvp-time">Perkiraan Jam</label>
+              <input id="rsvp-time" type="text" value="19.00 WIB" required>
+            </div>
+            <div class="rsvp-field">
+              <label for="rsvp-guests">Jumlah Tamu / Gelas</label>
+              <input id="rsvp-guests" type="text" value="2 orang">
+            </div>
+          </div>
+          <div class="rsvp-field">
+            <label for="rsvp-note">Catatan Menu / Tempat</label>
+            <textarea id="rsvp-note" rows="3" placeholder="Contoh: 1 Caramel Latte less sugar, 1 Americano, meja sudut tenang"></textarea>
+          </div>
+          <button class="button button-dark" type="submit">Kirim via WhatsApp <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page-section soft">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Favorit hari ini</p>
+        <h2>Pilih yang paling <em>kamu rindukan</em></h2>
+        <p>Tambahkan langsung ke keranjang atau pesan cepat lewat WhatsApp.</p>
+      </div>
+      <div class="product-grid">
+        <article class="product-card reveal" data-product-card>
+          <button class="product-image image-zoom" type="button" aria-label="Perbesar foto Caramel Latte">
+            <img src="../assets/images/Kopi Kita Caramel Latte Delight.png" alt="Caramel Latte Kopi Kita dengan karamel dan krim" loading="lazy">
+          </button>
+          <div class="product-info">
+            <p class="product-category">LATTE</p>
+            <h3>Caramel Latte</h3>
+            <p>Lembut dan manis seimbang.</p>
+            <div class="product-bottom">
+              <strong>Rp20.000</strong>
+              <button class="add-to-cart" type="button" data-id="caramel-latte" aria-label="Tambah Caramel Latte ke keranjang" style="display:grid">
+                <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.3" fill="currentColor"/><circle cx="18" cy="19" r="1.3" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card reveal" data-product-card>
+          <button class="product-image image-zoom" type="button" aria-label="Perbesar foto Mocha">
+            <img src="../assets/images/Kopi Kita Mocha.png" alt="Mocha" loading="lazy">
+          </button>
+          <div class="product-info">
+            <p class="product-category">CHOCOLATE COFFEE</p>
+            <h3>Mocha</h3>
+            <p>Espresso dan cokelat kaya rasa.</p>
+            <div class="product-bottom">
+              <strong>Rp20.000</strong>
+              <button class="add-to-cart" type="button" data-id="mocha" aria-label="Tambah Mocha ke keranjang" style="display:grid">
+                <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.3" fill="currentColor"/><circle cx="18" cy="19" r="1.3" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="product-card reveal" data-product-card>
+          <button class="product-image image-zoom" type="button" aria-label="Perbesar foto Matcha Latte">
+            <img src="../assets/images/Matcha.jpeg" alt="Matcha Latte" loading="lazy">
+          </button>
+          <div class="product-info">
+            <p class="product-category">MATCHA</p>
+            <h3>Matcha Latte</h3>
+            <p>Segar dan menenangkan.</p>
+            <div class="product-bottom">
+              <strong>Rp22.000</strong>
+              <button class="add-to-cart" type="button" data-id="matcha-latte" aria-label="Tambah Matcha Latte ke keranjang" style="display:grid">
+                <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true"><path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="19" r="1.3" fill="currentColor"/><circle cx="18" cy="19" r="1.3" fill="currentColor"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="kontak">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand brand-light" href="../index.html"><span class="brand-mark" aria-hidden="true">K<span>K</span></span><span class="brand-copy"><strong>Kopi Kita</strong><small>Teman Cerita</small></span></a><p>Tempat cerita di setiap gelas. Nikmati kopi, suasana hangat, dan waktu yang lebih berarti.</p></div>
+      <div class="footer-column"><h3>Jam Buka</h3><p>Setiap hari<br><strong>15.00–23.00 WIB</strong></p></div>
+      <div class="footer-column"><h3>Jelajahi</h3><a href="../index.html">Beranda</a><a href="menu.html">Semua Menu</a><a href="space.html">Ruang</a><a href="about.html">Tentang Kami</a></div>
+      <div class="footer-column footer-location"><h3>Hubungi &amp; Lokasi</h3><p>Buleleng, Bali · Perlu konfirmasi cepat atau pesanan rombongan? Chat kami di WhatsApp.</p><a class="button button-footer" href="https://maps.google.com/?q=Kedai+Kopi+Kita" target="_blank" rel="noopener noreferrer">Cari di Google Maps <span aria-hidden="true">↗</span></a><a class="footer-wa" href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">Chat WhatsApp: +62 895-2790-7852</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="current-year">2026</span> Kopi Kita. Teman cerita, setiap hari.</span><a href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">WhatsApp +62 895-2790-7852</a></div>
+  </footer>
+
+  <div class="drawer-backdrop" hidden></div>
+  <aside class="cart-drawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="drawer-header"><div class="drawer-heading"><p class="eyebrow">Racikan pilihanmu</p><div class="drawer-title-row"><h2>Keranjang</h2><span class="drawer-count">0 item</span></div><p class="drawer-intro">Kopi enak, cerita hangat. Semua pilihanmu ada di sini.</p></div><button class="drawer-close icon-button" type="button" aria-label="Tutup keranjang">×</button></div>
+    <div class="cart-items" aria-live="polite"></div>
+    <div class="cart-empty"><span class="empty-cup" aria-hidden="true">☕</span><h3>Belum ada pesanan</h3><p>Pilih kopi atau camilan favoritmu untuk menemani ceritamu.</p><a class="button button-dark" href="menu.html">Jelajahi Menu <span aria-hidden="true">→</span></a></div>
+    <div class="cart-summary"><div class="summary-heading"><strong>Ringkasan pesanan</strong><span>Harga dalam Rupiah</span></div><div class="summary-row"><span>Subtotal</span><strong class="cart-total">Rp0</strong></div><p class="summary-note">Biaya pengantaran akan dikonfirmasi melalui WhatsApp.</p><a class="button button-gold checkout-button" href="#" target="_blank" rel="noopener noreferrer"><span>Checkout via WhatsApp</span><span aria-hidden="true">↗</span></a><p class="secure-note"><span aria-hidden="true">✦</span> Pesanan dikirim langsung ke Kopi Kita</p></div>
+  </aside>
+  <div class="toast" role="status" aria-live="polite"></div>
+  <div class="image-lightbox" aria-hidden="true"><button class="lightbox-close" type="button" aria-label="Tutup gambar">×</button><img src="" alt=""></div>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ee">
+  <meta name="description" content="Jelajahi menu Kopi Kita: kopi, minuman non-kopi, dan camilan untuk menemani setiap cerita.">
+  <title>Menu — Kopi Kita Teman Cerita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="menu.css">
+  <script src="menu.js" defer></script>
+</head>
+<body class="menu-page">
+  <header class="site-header page-header menu-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Kopi Kita, ke beranda">
+        <span class="brand-mark" aria-hidden="true">K<span>K</span></span>
+        <span class="brand-copy"><strong>Kopi Kita</strong><small>Teman Cerita</small></span>
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-label="Buka navigasi" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link" href="../index.html">Beranda</a>
+        <a class="nav-link is-active" href="menu.html" aria-current="page">Menu</a>
+        <a class="nav-link" href="rsvp.html">Pesan</a>
+        <a class="nav-link" href="space.html">Ruang</a>
+        <a class="nav-link" href="about.html">Tentang Kami</a>
+        <a class="nav-link" href="../index.html#promo">Promo</a>
+        <a class="nav-link" href="../index.html#kontak">Kontak</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button button-dark menu-cart-trigger" type="button" aria-label="Buka keranjang, 0 produk">
+          Keranjang <span class="menu-cart-count" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="menu-hero" aria-labelledby="menu-hero-title">
+      <div class="menu-hero-bg" aria-hidden="true"></div>
+      <div class="menu-hero-main menu-container">
+        <div class="menu-hero-copy">
+          <p class="menu-eyebrow">Menu Kopi Kita · Dibuat dengan hati</p>
+          <h1 id="menu-hero-title">Secangkir kopi<br>untuk <em>setiap cerita.</em></h1>
+          <p>Nikmati racikan favorit, minuman segar, dan camilan hangat untuk menemani harimu.</p>
+          <a class="menu-button menu-button-light" href="#daftar-menu">Jelajahi menu <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="menu-hours-note">
+          <span class="menu-eyebrow">Buka setiap hari</span>
+          <strong>15.00 — 23.00 WIB</strong>
+          <span>Buleleng, Bali</span>
+        </div>
+      </div>
+      <div class="featured-wrap menu-container">
+        <div class="featured-heading">
+          <p class="menu-eyebrow">Paling disukai</p>
+          <span>Teman cerita pilihan barista</span>
+        </div>
+        <div class="featured-products" id="featured-products" aria-label="Tiga menu favorit"></div>
+      </div>
+    </section>
+
+    <section class="menu-catalog" id="daftar-menu" aria-labelledby="catalog-title">
+      <div class="menu-container">
+        <div class="catalog-heading">
+          <div>
+            <p class="menu-eyebrow menu-eyebrow-dark">Dari bar kami</p>
+            <h2 id="catalog-title">Pilih <em>favoritmu.</em></h2>
+            <p>Racikan yang pas untuk jeda singkat maupun cerita panjang.</p>
+          </div>
+          <span class="catalog-count" id="catalog-count" aria-live="polite"></span>
+        </div>
+
+        <div class="menu-filters" role="group" aria-label="Filter kategori menu">
+          <button class="menu-filter is-active" type="button" data-category="all" aria-pressed="true">Semua Menu</button>
+          <button class="menu-filter" type="button" data-category="coffee" aria-pressed="false">Coffee</button>
+          <button class="menu-filter" type="button" data-category="non-coffee" aria-pressed="false">Non Coffee</button>
+          <button class="menu-filter" type="button" data-category="tea" aria-pressed="false">Tea</button>
+          <button class="menu-filter" type="button" data-category="snack" aria-pressed="false">Snack</button>
+          <button class="menu-filter" type="button" data-category="dessert" aria-pressed="false">Dessert</button>
+        </div>
+
+        <div class="menu-product-grid" id="menu-product-grid" aria-live="polite"></div>
+        <div class="menu-empty-state" id="menu-empty-state" hidden>
+          <span aria-hidden="true">☕</span>
+          <h3>Menu ini sedang kami siapkan.</h3>
+          <p>Hubungi kami untuk menanyakan pilihan minuman yang tersedia hari ini.</p>
+          <a class="menu-text-link" href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">Tanya melalui WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="show-more-wrap">
+          <button class="menu-button menu-button-outline" id="show-more" type="button" aria-expanded="false">
+            Lihat Menu Lainnya <span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-promo">
+      <div class="menu-container">
+        <div class="menu-promo-panel">
+          <div class="menu-promo-photo" role="img" aria-label="Suasana hangat di kedai Kopi Kita"></div>
+          <div class="menu-promo-copy">
+            <p class="menu-eyebrow">Pesan Lebih Praktis</p>
+            <h2>Duduk santai,<br><em>biar kami yang seduh.</em></h2>
+            <p>Kunjungi kedai bersama kawan atau titip pesan lewat WhatsApp agar minumanmu siap saat kamu tiba.</p>
+            <a class="menu-button menu-button-light" href="rsvp.html">Pesan sekarang <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="menu-footer">
+    <div class="menu-container menu-footer-main">
+      <div class="menu-footer-brand">
+        <a class="brand brand-light" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">K<span>K</span></span>
+          <span class="brand-copy"><strong>Kopi Kita</strong><small>Teman Cerita</small></span>
+        </a>
+        <p>Kopi Kita Teman Cerita.<br>Secangkir hangat untuk setiap kisah.</p>
+      </div>
+      <div class="menu-footer-column">
+        <h2>Jam Operasional</h2>
+        <p>Setiap hari<br><strong>15.00 — 23.00 WIB</strong></p>
+      </div>
+      <div class="menu-footer-column">
+        <h2>Jelajahi</h2>
+        <a href="../index.html">Beranda</a>
+        <a href="menu.html">Menu</a>
+        <a href="rsvp.html">Reservasi</a>
+        <a href="about.html">Tentang Kami</a>
+      </div>
+      <div class="menu-footer-column">
+        <h2>Temukan Kami</h2>
+        <p>Buleleng, Bali</p>
+        <a href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">WhatsApp · +62 895-2790-7852 ↗</a>
+        <a href="https://maps.google.com/?q=Kedai+Kopi+Kita" target="_blank" rel="noopener noreferrer">Lokasi Google Maps ↗</a>
+      </div>
+    </div>
+    <div class="menu-container menu-footer-bottom">
+      <span>© <span id="menu-year"></span> Kopi Kita. Teman cerita, setiap hari.</span>
+      <span>Dibuat untuk momen yang berarti.</span>
+    </div>
+  </footer>
+
+  <div class="menu-cart-backdrop" id="menu-cart-backdrop" hidden></div>
+  <aside class="menu-cart-drawer" id="menu-cart-drawer" aria-label="Keranjang belanja" aria-hidden="true">
+    <div class="menu-drawer-header">
+      <div>
+        <p class="menu-eyebrow">Pilihanmu hari ini</p>
+        <div class="menu-drawer-title"><h2>Keranjang</h2><span id="drawer-item-count">0 item</span></div>
+        <p>Atur pesananmu sebelum dikirim ke WhatsApp.</p>
+      </div>
+      <button class="menu-drawer-close" type="button" aria-label="Tutup keranjang">×</button>
+    </div>
+    <div class="menu-cart-items" id="menu-cart-items" aria-live="polite"></div>
+    <div class="menu-cart-empty" id="menu-cart-empty">
+      <span aria-hidden="true">☕</span>
+      <h3>Keranjangmu masih kosong</h3>
+      <p>Pilih minuman atau camilan untuk memulai pesanan.</p>
+      <button class="menu-button menu-button-dark menu-continue" type="button">Lihat Menu</button>
+    </div>
+    <div class="menu-cart-summary">
+      <div><span>Total pesanan</span><strong id="menu-cart-total">Rp0</strong></div>
+      <p>Detail pesanan akan dikirim melalui WhatsApp.</p>
+      <a class="menu-button menu-checkout is-disabled" id="menu-checkout" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Checkout via WhatsApp <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+  <div class="menu-toast" id="menu-toast" role="status" aria-live="polite"></div>
+</body>
+</html>
