@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#38251C">
-  <meta name="description" content="Kopi Kita — Teman Cerita. Pengalaman kedai kopi modern yang hangat dengan racikan kopi pilihan dan suasana nyaman di Buleleng, Bali.">
+  <meta name="description" content="Kopi Kita — Teman Cerita. Pengalaman kedai kopi modern yang hangat dengan racikan kopi pilihan dan suasana nyaman di Sukoharjo.">
   <title>Kopi Kita — Teman Cerita</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="3d-hero.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body class="home-page">
   <div class="page-loader" aria-hidden="true">
     <div class="loader-crest">
-      <span class="loader-monogram">K<span>K</span></span>
+      <svg class="loader-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+        <path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/>
+        <path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
       <span class="loader-line"></span>
       <small>Kopi Kita · Teman Cerita</small>
     </div>
@@ -27,93 +27,111 @@
   <header class="site-header site-header--cinematic" id="top">
     <div class="header-inner">
       <a class="brand brand--cinematic" href="#beranda" aria-label="Kopi Kita, ke beranda">
-        <span class="brand-text-script">Kopi Kita</span>
-        <svg class="brand-heart-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" stroke="#6E1313" stroke-width="2" fill="none" />
+        <svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
         </svg>
+        <span class="brand-text-script">Kopi Kita</span>
       </a>
       <button class="menu-toggle icon-button" type="button" aria-label="Buka navigasi" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a class="nav-link is-active" href="#beranda">Beranda</a>
-        <a class="nav-link" href="pages/menu.html">Menu <span class="nav-chevron" aria-hidden="true">▾</span></a>
-        <a class="nav-link" href="#jam-operasional">Outlet</a>
+        <a class="nav-link is-active" href="#beranda" aria-current="page">Beranda</a>
+        <a class="nav-link" href="pages/menu.html">Menu</a>
+        <a class="nav-link" href="pages/rsvp.html">Pesan</a>
+        <a class="nav-link" href="pages/space.html">Ruang</a>
         <a class="nav-link" href="pages/about.html">Tentang Kami</a>
         <a class="nav-link" href="#promo">Promo</a>
         <a class="nav-link" href="#kontak">Kontak</a>
       </nav>
       <div class="header-actions">
-        <a class="button button-header-outlet" href="#jam-operasional">
-          <span class="btn-pin-icon" aria-hidden="true">📍</span>
-          <span>Cari Outlet</span>
-          <span aria-hidden="true">→</span>
-        </a>
+        <button class="header-icon-button search-toggle" type="button" aria-label="Buka pencarian" aria-expanded="false" aria-controls="header-search-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+        </button>
         <button class="button-header-cart cart-trigger" type="button" aria-label="Buka keranjang">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="21" r="1"></circle>
             <circle cx="20" cy="21" r="1"></circle>
             <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
           </svg>
+          <span>Keranjang</span>
           <span class="cart-count" aria-live="polite">0</span>
         </button>
       </div>
     </div>
+    <form class="header-search-panel" id="header-search-panel" role="search" hidden>
+      <label class="sr-only" for="homepage-search">Cari menu Kopi Kita</label>
+      <input id="homepage-search" type="search" placeholder="Cari kopi atau camilan..." autocomplete="off">
+      <button type="submit" aria-label="Cari menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
+      </button>
+    </form>
   </header>
 
   <main>
-    <!-- CINEMATIC COFFEE HERO SECTION (1:1 Exact Match with Reference Design) -->
     <section class="hero-cinematic" id="beranda" aria-labelledby="hero-title">
-      <!-- High-res concept backdrop matching reference lighting, silk drapery, and composition -->
-      <div class="hero-cinematic-bg">
-        <img class="hero-cinematic-img" src="assets/images/reference-target.jpg"
-          alt="Kopi Kita Teman Cerita Setiap Tegukan" loading="eager">
+      <div class="hero-cinematic-bg" aria-hidden="true"></div>
+      <div class="hero-cinematic-overlay" aria-hidden="true"></div>
+      <div class="hero-product-visual" aria-hidden="true">
+        <img src="assets/images/Kopi Kita Caramel Latte Delight.png" alt="" fetchpriority="high">
       </div>
 
-      <!-- Live Interactive Three.js 3D Canvas Layer over the Cup Area -->
-      <div id="hero-3d-canvas-container" class="hero-3d-canvas-wrap" aria-label="Interaksi 3D Gelas Kopi Kopi Kita"></div>
-
-      <h1 id="hero-title" class="sr-only">Kopi Kita — Teman Cerita, Setiap Tegukan.</h1>
-
-      <!-- Clickable Interactive Controls & Hitboxes exactly matching reference buttons -->
-      <div class="hero-cinematic-controls">
-        <!-- Interactive CTA Buttons over the image buttons -->
-        <div class="hero-cta-group">
-          <a class="hero-cta-btn hero-cta-menu" href="#menu" aria-label="Jelajahi Menu Kopi Kita"></a>
-          <a class="hero-cta-btn hero-cta-outlet" href="#jam-operasional" aria-label="Temukan Outlet Kopi Kita"></a>
-        </div>
-
-        <!-- 3D Rotation Hint on Top Right -->
-        <div class="hero-rotate-pill" aria-hidden="true">
-          <span class="pill-spin-icon">↺</span>
-          <span>Putar 360° dengan mouse / touch</span>
-        </div>
-
-        <!-- Variant Switcher Nav on Bottom Right -->
-        <div class="hero-variant-nav" aria-label="Ganti varian produk">
-          <button class="exact-nav-arrow exact-nav-prev" id="variant-prev" type="button" aria-label="Varian sebelumnya">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="exact-nav-dots" aria-label="Pilihan varian">
-            <button class="exact-dot is-active" type="button" aria-label="Kopi Susu"></button>
-            <button class="exact-dot" type="button" aria-label="Caramel Coffee"></button>
-            <button class="exact-dot" type="button" aria-label="Aren Coffee"></button>
+      <div class="hero-cinematic-inner">
+        <div class="hero-content">
+          <p class="hero-kicker"><span aria-hidden="true"></span> Selamat Datang di Kopi Kita</p>
+          <h1 id="hero-title">Kopi Kita,<br><em>Teman Cerita.</em></h1>
+          <p class="hero-description">Setiap cangkir memiliki cerita, setiap tegukan menghadirkan kehangatan.</p>
+          <div class="hero-actions">
+            <a class="button hero-primary-btn" href="#menu">
+              <span class="hero-btn-icon" aria-hidden="true">☕</span>
+              <span>Jelajahi Menu</span>
+              <span class="hero-btn-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="button hero-secondary-btn" href="pages/menu.html">
+              <span class="hero-btn-icon hero-btn-icon--cart" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="21" r="1"></circle>
+                  <circle cx="20" cy="21" r="1"></circle>
+                  <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+              </span>
+              <span>Pesan Sekarang</span>
+              <span class="hero-btn-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
-          <button class="exact-nav-arrow exact-nav-next" id="variant-next" type="button" aria-label="Varian berikutnya">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
         </div>
       </div>
+
+      <a class="hero-scroll-cue" href="#menu" aria-label="Lihat menu Kopi Kita">
+        <span>Jelajahi</span>
+        <i aria-hidden="true"></i>
+      </a>
     </section>
 
     <div class="essence-strip" aria-label="Keunggulan Kopi Kita">
       <div class="essence-track">
         <span><i aria-hidden="true">✦</i> Racikan Segar Saat Dipesan</span>
-        <span><i aria-hidden="true">✦</i> 6 Minuman &amp; 3 Camilan Pilihan</span>
+        <span><i aria-hidden="true">✦</i> 13 Minuman &amp; 8 Camilan Pilihan</span>
         <span><i aria-hidden="true">✦</i> Suasana Hangat 15.00–23.00 WIB</span>
-        <span><i aria-hidden="true">✦</i> Buleleng, Bali</span>
+        <span><i aria-hidden="true">✦</i> Sukoharjo</span>
       </div>
     </div>
+
+    <section class="home-video-section" aria-label="Video promosi Kopi Kita">
+      <div class="home-video-frame">
+        <video controls autoplay muted loop playsinline preload="metadata" aria-label="Video Kopi Kita Teman Cerita">
+          <source src="assets/videos/kopi-kita-promo.mp4" type="video/mp4">
+          Browser Anda tidak mendukung pemutaran video.
+        </video>
+      </div>
+    </section>
 
     <section class="menu-section section-pad" id="menu" aria-labelledby="menu-title">
       <div class="section-heading reveal">
@@ -204,7 +222,7 @@
 
             <article class="product-card reveal" data-product-card data-index="3">
               <button class="product-image product-image--contain image-zoom" type="button" aria-label="Perbesar foto Cappuccino">
-                <img src="assets/images/Cappucino.jpeg" alt="Cappuccino dengan foam susu dan latte art" loading="lazy">
+                <img src="assets/images/cappuccino-latte-art.png" alt="Cappuccino Kopi Kita dengan latte art daun" loading="lazy">
                 <span class="product-tag">Klasik</span>
               </button>
               <div class="product-info">
@@ -318,19 +336,8 @@
           </div>
         </div>
 
-        <div class="carousel-nav">
-          <button class="carousel-arrow carousel-prev" type="button" aria-label="Menu sebelumnya">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="carousel-indicators">
-            <div class="carousel-dots" aria-label="Posisi slide menu favorit"></div>
-            <span class="carousel-counter" aria-live="polite">01 / 09</span>
-          </div>
-          <button class="carousel-arrow carousel-next" type="button" aria-label="Menu berikutnya">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
       </div>
+      <p class="product-search-status" role="status" aria-live="polite" hidden></p>
     </section>
 
     <section class="promo-section section-pad" id="promo" aria-labelledby="promo-title">
@@ -401,7 +408,7 @@
         <p>Datanglah bersama teman, keluarga, pasangan, atau nikmati waktu sendiri sambil bersantai di tengah suasana yang nyaman.</p>
         <div class="hours-card">
           <div><span>Setiap hari</span><strong>15.00 — 23.00 WIB</strong></div>
-          <a class="text-link" href="https://maps.google.com/?q=Kedai+Kopi+Kita" target="_blank" rel="noopener noreferrer">Temukan kedai kami <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://maps.google.com/?q=Kedai+Kopi+Kita+Sukoharjo" target="_blank" rel="noopener noreferrer">Temukan kedai kami <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <div class="hours-media reveal">
@@ -488,8 +495,11 @@
     <div class="footer-main">
       <div class="footer-brand">
         <a class="brand brand-light" href="#beranda">
-          <span class="brand-mark" aria-hidden="true">K<span>K</span></span>
-          <span class="brand-copy"><strong>Kopi Kita</strong><small>Teman Cerita</small></span>
+          <svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+            <path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text-script">Kopi Kita</span>
         </a>
         <p>Tempat cerita di setiap gelas. Nikmati kopi, suasana hangat, dan waktu yang lebih berarti.</p>
       </div>
@@ -509,8 +519,8 @@
       </div>
       <div class="footer-column footer-location">
         <h3>Temukan Kami</h3>
-        <p>Buleleng, Bali<br>Temukan lokasi Kopi Kita di Google Maps.</p>
-        <a class="button button-footer" href="https://maps.google.com/?q=Kedai+Kopi+Kita" target="_blank" rel="noopener noreferrer">Cari di Google Maps <span aria-hidden="true">↗</span></a>
+        <p>Sukoharjo<br>Temukan lokasi Kopi Kita di Google Maps.</p>
+        <a class="button button-footer" href="https://maps.google.com/?q=Kedai+Kopi+Kita+Sukoharjo" target="_blank" rel="noopener noreferrer">Cari di Google Maps <span aria-hidden="true">↗</span></a>
         <a class="footer-wa" href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">WhatsApp: +62 895-2790-7852</a>
       </div>
     </div>

@@ -2,7 +2,7 @@ const products = {
   "caramel-latte": { name: "Caramel Latte", price: 20000, image: "assets/images/Kopi Kita Caramel Latte Delight.png" },
   mocha: { name: "Mocha", price: 20000, image: "assets/images/Kopi Kita Mocha.png" },
   americano: { name: "Americano", price: 19000, image: "assets/images/Americano.png" },
-  cappuccino: { name: "Cappuccino", price: 18000, image: "assets/images/Cappucino.jpeg" },
+  cappuccino: { name: "Cappuccino", price: 18000, image: "assets/images/cappuccino-latte-art.png" },
   "taro-latte": { name: "Taro Latte", price: 20000, image: "assets/images/Taro Latte.jpeg" },
   "matcha-latte": { name: "Matcha Latte", price: 22000, image: "assets/images/Matcha.jpeg" },
   "roti-bakar-cokelat-keju": { name: "Roti Bakar Cokelat Keju", price: 10000, image: "assets/images/roti-bakar-cokelat-keju.jpeg", unit: "porsi" },
@@ -288,6 +288,11 @@ document.addEventListener("keydown", (event) => {
     if (cartDrawer && cartDrawer.classList.contains("is-open")) closeCart();
     if (lightbox && lightbox.classList.contains("is-open")) closeLightbox();
     closeMobileNav();
+    if (searchPanel && searchToggle && !searchPanel.hidden) {
+      searchPanel.hidden = true;
+      searchToggle.setAttribute("aria-expanded", "false");
+      searchToggle.setAttribute("aria-label", "Buka pencarian");
+    }
   }
 });
 
@@ -323,6 +328,98 @@ const header = document.querySelector(".site-header");
 if (header) {
   window.addEventListener("scroll", () => header.classList.toggle("is-scrolled", window.scrollY > 8), { passive: true });
 }
+
+const hero = document.querySelector(".hero-cinematic");
+const heroBackground = document.querySelector(".hero-cinematic-bg");
+if (hero && heroBackground && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let pointerX = 0;
+  let pointerY = 0;
+  let scrollOffset = 0;
+  let parallaxFrame = 0;
+
+  const renderHeroParallax = () => {
+    const y = Math.min(scrollOffset * 0.08, 28);
+    heroBackground.style.transform = `translate3d(${pointerX}px, ${pointerY + y}px, 0) scale(1.035)`;
+    parallaxFrame = 0;
+  };
+
+  hero.addEventListener("pointermove", (event) => {
+    const rect = hero.getBoundingClientRect();
+    pointerX = ((event.clientX - rect.left) / rect.width - 0.5) * -10;
+    pointerY = ((event.clientY - rect.top) / rect.height - 0.5) * -7;
+    if (!parallaxFrame) parallaxFrame = requestAnimationFrame(renderHeroParallax);
+  });
+
+  hero.addEventListener("pointerleave", () => {
+    pointerX = 0;
+    pointerY = 0;
+    if (!parallaxFrame) parallaxFrame = requestAnimationFrame(renderHeroParallax);
+  });
+
+  window.addEventListener("scroll", () => {
+    scrollOffset = Math.max(0, window.scrollY);
+    if (!parallaxFrame) parallaxFrame = requestAnimationFrame(renderHeroParallax);
+  }, { passive: true });
+}
+
+const searchPanel = document.querySelector("#header-search-panel");
+const searchToggle = document.querySelector(".search-toggle");
+const searchInput = document.querySelector("#homepage-search");
+const searchStatus = document.querySelector(".product-search-status");
+const searchableProducts = [...document.querySelectorAll(".favorite-carousel [data-product-card]")];
+
+function filterHomepageProducts(query) {
+  if (!searchableProducts.length) return 0;
+  const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("id");
+  const term = normalize(query.trim());
+  const matches = searchableProducts.filter((card) => normalize(card.textContent).includes(term));
+
+  searchableProducts.forEach((card) => {
+    card.hidden = term.length > 0 && !matches.includes(card);
+    if (!card.hidden) card.classList.add("is-visible");
+  });
+
+  const carousel = document.querySelector(".favorite-carousel");
+  if (carousel) carousel.classList.toggle("is-searching", term.length > 0);
+
+  if (searchStatus) {
+    searchStatus.hidden = term.length === 0;
+    searchStatus.textContent = matches.length
+      ? `${matches.length} menu ditemukan untuk “${query.trim()}”.`
+      : `Belum ada menu yang cocok dengan “${query.trim()}”. Coba kata kunci lain.`;
+  }
+  return matches.length;
+}
+
+if (searchPanel && searchToggle && searchInput) {
+  searchToggle.addEventListener("click", () => {
+    const shouldOpen = searchPanel.hidden;
+    searchPanel.hidden = !shouldOpen;
+    searchToggle.setAttribute("aria-expanded", String(shouldOpen));
+    searchToggle.setAttribute("aria-label", shouldOpen ? "Tutup pencarian" : "Buka pencarian");
+    if (shouldOpen) requestAnimationFrame(() => searchInput.focus());
+    else {
+      searchInput.value = "";
+      filterHomepageProducts("");
+    }
+  });
+
+  searchInput.addEventListener("input", () => filterHomepageProducts(searchInput.value));
+  searchPanel.addEventListener("submit", (event) => {
+    event.preventDefault();
+    filterHomepageProducts(searchInput.value);
+    document.querySelector("#menu")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!searchPanel.hidden && !searchPanel.contains(event.target) && !searchToggle.contains(event.target)) {
+      searchPanel.hidden = true;
+      searchToggle.setAttribute("aria-expanded", "false");
+      searchToggle.setAttribute("aria-label", "Buka pencarian");
+    }
+  });
+}
+
 const currentYear = document.querySelector("#current-year");
 if (currentYear) currentYear.textContent = new Date().getFullYear();
 
@@ -409,17 +506,8 @@ function initGlassy3DCarousel() {
   const cards = [...track.querySelectorAll(".product-card")];
   if (!cards.length) return;
 
-  const prevButton = favoriteWrap.querySelector(".carousel-prev");
-  const nextButton = favoriteWrap.querySelector(".carousel-next");
-  const dotsWrap = favoriteWrap.querySelector(".carousel-dots");
-  const counterEl = favoriteWrap.querySelector(".carousel-counter");
-
   let activeIndex = 0;
   let suppressClickUntil = 0;
-
-  function pad(num) {
-    return String(num).padStart(2, "0");
-  }
 
   function getCircularOffset(index) {
     const total = cards.length;
@@ -493,17 +581,6 @@ function initGlassy3DCarousel() {
       }
     });
 
-    if (dotsWrap) {
-      dotsWrap.querySelectorAll(".carousel-dot").forEach((dot, index) => {
-        const isActive = index === activeIndex;
-        dot.classList.toggle("is-active", isActive);
-        dot.setAttribute("aria-pressed", String(isActive));
-      });
-    }
-
-    if (counterEl) {
-      counterEl.textContent = `${pad(activeIndex + 1)} / ${pad(cards.length)}`;
-    }
   }
 
   function goTo(index) {
@@ -512,28 +589,9 @@ function initGlassy3DCarousel() {
     updateCarousel();
   }
 
-  if (dotsWrap) {
-    dotsWrap.innerHTML = "";
-    cards.forEach((_, index) => {
-      const dot = document.createElement("button");
-      dot.type = "button";
-      dot.className = "carousel-dot";
-      dot.setAttribute("aria-label", `Tampilkan menu ${index + 1}`);
-      dot.addEventListener("click", () => goTo(index));
-      dotsWrap.append(dot);
-    });
-  }
-
-  if (prevButton) prevButton.addEventListener("click", () => goTo(activeIndex - 1));
-  if (nextButton) nextButton.addEventListener("click", () => goTo(activeIndex + 1));
-
   cards.forEach((card, index) => {
     card.addEventListener("click", (event) => {
-      if (Date.now() < suppressClickUntil) {
-        event.preventDefault();
-        event.stopPropagation();
-        return;
-      }
+      if (favoriteWrap.classList.contains("is-searching")) return;
       if (index !== activeIndex) {
         event.preventDefault();
         event.stopPropagation();
@@ -542,31 +600,118 @@ function initGlassy3DCarousel() {
     });
   });
 
-  let dragStartX = 0;
-  let dragStartY = 0;
-  let isPointerDown = false;
+  let pointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let dragOffset = 0;
+  let isDragging = false;
+  let dragTarget = null;
+  let suppressClickTarget = null;
+
+  function clearDrag() {
+    favoriteWrap.classList.remove("is-dragging");
+    track.style.setProperty("--drag-offset", "0px");
+    pointerId = null;
+    dragOffset = 0;
+    isDragging = false;
+    dragTarget = null;
+  }
+
+  function getSnapThreshold() {
+    const cardWidth = cards[activeIndex].getBoundingClientRect().width;
+    return Math.max(42, cardWidth * getSpacing().step1 / 200);
+  }
 
   track.addEventListener("pointerdown", (event) => {
-    if (event.button !== 0 && event.pointerType === "mouse") return;
-    isPointerDown = true;
-    dragStartX = event.clientX;
-    dragStartY = event.clientY;
-  });
+    if (favoriteWrap.classList.contains("is-searching")) return;
+    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
 
-  track.addEventListener("pointerup", (event) => {
-    if (!isPointerDown) return;
-    isPointerDown = false;
-    const dx = event.clientX - dragStartX;
-    const dy = event.clientY - dragStartY;
-    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy)) {
-      suppressClickUntil = Date.now() + 180;
-      goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+    suppressClickUntil = 0;
+    suppressClickTarget = null;
+    pointerId = event.pointerId;
+    startX = event.clientX;
+    startY = event.clientY;
+    dragOffset = 0;
+    isDragging = false;
+
+    dragTarget = event.target instanceof Element ? event.target : track;
+    if (dragTarget.setPointerCapture) {
+      dragTarget.setPointerCapture(event.pointerId);
     }
   });
 
-  track.addEventListener("pointercancel", () => {
-    isPointerDown = false;
+  track.addEventListener("pointermove", (event) => {
+    if (event.pointerId !== pointerId) return;
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+
+    if (!isDragging) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+      if (Math.abs(dy) >= Math.abs(dx)) {
+        pointerId = null;
+        dragTarget = null;
+        return;
+      }
+      isDragging = true;
+      favoriteWrap.classList.add("is-dragging");
+    }
+
+    dragOffset = Math.max(-track.clientWidth, Math.min(track.clientWidth, dx));
+    track.style.setProperty("--drag-offset", `${dragOffset}px`);
+    event.preventDefault();
   });
+
+  track.addEventListener("pointerup", (event) => {
+    if (event.pointerId !== pointerId) return;
+
+    const dx = event.clientX - startX;
+    const dy = event.clientY - startY;
+    if (!isDragging && Math.max(Math.abs(dx), Math.abs(dy)) >= 8 && Math.abs(dx) > Math.abs(dy)) {
+      isDragging = true;
+      favoriteWrap.classList.add("is-dragging");
+    }
+
+    if (isDragging) {
+      dragOffset = Math.max(-track.clientWidth, Math.min(track.clientWidth, dx));
+      track.style.setProperty("--drag-offset", `${dragOffset}px`);
+      suppressClickUntil = Date.now() + 400;
+      suppressClickTarget = dragTarget;
+      const snap = Math.abs(dragOffset) >= getSnapThreshold();
+      favoriteWrap.classList.remove("is-dragging");
+      if (snap) goTo(activeIndex + (dragOffset < 0 ? 1 : -1));
+      track.style.setProperty("--drag-offset", "0px");
+    }
+
+    pointerId = null;
+    dragOffset = 0;
+    isDragging = false;
+  });
+
+  function cancelDrag(event) {
+    if (event.pointerId !== pointerId) return;
+    clearDrag();
+  }
+
+  track.addEventListener("pointercancel", cancelDrag);
+  track.addEventListener("lostpointercapture", cancelDrag);
+
+  track.addEventListener("click", (event) => {
+    const clickTarget = event.target instanceof Element ? event.target : null;
+    if (
+      Date.now() >= suppressClickUntil
+      || !suppressClickTarget
+      || !clickTarget
+      || (
+        !event.composedPath().includes(suppressClickTarget)
+        && !clickTarget.contains(suppressClickTarget)
+        && !suppressClickTarget.contains(clickTarget)
+      )
+    ) return;
+    suppressClickUntil = 0;
+    suppressClickTarget = null;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
 
   favoriteWrap.addEventListener("keydown", (event) => {
     if (event.key === "ArrowLeft") {

@@ -8,7 +8,7 @@
   <title>Menu — Kopi Kita Teman Cerita</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="menu.css">
   <script src="menu.js" defer></script>
@@ -17,8 +17,11 @@
   <header class="site-header page-header menu-header">
     <div class="header-inner">
       <a class="brand" href="../index.html" aria-label="Kopi Kita, ke beranda">
-        <span class="brand-mark" aria-hidden="true">K<span>K</span></span>
-        <span class="brand-copy"><strong>Kopi Kita</strong><small>Teman Cerita</small></span>
+        <svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text-script">Kopi Kita</span>
       </a>
       <button class="menu-toggle icon-button" type="button" aria-label="Buka navigasi" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -34,6 +37,11 @@
       </nav>
       <div class="header-actions">
         <button class="button button-dark menu-cart-trigger" type="button" aria-label="Buka keranjang, 0 produk">
+          <svg viewBox="0 0 24 24" fill="none" width="17" height="17" aria-hidden="true">
+            <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="10" cy="19" r="1.3" fill="currentColor"/>
+            <circle cx="18" cy="19" r="1.3" fill="currentColor"/>
+          </svg>
           Keranjang <span class="menu-cart-count" aria-live="polite">0</span>
         </button>
       </div>
@@ -45,23 +53,32 @@
       <div class="menu-hero-bg" aria-hidden="true"></div>
       <div class="menu-hero-main menu-container">
         <div class="menu-hero-copy">
-          <p class="menu-eyebrow">Menu Kopi Kita · Dibuat dengan hati</p>
-          <h1 id="menu-hero-title">Secangkir kopi<br>untuk <em>setiap cerita.</em></h1>
-          <p>Nikmati racikan favorit, minuman segar, dan camilan hangat untuk menemani harimu.</p>
+          <p class="menu-eyebrow">Dari bar kami</p>
+          <h1 id="menu-hero-title">Pilihan <em>Menu</em></h1>
+          <p>Racikan yang pas untuk jeda singkat maupun cerita panjang.</p>
           <a class="menu-button menu-button-light" href="#daftar-menu">Jelajahi menu <span aria-hidden="true">↓</span></a>
+          <div class="menu-hours-note">
+            <span class="menu-eyebrow">Buka setiap hari</span>
+            <strong>15.00 — 23.00 WIB</strong>
+            <span>Sukoharjo</span>
+          </div>
         </div>
-        <div class="menu-hours-note">
-          <span class="menu-eyebrow">Buka setiap hari</span>
-          <strong>15.00 — 23.00 WIB</strong>
-          <span>Buleleng, Bali</span>
-        </div>
-      </div>
-      <div class="featured-wrap menu-container">
-        <div class="featured-heading">
-          <p class="menu-eyebrow">Paling disukai</p>
-          <span>Teman cerita pilihan barista</span>
-        </div>
-        <div class="featured-products" id="featured-products" aria-label="Tiga menu favorit"></div>
+        <figure class="menu-hero-product">
+          <img src="../assets/images/Kopi Kita Caramel Latte Delight.png" alt="Caramel Latte racikan Kopi Kita">
+          <span class="menu-hero-product-tag">Menu Favorit</span>
+          <figcaption>
+            <span>Racikan khas Kopi Kita</span>
+            <strong>Caramel Latte</strong>
+            <button type="button" data-add="caramel-latte">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="10" cy="19" r="1.3" fill="currentColor"/>
+                <circle cx="18" cy="19" r="1.3" fill="currentColor"/>
+              </svg>
+              <span>Tambah ke keranjang</span>
+            </button>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -69,19 +86,18 @@
       <div class="menu-container">
         <div class="catalog-heading">
           <div>
-            <p class="menu-eyebrow menu-eyebrow-dark">Dari bar kami</p>
-            <h2 id="catalog-title">Pilih <em>favoritmu.</em></h2>
-            <p>Racikan yang pas untuk jeda singkat maupun cerita panjang.</p>
+            <p class="menu-eyebrow menu-eyebrow-dark">Koleksi Kopi Kita</p>
+            <h2 id="catalog-title">Temukan <em>favoritmu.</em></h2>
           </div>
           <span class="catalog-count" id="catalog-count" aria-live="polite"></span>
         </div>
 
         <div class="menu-filters" role="group" aria-label="Filter kategori menu">
           <button class="menu-filter is-active" type="button" data-category="all" aria-pressed="true">Semua Menu</button>
-          <button class="menu-filter" type="button" data-category="coffee" aria-pressed="false">Coffee</button>
-          <button class="menu-filter" type="button" data-category="non-coffee" aria-pressed="false">Non Coffee</button>
-          <button class="menu-filter" type="button" data-category="tea" aria-pressed="false">Tea</button>
-          <button class="menu-filter" type="button" data-category="snack" aria-pressed="false">Snack</button>
+          <button class="menu-filter" type="button" data-category="coffee" aria-pressed="false">Kopi</button>
+          <button class="menu-filter" type="button" data-category="non-coffee" aria-pressed="false">Non-Kopi</button>
+          <button class="menu-filter" type="button" data-category="tea" aria-pressed="false">Teh</button>
+          <button class="menu-filter" type="button" data-category="snack" aria-pressed="false">Camilan</button>
           <button class="menu-filter" type="button" data-category="dessert" aria-pressed="false">Dessert</button>
         </div>
 
@@ -119,8 +135,11 @@
     <div class="menu-container menu-footer-main">
       <div class="menu-footer-brand">
         <a class="brand brand-light" href="../index.html">
-          <span class="brand-mark" aria-hidden="true">K<span>K</span></span>
-          <span class="brand-copy"><strong>Kopi Kita</strong><small>Teman Cerita</small></span>
+          <svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+            <path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/>
+            <path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+          <span class="brand-text-script">Kopi Kita</span>
         </a>
         <p>Kopi Kita Teman Cerita.<br>Secangkir hangat untuk setiap kisah.</p>
       </div>
@@ -137,9 +156,9 @@
       </div>
       <div class="menu-footer-column">
         <h2>Temukan Kami</h2>
-        <p>Buleleng, Bali</p>
+        <p>Sukoharjo</p>
         <a href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">WhatsApp · +62 895-2790-7852 ↗</a>
-        <a href="https://maps.google.com/?q=Kedai+Kopi+Kita" target="_blank" rel="noopener noreferrer">Lokasi Google Maps ↗</a>
+        <a href="https://maps.google.com/?q=Kedai+Kopi+Kita+Sukoharjo" target="_blank" rel="noopener noreferrer">Lokasi Google Maps ↗</a>
       </div>
     </div>
     <div class="menu-container menu-footer-bottom">

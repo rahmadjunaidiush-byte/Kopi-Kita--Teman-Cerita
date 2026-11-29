@@ -44,7 +44,7 @@ const menuItems = [
     price: 18000,
     unit: "gelas",
     description: "Keseimbangan klasik antara espresso berkarakter, susu hangat, dan microfoam tebal bertabur cokelat.",
-    image: "../assets/images/Cappucino.jpeg",
+    image: "../assets/images/cappuccino-latte-art.png",
     featured: false
   },
   {
@@ -108,6 +108,54 @@ const menuItems = [
     featured: false
   },
   {
+    id: "es-cokelat-susu",
+    name: "Chocolate Milk",
+    category: "non-coffee",
+    categoryLabel: "CHOCOLATE MILK",
+    badge: "Baru",
+    price: 15000,
+    unit: "gelas",
+    description: "Susu cokelat dingin dengan rasa cokelat pekat dan es batu, manisnya seimbang.",
+    image: "../assets/images/es-cokelat-susu.png",
+    featured: false
+  },
+  {
+    id: "es-teh-original",
+    name: "Es Teh Original",
+    category: "tea",
+    categoryLabel: "TEH",
+    badge: "Segar",
+    price: 8000,
+    unit: "gelas",
+    description: "Teh hitam dingin dengan es batu, segar dan ringan untuk menemani obrolan.",
+    image: "../assets/images/es-teh-original.png",
+    featured: false
+  },
+  {
+    id: "es-lemon-tea",
+    name: "Es Lemon Tea",
+    category: "tea",
+    categoryLabel: "LEMON TEA",
+    badge: "Citrus",
+    price: 12000,
+    unit: "gelas",
+    description: "Teh hitam dingin dengan lemon segar, menghadirkan rasa manis-asam yang menyegarkan.",
+    image: "../assets/images/es-lemon-tea.png",
+    featured: false
+  },
+  {
+    id: "es-milk-tea",
+    name: "Es Milk Tea",
+    category: "tea",
+    categoryLabel: "MILK TEA",
+    badge: "Creamy",
+    price: 15000,
+    unit: "gelas",
+    description: "Teh hitam berpadu susu creamy dengan rasa manis seimbang dan es batu.",
+    image: "../assets/images/es-milk-tea.png",
+    featured: false
+  },
+  {
     id: "roti-bakar-cokelat-keju",
     name: "Roti Bakar Cokelat Keju",
     category: "snack",
@@ -132,6 +180,30 @@ const menuItems = [
     featured: false
   },
   {
+    id: "pisang-cokelat-lumer",
+    name: "Pisang Cokelat Lumer",
+    category: "snack",
+    categoryLabel: "CAMILAN MANIS",
+    badge: "Manis",
+    price: 12000,
+    unit: "porsi",
+    description: "Pisang goreng renyah dengan isian cokelat lumer dan siraman cokelat.",
+    image: "../assets/images/pisang-cokelat-lumer.png",
+    featured: false
+  },
+  {
+    id: "mozzarella-sticks",
+    name: "Mozzarella Sticks",
+    category: "snack",
+    categoryLabel: "CAMILAN GURIH",
+    badge: "Gurih",
+    price: 15000,
+    unit: "porsi",
+    description: "Stik mozzarella berbalut tepung renyah, disajikan dengan saus cocol.",
+    image: "../assets/images/mozzarella-sticks.png",
+    featured: false
+  },
+  {
     id: "donat-cokelat",
     name: "Donat Cokelat",
     category: "dessert",
@@ -141,6 +213,42 @@ const menuItems = [
     unit: "porsi",
     description: "Donat klasik bertekstur empuk dengan lapisan glasir cokelat pekat, teman serasi untuk kopi hitam.",
     image: "../assets/images/donat-cokelat.jpeg",
+    featured: false
+  },
+  {
+    id: "brownie-cokelat",
+    name: "Brownies Cokelat",
+    category: "dessert",
+    categoryLabel: "BROWNIES",
+    badge: "Cokelat",
+    price: 10000,
+    unit: "porsi",
+    description: "Brownies cokelat lembut dengan taburan meses dan lapisan cokelat yang manis.",
+    image: "../assets/images/brownie-cokelat.png",
+    featured: false
+  },
+  {
+    id: "croissant-cokelat",
+    name: "Croissant Cokelat",
+    category: "dessert",
+    categoryLabel: "PASTRY",
+    badge: "Baru",
+    price: 12000,
+    unit: "porsi",
+    description: "Croissant berlapis renyah dengan siraman cokelat dan taburan meses.",
+    image: "../assets/images/croissant-cokelat.png",
+    featured: false
+  },
+  {
+    id: "lava-cake-cokelat",
+    name: "Lava Cake Cokelat",
+    category: "dessert",
+    categoryLabel: "LAVA CAKE",
+    badge: "Lumer",
+    price: 15000,
+    unit: "porsi",
+    description: "Kue cokelat lembut dengan bagian tengah cokelat lumer yang nikmat disantap hangat.",
+    image: "../assets/images/lava-cake-cokelat.png",
     featured: false
   }
 ];
@@ -263,13 +371,13 @@ function renderCatalog() {
         </div>
         <p class="menu-product-description">${item.description}</p>
         <div class="menu-product-actions">
-          <button class="menu-quick-order" type="button" data-add="${item.id}">Pesan Sekarang →</button>
-          <button class="menu-add-button" type="button" data-add="${item.id}" aria-label="Tambah ${item.name} ke keranjang">
-            <svg viewBox="0 0 24 24" fill="none" width="16" height="16" aria-hidden="true">
+          <button class="menu-quick-order" type="button" data-add="${item.id}">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M3 4h2l2.2 10.1a2 2 0 0 0 2 1.6h8.5a2 2 0 0 0 1.9-1.4L21 8H6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
               <circle cx="10" cy="19" r="1.3" fill="currentColor"/>
               <circle cx="18" cy="19" r="1.3" fill="currentColor"/>
             </svg>
+            <span>Tambah ke Keranjang</span>
           </button>
         </div>
       </div>
