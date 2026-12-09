@@ -61,14 +61,14 @@ const menuItems = [
   },
   {
     id: "matcha-latte",
-    name: "Matcha Latte",
-    category: "non-coffee",
-    categoryLabel: "MATCHA",
-    badge: "Non-kopi",
-    price: 22000,
+    name: "Cappuccino",
+    category: "coffee",
+    categoryLabel: "COFFEE",
+    badge: "Kopi",
+    price: 18000,
     unit: "gelas",
-    description: "Bubuk matcha pilihan dengan aroma teh hijau khas yang earthy, berpadu susu dingin yang halus.",
-    image: "../assets/images/Matcha.jpeg",
+    description: "Espresso lembut dengan susu creamy dan busa susu yang halus.",
+    image: "../assets/images/cappuccino-chatgpt.png",
     featured: false
   },
   {

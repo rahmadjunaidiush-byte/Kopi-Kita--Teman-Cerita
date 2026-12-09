@@ -4,7 +4,7 @@ const products = {
   americano: { name: "Americano", price: 19000, image: "assets/images/Americano.png" },
   cappuccino: { name: "Cappuccino", price: 18000, image: "assets/images/cappuccino-latte-art.png" },
   "taro-latte": { name: "Taro Latte", price: 20000, image: "assets/images/Taro Latte.jpeg" },
-  "matcha-latte": { name: "Matcha Latte", price: 22000, image: "assets/images/Matcha.jpeg" },
+  "matcha-latte": { name: "Cappuccino", price: 18000, image: "assets/images/cappuccino-chatgpt.png" },
   "roti-bakar-cokelat-keju": { name: "Roti Bakar Cokelat Keju", price: 10000, image: "assets/images/roti-bakar-cokelat-keju.jpeg", unit: "porsi" },
   "kentang-goreng": { name: "Kentang Goreng", price: 10000, image: "assets/images/kentang-goreng.jpeg", unit: "porsi" },
   "donat-cokelat": { name: "Donat Cokelat", price: 10000, image: "assets/images/donat-cokelat.jpeg", unit: "porsi" }
