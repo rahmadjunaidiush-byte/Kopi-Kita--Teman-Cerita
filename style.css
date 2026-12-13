@@ -2797,83 +2797,6 @@ a:focus-visible {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.welcome-audio-controls {
-  position: fixed;
-  z-index: 58;
-  bottom: 20px;
-  left: 20px;
-  display: flex;
-  max-width: calc(100vw - 40px);
-  align-items: center;
-  gap: 4px;
-  padding: 5px;
-  border: 1px solid rgba(216, 195, 165, 0.7);
-  border-radius: 999px;
-  background: rgba(248, 245, 238, 0.96);
-  box-shadow: 0 8px 24px rgba(39, 25, 18, 0.2);
-  backdrop-filter: blur(12px);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  clip-path: inset(50%);
-}
-
-.welcome-audio-button {
-  display: inline-flex;
-  min-height: 38px;
-  align-items: center;
-  justify-content: center;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: var(--dark-chocolate);
-  background: transparent;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-}
-
-.welcome-audio-button:hover {
-  background: var(--beige);
-}
-
-.welcome-audio-button:focus-visible {
-  outline: 3px solid var(--beige);
-  outline-offset: 3px;
-}
-
-.welcome-audio-listen {
-  color: var(--dark-chocolate);
-  background: var(--beige);
-  border-color: rgba(56, 37, 28, 0.12);
-}
-
-.welcome-audio-listen:hover {
-  color: var(--dark-chocolate);
-  background: var(--cream);
-}
-
-.welcome-audio-mute.is-muted {
-  color: var(--cream);
-  background: var(--dark-chocolate);
-}
-
-.welcome-audio-mute.is-muted:hover {
-  background: #4a3125;
-}
-
-.welcome-audio-listen[hidden] {
-  display: none;
-}
-
 .toast.is-visible {
   opacity: 1;
   transform: translateY(0);
@@ -3738,21 +3661,6 @@ a:focus-visible {
 }
 
 @media (max-width: 780px) {
-  .welcome-audio-controls {
-    bottom: 74px;
-    left: 12px;
-    max-width: calc(100vw - 24px);
-    gap: 3px;
-    padding: 4px;
-    border-radius: 18px;
-  }
-
-  .welcome-audio-button {
-    min-height: 36px;
-    padding: 0 11px;
-    font-size: 10px;
-  }
-
   .site-header--cinematic {
     height: 72px;
   }

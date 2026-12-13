@@ -14,7 +14,7 @@ Website statis responsif untuk kedai kopi Kopi Kita. Project menggunakan HTML, C
 - `pages/panduan.html` — panduan pelanggan menggunakan fitur website
 - `style.css`, `pages/menu.css` — styling website
 - `script.js`, `pages/menu.js` — interaksi dan fitur website
-- `welcome.js` — suara sambutan sekali per sesi kunjungan dengan Text-to-Speech browser
+- `welcome.js` — percobaan otomatis suara sambutan sekali per sesi kunjungan dengan Text-to-Speech browser
 - `voucher.js` — penyimpanan klaim dan perhitungan diskon voucher
 - `PANDUAN_WEBSITE.md` — buku panduan penggunaan, pemeliharaan, dan deployment
 - `3d-hero.js` — sumber eksperimen hero 3D; saat ini tidak dimuat oleh halaman website

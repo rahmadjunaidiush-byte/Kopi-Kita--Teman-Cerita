@@ -1,43 +1,14 @@
 (() => {
   const welcomeText = "Selamat datang di Kopi Kita – Teman Cerita. Senang bertemu dengan Anda. Silakan nikmati kopi dan temukan cerita terbaik Anda bersama kami.";
-  const stateKey = "kopi-kita-welcome-session-state";
-  const muteKey = "kopi-kita-welcome-muted";
-  const fallbackDelay = 4000;
+  const stateKey = "kopi-kita-welcome-session-state-v2";
   const speech = window.speechSynthesis;
   let welcomeState = null;
-  let muted = false;
-  let activeUtterance = null;
-  let fallbackTimer;
-
-  function readSetting(key) {
-    try {
-      const value = window.localStorage.getItem(key);
-      if (value !== null) return value;
-    } catch (error) {
-      console.warn("Pengaturan suara sambutan tidak dapat dibaca dari penyimpanan lokal.", error);
-    }
-
-    try {
-      return window.sessionStorage.getItem(key);
-    } catch (error) {
-      console.warn("Pengaturan suara sambutan tidak dapat dibaca dari penyimpanan sesi.", error);
-      return null;
-    }
-  }
-
-  function saveSetting(key, value) {
-    try {
-      window.localStorage.setItem(key, value);
-    } catch (error) {
-      console.warn("Pengaturan suara sambutan tidak dapat disimpan secara permanen.", error);
-    }
-
-    try {
-      window.sessionStorage.setItem(key, value);
-    } catch (error) {
-      console.warn("Pengaturan suara sambutan tidak dapat disimpan untuk sesi ini.", error);
-    }
-  }
+  let attemptNumber = 0;
+  let attemptStarted = false;
+  let gestureRetryUsed = false;
+  let retryReady = false;
+  let automaticTimer;
+  let retryTimer;
 
   function readSessionSetting(key) {
     try {
@@ -61,47 +32,6 @@
     saveSessionSetting(stateKey, value);
   }
 
-  function createControls() {
-    const controls = document.createElement("div");
-    controls.className = "welcome-audio-controls";
-    controls.setAttribute("aria-label", "Kontrol suara sambutan");
-    controls.setAttribute("role", "group");
-
-    const listenButton = document.createElement("button");
-    listenButton.className = "welcome-audio-button welcome-audio-listen";
-    listenButton.type = "button";
-    listenButton.textContent = "Dengarkan Sambutan";
-    listenButton.hidden = true;
-
-    const muteButton = document.createElement("button");
-    muteButton.className = "welcome-audio-button welcome-audio-mute";
-    muteButton.type = "button";
-
-    const status = document.createElement("span");
-    status.className = "sr-only";
-    status.setAttribute("role", "status");
-    status.setAttribute("aria-live", "polite");
-
-    controls.append(listenButton, muteButton, status);
-    document.body.append(controls);
-
-    return { listenButton, muteButton, status };
-  }
-
-  const { listenButton, muteButton, status } = createControls();
-
-  function showListenButton(message) {
-    listenButton.hidden = muted;
-    if (message) status.textContent = message;
-  }
-
-  function updateMuteButton() {
-    muteButton.textContent = muted ? "Aktifkan Suara" : "Matikan Suara";
-    muteButton.setAttribute("aria-pressed", String(muted));
-    muteButton.setAttribute("aria-label", muted ? "Aktifkan suara sambutan" : "Matikan suara sambutan");
-    muteButton.classList.toggle("is-muted", muted);
-  }
-
   function getIndonesianVoice() {
     if (!speech || typeof speech.getVoices !== "function") return null;
     let voices;
@@ -117,26 +47,42 @@
       || indonesianVoices.find((voice) => voice.localService) || indonesianVoices[0] || null;
   }
 
-  function showBlockedFallback() {
-    if (muted || welcomeState === "played") return;
-    showListenButton("Suara belum dapat diputar otomatis. Tekan tombol Dengarkan Sambutan.");
+  function onFirstInteraction() {
+    if (welcomeState === "played" || (attemptStarted && gestureRetryUsed && !retryReady)) return;
+    if (!speech || typeof window.SpeechSynthesisUtterance !== "function") return;
+
+    window.clearTimeout(automaticTimer);
+    window.clearTimeout(retryTimer);
+    attemptNumber += 1;
+    gestureRetryUsed = true;
+    retryReady = false;
+
+    try {
+      speech.cancel();
+      if (typeof speech.resume === "function") speech.resume();
+    } catch (error) {
+      console.warn("Suara sambutan tidak dapat dilanjutkan setelah interaksi.", error);
+    }
+
+    speak();
   }
 
   function speak() {
     const Utterance = window.SpeechSynthesisUtterance;
-    if (muted || welcomeState === "played") return;
     if (!speech || typeof Utterance !== "function") {
-      showListenButton("Browser ini belum menyediakan fitur suara sambutan.");
+      console.warn("Browser ini belum menyediakan Text-to-Speech untuk suara sambutan.");
       return;
     }
 
-    window.clearTimeout(fallbackTimer);
+    attemptStarted = true;
+    retryReady = false;
+    const currentAttempt = ++attemptNumber;
     let utterance;
     try {
       utterance = new Utterance(welcomeText);
     } catch (error) {
       console.warn("Browser tidak dapat membuat suara sambutan.", error);
-      showBlockedFallback();
+      retryReady = true;
       return;
     }
     utterance.lang = "id-ID";
@@ -147,90 +93,37 @@
     const voice = getIndonesianVoice();
     if (voice) utterance.voice = voice;
 
-    let started = false;
     utterance.onstart = () => {
-      if (muted) {
-        speech.cancel();
-        return;
-      }
-      started = true;
-      window.clearTimeout(fallbackTimer);
+      if (currentAttempt !== attemptNumber) return;
+      window.clearTimeout(retryTimer);
       setWelcomeState("played");
-      listenButton.hidden = true;
-      status.textContent = "Sambutan Kopi Kita sedang diputar.";
-    };
-
-    utterance.onend = () => {
-      window.clearTimeout(fallbackTimer);
-      activeUtterance = null;
+      document.removeEventListener("pointerdown", onFirstInteraction, true);
+      document.removeEventListener("keydown", onFirstInteraction, true);
     };
 
     utterance.onerror = (event) => {
-      window.clearTimeout(fallbackTimer);
-      activeUtterance = null;
-      if (event.error === "canceled" || event.error === "interrupted" || muted) return;
-      showBlockedFallback();
+      if (currentAttempt !== attemptNumber || welcomeState === "played") return;
+      console.warn(`Suara sambutan tidak dapat diputar: ${event.error}.`);
+      retryReady = true;
     };
 
     try {
-      activeUtterance = utterance;
       speech.speak(utterance);
-      fallbackTimer = window.setTimeout(() => {
-        if (started || muted || welcomeState === "played") return;
-        speech.cancel();
-        activeUtterance = null;
-        showBlockedFallback();
-      }, fallbackDelay);
+      retryTimer = window.setTimeout(() => {
+        if (currentAttempt === attemptNumber && welcomeState !== "played") retryReady = true;
+      }, 2500);
     } catch (error) {
-      activeUtterance = null;
       console.warn("Suara sambutan tidak dapat diputar otomatis.", error);
-      showBlockedFallback();
+      retryReady = true;
     }
   }
 
-  listenButton.addEventListener("click", () => {
-    if (muted) return;
-    listenButton.hidden = true;
-    status.textContent = "Mencoba memutar sambutan.";
-    speak();
-  });
-
-  muteButton.addEventListener("click", () => {
-    muted = !muted;
-    saveSetting(muteKey, muted ? "true" : "false");
-    updateMuteButton();
-
-    if (muted) {
-      window.clearTimeout(fallbackTimer);
-      if (speech) speech.cancel();
-      activeUtterance = null;
-      listenButton.hidden = true;
-      status.textContent = "Suara sambutan dimatikan.";
-      return;
-    }
-
-    if (welcomeState !== "played") {
-      showListenButton("Suara aktif. Tekan Dengarkan Sambutan untuk memutarnya.");
-    } else {
-      status.textContent = "Suara sambutan diaktifkan.";
-    }
-  });
-
-  muted = readSetting(muteKey) === "true";
   welcomeState = readSessionSetting(stateKey);
-  updateMuteButton();
 
   if (welcomeState === "played") return;
-  if (welcomeState === "pending") {
-    if (!muted) showListenButton("Tekan Dengarkan Sambutan untuk memutar suara sambutan.");
-    return;
-  }
-
-  setWelcomeState("pending");
-  if (muted) {
-    status.textContent = "Suara sambutan dimatikan.";
-    return;
-  }
-
-  window.setTimeout(speak, 900);
+  const alreadyPending = welcomeState === "pending";
+  if (!alreadyPending) setWelcomeState("pending");
+  document.addEventListener("pointerdown", onFirstInteraction, true);
+  document.addEventListener("keydown", onFirstInteraction, true);
+  if (!alreadyPending) automaticTimer = window.setTimeout(speak, 900);
 })();
