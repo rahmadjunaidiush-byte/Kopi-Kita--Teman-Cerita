@@ -1023,6 +1023,18 @@
   font-weight: 500;
 }
 
+.menu-cart-summary > .menu-cart-voucher {
+  padding-top: 8px;
+  border-top: 1px dashed rgba(101, 67, 47, .2);
+}
+
+.menu-cart-summary > .menu-cart-voucher strong {
+  color: #477047;
+  font-family: var(--menu-sans);
+  font-size: 12px;
+  font-weight: 700;
+}
+
 .menu-cart-summary > p {
   margin: 5px 0 13px;
   color: #8a867c;

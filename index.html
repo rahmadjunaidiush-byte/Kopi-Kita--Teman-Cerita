@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Kaushan+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="voucher.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="welcome.js" defer></script>
 </head>
 <body class="home-page">
   <div class="page-loader" aria-hidden="true">
@@ -42,8 +44,9 @@
         <a class="nav-link" href="pages/rsvp.html">Pesan</a>
         <a class="nav-link" href="pages/space.html">Ruang</a>
         <a class="nav-link" href="pages/about.html">Tentang Kami</a>
-        <a class="nav-link" href="#promo">Promo</a>
-        <a class="nav-link" href="#kontak">Kontak</a>
+        <a class="nav-link" href="pages/promo.html">Promo</a>
+        <a class="nav-link nav-link--guide" href="pages/panduan.html">Panduan</a>
+        <a class="nav-link" href="pages/contact.html">Kontak</a>
       </nav>
       <div class="header-actions">
         <button class="header-icon-button search-toggle" type="button" aria-label="Buka pencarian" aria-expanded="false" aria-controls="header-search-panel">
@@ -349,11 +352,11 @@
         </div>
         <div class="promo-body">
           <p class="eyebrow">Kabar baik untuk harimu</p>
-          <h2 id="promo-title">Teman baru, kopi pertama <em>diskon 10%</em></h2>
-          <p>Tunjukkan halaman ini saat memesan langsung di kedai. Berlaku untuk satu minuman per pengunjung.</p>
+          <h2 id="promo-title">Diskon pilihan untuk <em>kopi favoritmu.</em></h2>
+          <p>Klaim voucher pilihanmu dan gunakan saat memesan di Kopi Kita.</p>
         </div>
-        <a class="button button-gold promo-cta" href="https://wa.me/6289527907852?text=Halo%20Kopi%20Kita%2C%20saya%20ingin%20bertanya%20tentang%20promo." target="_blank" rel="noopener noreferrer">
-          Tanya Promo <span aria-hidden="true">→</span>
+        <a class="button button-gold promo-cta" href="pages/promo.html">
+          Lihat Voucher <span aria-hidden="true">→</span>
         </a>
       </div>
     </section>
@@ -514,7 +517,8 @@
         <a href="pages/rsvp.html">Pesan &amp; Reservasi</a>
         <a href="pages/space.html">Ruang</a>
         <a href="pages/about.html">Tentang Kami</a>
-        <a href="#promo">Promo</a>
+        <a href="pages/promo.html">Promo &amp; Voucher</a>
+        <a href="pages/panduan.html">Panduan Pelanggan</a>
         <a href="#ulasan">Ulasan Pelanggan</a>
       </div>
       <div class="footer-column footer-location">
@@ -549,7 +553,9 @@
     </div>
     <div class="cart-summary">
       <div class="summary-heading"><strong>Ringkasan pesanan</strong><span>Harga dalam Rupiah</span></div>
-      <div class="summary-row"><span>Subtotal</span><strong class="cart-total">Rp0</strong></div>
+      <div class="summary-row"><span>Subtotal</span><strong class="cart-subtotal">Rp0</strong></div>
+      <div class="summary-row voucher-discount-row" hidden><span class="voucher-discount-label"></span><strong class="voucher-discount">−Rp0</strong></div>
+      <div class="summary-row"><span>Total</span><strong class="cart-total">Rp0</strong></div>
       <p class="summary-note">Biaya pengantaran akan dikonfirmasi melalui WhatsApp.</p>
       <a class="button button-gold checkout-button" href="#" target="_blank" rel="noopener noreferrer"><span>Checkout via WhatsApp</span><span aria-hidden="true">↗</span></a>
       <p class="secure-note"><span aria-hidden="true">✦</span> Pesanan dikirim langsung ke Kopi Kita</p>

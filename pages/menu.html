@@ -11,7 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Allura&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="menu.css">
+  <script src="../voucher.js" defer></script>
   <script src="menu.js" defer></script>
+  <script src="../welcome.js" defer></script>
 </head>
 <body class="menu-page">
   <header class="site-header page-header menu-header">
@@ -32,8 +34,9 @@
         <a class="nav-link" href="rsvp.html">Pesan</a>
         <a class="nav-link" href="space.html">Ruang</a>
         <a class="nav-link" href="about.html">Tentang Kami</a>
-        <a class="nav-link" href="../index.html#promo">Promo</a>
-        <a class="nav-link" href="../index.html#kontak">Kontak</a>
+        <a class="nav-link" href="promo.html">Promo</a>
+        <a class="nav-link nav-link--guide" href="panduan.html">Panduan</a>
+        <a class="nav-link" href="contact.html">Kontak</a>
       </nav>
       <div class="header-actions">
         <button class="button button-dark menu-cart-trigger" type="button" aria-label="Buka keranjang, 0 produk">
@@ -153,6 +156,7 @@
         <a href="menu.html">Menu</a>
         <a href="rsvp.html">Reservasi</a>
         <a href="about.html">Tentang Kami</a>
+        <a href="panduan.html">Panduan Pelanggan</a>
       </div>
       <div class="menu-footer-column">
         <h2>Temukan Kami</h2>
@@ -185,7 +189,9 @@
       <button class="menu-button menu-button-dark menu-continue" type="button">Lihat Menu</button>
     </div>
     <div class="menu-cart-summary">
-      <div><span>Total pesanan</span><strong id="menu-cart-total">Rp0</strong></div>
+      <div><span>Subtotal</span><strong id="menu-cart-subtotal">Rp0</strong></div>
+      <div class="menu-cart-voucher" id="menu-cart-voucher" hidden><span id="menu-voucher-label"></span><strong id="menu-voucher-discount">−Rp0</strong></div>
+      <div><span>Total</span><strong id="menu-cart-total">Rp0</strong></div>
       <p>Detail pesanan akan dikirim melalui WhatsApp.</p>
       <a class="menu-button menu-checkout is-disabled" id="menu-checkout" href="#" target="_blank" rel="noopener noreferrer" aria-disabled="true">Checkout via WhatsApp <span aria-hidden="true">↗</span></a>
     </div>

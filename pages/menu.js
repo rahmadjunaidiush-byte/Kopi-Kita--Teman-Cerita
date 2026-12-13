@@ -269,6 +269,10 @@ const cartBackdrop = document.getElementById("menu-cart-backdrop");
 const cartItemsEl = document.getElementById("menu-cart-items");
 const cartEmptyEl = document.getElementById("menu-cart-empty");
 const cartTotalEl = document.getElementById("menu-cart-total");
+const cartSubtotalEl = document.getElementById("menu-cart-subtotal");
+const cartVoucherEl = document.getElementById("menu-cart-voucher");
+const cartVoucherLabelEl = document.getElementById("menu-voucher-label");
+const cartVoucherDiscountEl = document.getElementById("menu-voucher-discount");
 const checkoutEl = document.getElementById("menu-checkout");
 const drawerCountEl = document.getElementById("drawer-item-count");
 const cartCountEl = document.querySelector(".menu-cart-count");
@@ -394,17 +398,28 @@ function renderCatalog() {
   }
 }
 
-function createCheckoutUrl(entries, totalPrice) {
+function createCheckoutUrl(entries, subtotal, voucherResult) {
   const lines = entries.map(([id, qty]) => {
     const item = itemMap[id];
     return `- ${item.name} x${qty} — ${formatRupiah(item.price * qty)}`;
   });
+  const voucherLines = voucherResult.voucher
+    ? [
+      `Voucher: ${voucherResult.voucher.code} — ${voucherResult.voucher.title}`,
+      `Berlaku sampai: ${window.KopiKitaVoucher.formatExpiry(voucherResult.voucher.expiresAt)}`,
+      voucherResult.eligible
+        ? `Diskon: -${formatRupiah(voucherResult.discount)}`
+        : `Diskon belum diterapkan: ${voucherResult.message}`
+    ]
+    : [];
   const message = [
     "Halo Kopi Kita! Saya ingin memesan:",
     "",
     ...lines,
     "",
-    `Total: ${formatRupiah(totalPrice)}`,
+    `Subtotal: ${formatRupiah(subtotal)}`,
+    ...voucherLines,
+    `Total: ${formatRupiah(subtotal - voucherResult.discount)}`,
     "Mohon info ketersediaan dan biaya pengantaran. Terima kasih!"
   ].join("\n");
   return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
@@ -414,11 +429,29 @@ function renderMenuCart() {
   const entries = Object.entries(cart);
   const totalItems = entries.reduce((sum, [, qty]) => sum + qty, 0);
   const totalPrice = entries.reduce((sum, [id, qty]) => sum + itemMap[id].price * qty, 0);
+  const highestDrinkPrice = entries.reduce((highest, [id]) => {
+    const item = itemMap[id];
+    return item.unit === "porsi" ? highest : Math.max(highest, item.price);
+  }, 0);
+  const voucherResult = window.KopiKitaVoucher
+    ? window.KopiKitaVoucher.calculateDiscount(totalPrice, highestDrinkPrice)
+    : { voucher: null, discount: 0, eligible: false, message: "" };
 
   if (cartCountEl) cartCountEl.textContent = String(totalItems);
   if (cartTriggerEl) cartTriggerEl.setAttribute("aria-label", `Buka keranjang, ${totalItems} produk`);
   if (drawerCountEl) drawerCountEl.textContent = `${totalItems} item`;
-  if (cartTotalEl) cartTotalEl.textContent = formatRupiah(totalPrice);
+  if (cartSubtotalEl) cartSubtotalEl.textContent = formatRupiah(totalPrice);
+  if (cartTotalEl) cartTotalEl.textContent = formatRupiah(totalPrice - voucherResult.discount);
+  if (cartVoucherEl) {
+    cartVoucherEl.hidden = !voucherResult.voucher;
+    if (cartVoucherLabelEl && voucherResult.voucher) {
+      const expiry = window.KopiKitaVoucher.formatExpiry(voucherResult.voucher.expiresAt);
+      cartVoucherLabelEl.textContent = voucherResult.eligible
+        ? `Voucher ${voucherResult.voucher.code} · sampai ${expiry}`
+        : `Voucher ${voucherResult.voucher.code} · syarat belum terpenuhi · sampai ${expiry}`;
+    }
+    if (cartVoucherDiscountEl) cartVoucherDiscountEl.textContent = `−${formatRupiah(voucherResult.discount)}`;
+  }
   if (cartEmptyEl) cartEmptyEl.hidden = entries.length > 0;
   if (cartItemsEl) {
     cartItemsEl.hidden = entries.length === 0;
@@ -452,7 +485,7 @@ function renderMenuCart() {
   if (checkoutEl) {
     checkoutEl.classList.toggle("is-disabled", entries.length === 0);
     checkoutEl.setAttribute("aria-disabled", String(entries.length === 0));
-    checkoutEl.href = entries.length ? createCheckoutUrl(entries, totalPrice) : "#";
+    checkoutEl.href = entries.length ? createCheckoutUrl(entries, totalPrice, voucherResult) : "#";
   }
 }
 
@@ -584,6 +617,7 @@ document.addEventListener("keydown", (event) => {
 const yearEl = document.getElementById("menu-year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+document.addEventListener("kopi-kita:voucher-change", renderMenuCart);
 initPageTransitions();
 renderFeatured();
 renderCatalog();

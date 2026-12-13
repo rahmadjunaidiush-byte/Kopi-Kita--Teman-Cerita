@@ -9,8 +9,14 @@ Website statis responsif untuk kedai kopi Kopi Kita. Project menggunakan HTML, C
 - `pages/rsvp.html` — formulir pesan dan reservasi
 - `pages/space.html` — informasi ruang kedai
 - `pages/about.html` — informasi tentang Kopi Kita
+- `pages/promo.html` — halaman promo dan klaim voucher
+- `pages/contact.html` — kontak, peta, dan formulir masukan
+- `pages/panduan.html` — panduan pelanggan menggunakan fitur website
 - `style.css`, `pages/menu.css` — styling website
 - `script.js`, `pages/menu.js` — interaksi dan fitur website
+- `welcome.js` — suara sambutan sekali per sesi kunjungan dengan Text-to-Speech browser
+- `voucher.js` — penyimpanan klaim dan perhitungan diskon voucher
+- `PANDUAN_WEBSITE.md` — buku panduan penggunaan, pemeliharaan, dan deployment
 - `3d-hero.js` — sumber eksperimen hero 3D; saat ini tidak dimuat oleh halaman website
 - `assets/images/`, `assets/videos/` — gambar dan video website
 
@@ -18,7 +24,7 @@ Website statis responsif untuk kedai kopi Kopi Kita. Project menggunakan HTML, C
 
 1. Buka folder project di Visual Studio Code.
 2. Jalankan `index.html` dengan ekstensi **Live Server**.
-3. Buka alamat lokal yang ditampilkan Live Server, lalu uji navigasi ke halaman Menu, Pesan, Ruang, dan Tentang Kami.
+3. Buka alamat lokal yang ditampilkan Live Server, lalu uji navigasi ke halaman Menu, Pesan, Ruang, Tentang Kami, Promo, Panduan, dan Kontak.
 
 Project tidak memerlukan `npm install` atau perintah build. Menjalankannya melalui server lokal lebih disarankan daripada membuka file langsung agar navigasi dan penyimpanan keranjang berperilaku konsisten.
 

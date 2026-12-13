@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#38251C">
+  <meta name="description" content="Hubungi Kopi Kita untuk reservasi, pertanyaan menu, kerja sama, atau informasi lokasi di Sukoharjo.">
+  <title>Kontak — Kopi Kita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../script.js" defer></script>
+  <script src="../welcome.js" defer></script>
+</head>
+<body class="contact-page">
+  <header class="site-header page-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html" aria-label="Kopi Kita, ke beranda">
+        <svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
+          <path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/>
+          <path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text-script">Kopi Kita</span>
+      </a>
+      <button class="menu-toggle icon-button" type="button" aria-label="Buka navigasi" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link" href="../index.html">Beranda</a>
+        <a class="nav-link" href="menu.html">Menu</a>
+        <a class="nav-link" href="rsvp.html">Pesan</a>
+        <a class="nav-link" href="space.html">Ruang</a>
+        <a class="nav-link" href="about.html">Tentang Kami</a>
+        <a class="nav-link" href="promo.html">Promo</a>
+        <a class="nav-link nav-link--guide" href="panduan.html">Panduan</a>
+        <a class="nav-link is-active" href="contact.html" aria-current="page">Kontak</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-gold" href="rsvp.html">Pesan Sekarang</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="page-hero-inner">
+        <p class="eyebrow">Mari Terhubung</p>
+        <h1>Ada cerita, pertanyaan, atau <em>undangan singgah?</em></h1>
+        <p>Tim Kopi Kita siap membantu tentang reservasi, menu, ketersediaan ruang, dan kerja sama.</p>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="contact-grid">
+        <div class="contact-cards reveal">
+          <article class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">W</span>
+            <div>
+              <h3>WhatsApp</h3>
+              <p>Pesan dan konfirmasi pesanan dengan cepat.</p>
+              <a href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">+62 895-2790-7852 ↗</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">L</span>
+            <div>
+              <h3>Lokasi</h3>
+              <p>Sukoharjo, Jawa Tengah</p>
+              <a href="https://maps.google.com/?q=Kedai+Kopi+Kita+Sukoharjo" target="_blank" rel="noopener noreferrer">Buka Google Maps ↗</a>
+            </div>
+          </article>
+          <article class="contact-card">
+            <span class="contact-card-icon" aria-hidden="true">J</span>
+            <div>
+              <h3>Jam Buka</h3>
+              <p>Setiap hari, pukul 15.00–23.00 WIB</p>
+            </div>
+          </article>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form">
+          <div class="contact-form-heading">
+            <p class="eyebrow">Kirim Pesan</p>
+            <h2>Ceritakan kebutuhanmu</h2>
+            <p>Pesanmu akan dibuka langsung melalui WhatsApp.</p>
+          </div>
+          <div class="contact-field">
+            <label for="contact-name">Nama</label>
+            <input id="contact-name" name="name" type="text" placeholder="Nama kamu" required>
+          </div>
+          <div class="contact-field">
+            <label for="contact-email">Email atau Nomor</label>
+            <input id="contact-email" name="contact" type="text" placeholder="Contoh: 0812..." required>
+          </div>
+          <div class="contact-field contact-field-full">
+            <label for="contact-subject">Keperluan</label>
+            <select id="contact-subject" name="subject">
+              <option>Pertanyaan Umum</option>
+              <option>Masukan tentang Menu</option>
+              <option>Masukan tentang Pelayanan</option>
+              <option>Keluhan Pelanggan</option>
+              <option>Reservasi Meja</option>
+              <option>Pesanan atau Menu</option>
+              <option>Kerja Sama</option>
+              <option>Acara Khusus</option>
+            </select>
+          </div>
+          <div class="contact-field contact-field-full">
+            <label for="contact-message">Pesan</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Tulis pesan atau pertanyaanmu..." required></textarea>
+          </div>
+          <button class="button button-dark" type="submit">Kirim via WhatsApp <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+    </section>
+
+    <section class="page-section soft">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Temukan Kami</p>
+        <h2>Kopi hangat menanti di <em>Sukoharjo.</em></h2>
+      </div>
+      <iframe class="contact-map reveal" title="Peta pencarian Kopi Kita di Sukoharjo" src="https://maps.google.com/maps?q=Kedai%20Kopi%20Kita%20Sukoharjo&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="kontak">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand brand-light" href="../index.html"><svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/><path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-text-script">Kopi Kita</span></a><p>Tempat cerita di setiap gelas. Nikmati kopi, suasana hangat, dan waktu yang lebih berarti.</p></div>
+      <div class="footer-column"><h3>Jam Buka</h3><p>Setiap hari<br><strong>15.00–23.00 WIB</strong></p></div>
+      <div class="footer-column"><h3>Jelajahi</h3><a href="../index.html">Beranda</a><a href="menu.html">Semua Menu</a><a href="rsvp.html">Pesan</a><a href="space.html">Ruang</a><a href="panduan.html">Panduan Pelanggan</a></div>
+      <div class="footer-column footer-location"><h3>Hubungi &amp; Lokasi</h3><p>Sukoharjo · Ingin bertanya atau reservasi? Hubungi kami lewat WhatsApp.</p><a class="button button-footer" href="https://maps.google.com/?q=Kedai+Kopi+Kita+Sukoharjo" target="_blank" rel="noopener noreferrer">Cari di Google Maps <span aria-hidden="true">↗</span></a><a class="footer-wa" href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">Chat WhatsApp: +62 895-2790-7852</a></div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="current-year">2026</span> Kopi Kita. Teman cerita, setiap hari.</span><a href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">WhatsApp +62 895-2790-7852</a></div>
+  </footer>
+</body>
+</html>

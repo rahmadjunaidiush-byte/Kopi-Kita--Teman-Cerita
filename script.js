@@ -17,6 +17,10 @@ const drawerBackdrop = document.querySelector(".drawer-backdrop");
 const cartItems = document.querySelector(".cart-items");
 const cartEmpty = document.querySelector(".cart-empty");
 const cartTotal = document.querySelector(".cart-total");
+const cartSubtotal = document.querySelector(".cart-subtotal");
+const voucherDiscountRow = document.querySelector(".voucher-discount-row");
+const voucherDiscountLabel = document.querySelector(".voucher-discount-label");
+const voucherDiscount = document.querySelector(".voucher-discount");
 const cartCounts = [...document.querySelectorAll(".cart-count")];
 const cartTriggers = [...document.querySelectorAll(".cart-trigger")];
 const menuCartSummary = document.querySelector(".menu-cart-summary");
@@ -63,12 +67,20 @@ function renderCart() {
   const entries = Object.entries(cart);
   const totalItems = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
   const totalPrice = entries.reduce((sum, [id, quantity]) => sum + products[id].price * quantity, 0);
+  const highestDrinkPrice = entries.reduce((highest, [id]) => {
+    const product = products[id];
+    return product.unit === "porsi" ? highest : Math.max(highest, product.price);
+  }, 0);
+  const voucherResult = window.KopiKitaVoucher
+    ? window.KopiKitaVoucher.calculateDiscount(totalPrice, highestDrinkPrice)
+    : { voucher: null, discount: 0, eligible: false, message: "" };
+  const finalTotal = totalPrice - voucherResult.discount;
 
   cartCounts.forEach((count) => { count.textContent = totalItems; });
   cartTriggers.forEach((trigger) => trigger.setAttribute("aria-label", `Buka keranjang, ${totalItems} produk`));
 
   if (menuCartSummary) {
-    menuCartSummary.textContent = `${totalItems} item · ${formatRupiah(totalPrice)}`;
+    menuCartSummary.textContent = `${totalItems} item · ${formatRupiah(finalTotal)}`;
   }
 
   document.querySelectorAll(".order-quantity").forEach((control) => {
@@ -115,25 +127,47 @@ function renderCart() {
   if (drawerCount) drawerCount.textContent = `${totalItems} item`;
   if (cartEmpty) cartEmpty.classList.toggle("is-visible", entries.length === 0);
   cartItems.hidden = entries.length === 0;
-  if (cartTotal) cartTotal.textContent = formatRupiah(totalPrice);
+  if (cartSubtotal) cartSubtotal.textContent = formatRupiah(totalPrice);
+  if (cartTotal) cartTotal.textContent = formatRupiah(finalTotal);
+  if (voucherDiscountRow) {
+    voucherDiscountRow.hidden = !voucherResult.voucher;
+    if (voucherDiscountLabel && voucherResult.voucher) {
+      const expiry = window.KopiKitaVoucher.formatExpiry(voucherResult.voucher.expiresAt);
+      voucherDiscountLabel.textContent = voucherResult.eligible
+        ? `Voucher ${voucherResult.voucher.code} · sampai ${expiry}`
+        : `Voucher ${voucherResult.voucher.code} · syarat belum terpenuhi · sampai ${expiry}`;
+    }
+    if (voucherDiscount) voucherDiscount.textContent = `−${formatRupiah(voucherResult.discount)}`;
+  }
   if (checkoutButton) {
     checkoutButton.classList.toggle("is-disabled", entries.length === 0);
     checkoutButton.setAttribute("aria-disabled", String(entries.length === 0));
-    checkoutButton.href = entries.length ? createCheckoutUrl(entries, totalPrice) : "#";
+    checkoutButton.href = entries.length ? createCheckoutUrl(entries, totalPrice, voucherResult) : "#";
   }
 }
 
-function createCheckoutUrl(entries, totalPrice) {
+function createCheckoutUrl(entries, subtotal, voucherResult) {
   const lines = entries.map(([id, quantity]) => {
     const product = products[id];
     return `- ${product.name} x${quantity} — ${formatRupiah(product.price * quantity)}`;
   });
+  const voucherLines = voucherResult.voucher
+    ? [
+      `Voucher: ${voucherResult.voucher.code} — ${voucherResult.voucher.title}`,
+      `Berlaku sampai: ${window.KopiKitaVoucher.formatExpiry(voucherResult.voucher.expiresAt)}`,
+      voucherResult.eligible
+        ? `Diskon: -${formatRupiah(voucherResult.discount)}`
+        : `Diskon belum diterapkan: ${voucherResult.message}`
+    ]
+    : [];
   const message = [
     "Halo Kopi Kita! Saya ingin memesan:",
     "",
     ...lines,
     "",
-    `Total: ${formatRupiah(totalPrice)}`,
+    `Subtotal: ${formatRupiah(subtotal)}`,
+    ...voucherLines,
+    `Total: ${formatRupiah(subtotal - voucherResult.discount)}`,
     "Mohon info ketersediaan dan biaya pengantaran. Terima kasih!"
   ].join("\n");
   return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
@@ -756,8 +790,38 @@ function initRsvpForm() {
   });
 }
 
+function initContactForm() {
+  const form = document.getElementById("contact-form");
+  if (!form) return;
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = form.querySelector("#contact-name")?.value.trim() || "Pengunjung Kopi Kita";
+    const email = form.querySelector("#contact-email")?.value.trim() || "-";
+    const subject = form.querySelector("#contact-subject")?.value || "Pertanyaan Umum";
+    const message = form.querySelector("#contact-message")?.value.trim() || "-";
+
+    const text = [
+      "Halo Kopi Kita!",
+      "",
+      `Nama: ${name}`,
+      `Email / kontak: ${email}`,
+      `Keperluan: ${subject}`,
+      "",
+      `Pesan: ${message}`,
+      "",
+      "Terima kasih!"
+    ].join("\n");
+
+    window.open(`https://wa.me/6289527907852?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    showToast("Pesanmu sedang dibuka di WhatsApp...");
+  });
+}
+
+document.addEventListener("kopi-kita:voucher-change", renderCart);
 renderCart();
 initLoaderAndTransitions();
 initParallax();
 initGlassy3DCarousel();
 initRsvpForm();
+initContactForm();

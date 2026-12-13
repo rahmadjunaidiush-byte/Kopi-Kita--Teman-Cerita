@@ -2797,6 +2797,83 @@ a:focus-visible {
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
+.welcome-audio-controls {
+  position: fixed;
+  z-index: 58;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  max-width: calc(100vw - 40px);
+  align-items: center;
+  gap: 4px;
+  padding: 5px;
+  border: 1px solid rgba(216, 195, 165, 0.7);
+  border-radius: 999px;
+  background: rgba(248, 245, 238, 0.96);
+  box-shadow: 0 8px 24px rgba(39, 25, 18, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.welcome-audio-button {
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--dark-chocolate);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.welcome-audio-button:hover {
+  background: var(--beige);
+}
+
+.welcome-audio-button:focus-visible {
+  outline: 3px solid var(--beige);
+  outline-offset: 3px;
+}
+
+.welcome-audio-listen {
+  color: var(--dark-chocolate);
+  background: var(--beige);
+  border-color: rgba(56, 37, 28, 0.12);
+}
+
+.welcome-audio-listen:hover {
+  color: var(--dark-chocolate);
+  background: var(--cream);
+}
+
+.welcome-audio-mute.is-muted {
+  color: var(--cream);
+  background: var(--dark-chocolate);
+}
+
+.welcome-audio-mute.is-muted:hover {
+  background: #4a3125;
+}
+
+.welcome-audio-listen[hidden] {
+  display: none;
+}
+
 .toast.is-visible {
   opacity: 1;
   transform: translateY(0);
@@ -2944,6 +3021,8 @@ a:focus-visible {
 .rsvp-page .page-hero { background-image: url("assets/images/cafe-evening.jpg"); }
 .space-page .page-hero { background-image: url("assets/images/cafe-interior.jpg"); }
 .about-page .page-hero { background-image: url("assets/images/team.jpg"); }
+.contact-page .page-hero { background-image: url("assets/images/cafe-evening.jpg"); }
+.guide-page .page-hero { background-image: url("assets/images/cafe-interior.jpg"); }
 
 .page-section {
   padding: 96px max(28px, calc((100% - 1220px) / 2));
@@ -3247,6 +3326,352 @@ a:focus-visible {
   color: rgba(243, 233, 216, 0.78);
 }
 
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 36px;
+  align-items: start;
+}
+
+.contact-cards {
+  display: grid;
+  gap: 14px;
+}
+
+.contact-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid rgba(101, 67, 47, 0.14);
+  border-radius: 18px;
+  background: var(--pure-ivory);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-card-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--cream);
+  background: var(--dark-chocolate);
+  font-family: var(--serif);
+  font-size: 20px;
+}
+
+.contact-card h3 {
+  margin: 0 0 3px;
+  font-family: var(--serif);
+  font-size: 20px;
+}
+
+.contact-card p,
+.contact-card a {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-card a {
+  color: var(--coffee-brown);
+  font-weight: 700;
+}
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 32px;
+  border: 1px solid rgba(101, 67, 47, 0.14);
+  border-radius: 24px;
+  background: var(--pure-ivory);
+  box-shadow: var(--shadow-soft);
+}
+
+.contact-form-heading,
+.contact-field-full,
+.contact-form button {
+  grid-column: 1 / -1;
+}
+
+.contact-form-heading h2 {
+  margin: 0 0 6px;
+  font-family: var(--serif);
+  font-size: 36px;
+  line-height: 1.1;
+}
+
+.contact-form-heading p {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.contact-field {
+  display: grid;
+  gap: 6px;
+}
+
+.contact-field label {
+  color: var(--dark-chocolate);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.contact-field input,
+.contact-field select,
+.contact-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(101, 67, 47, 0.22);
+  border-radius: 12px;
+  color: var(--dark-chocolate);
+  background: var(--off-white);
+  font: inherit;
+  font-size: 14px;
+}
+
+.contact-field input:focus,
+.contact-field select:focus,
+.contact-field textarea:focus {
+  outline: 2px solid var(--beige);
+  border-color: var(--coffee-brown);
+}
+
+.contact-map {
+  width: 100%;
+  min-height: 360px;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: var(--shadow-soft);
+  filter: sepia(10%) saturate(85%);
+}
+
+.promo-voucher-section {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(216, 195, 165, 0.22), transparent 56%),
+    var(--off-white);
+}
+
+.promo-voucher-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.voucher-card {
+  position: relative;
+  display: flex;
+  min-height: 440px;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 28px;
+  border: 1px solid rgba(216, 195, 165, 0.28);
+  border-radius: 22px;
+  color: var(--off-white);
+  background:
+    radial-gradient(circle at 100% 0, rgba(216, 195, 165, 0.2), transparent 35%),
+    linear-gradient(145deg, var(--deep-chocolate), var(--coffee-brown));
+  box-shadow: var(--shadow-deep);
+}
+
+.voucher-card::after {
+  position: absolute;
+  right: -34px;
+  bottom: 102px;
+  width: 68px;
+  height: 68px;
+  border: 1px solid rgba(216, 195, 165, 0.28);
+  border-radius: 50%;
+  background: var(--off-white);
+  content: "";
+}
+
+.voucher-card--light {
+  border-color: rgba(101, 67, 47, 0.12);
+  color: var(--dark-chocolate);
+  background:
+    radial-gradient(circle at 100% 0, rgba(216, 195, 165, 0.36), transparent 36%),
+    var(--pure-ivory);
+}
+
+.voucher-card--light::after {
+  border-color: rgba(101, 67, 47, 0.14);
+  background: var(--off-white);
+}
+
+.voucher-card-top {
+  display: flex;
+  min-height: 104px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(216, 195, 165, 0.48);
+}
+
+.voucher-card--light .voucher-card-top {
+  border-color: rgba(101, 67, 47, 0.3);
+}
+
+.voucher-label,
+.voucher-code-row span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.voucher-label {
+  max-width: 140px;
+  padding-top: 6px;
+  color: var(--beige);
+}
+
+.voucher-card--light .voucher-label {
+  color: var(--coffee-brown);
+}
+
+.voucher-discount-value {
+  color: var(--beige);
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.voucher-discount-value small {
+  margin-left: 3px;
+  font-family: var(--sans);
+  font-size: 0.4em;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.voucher-card-copy {
+  padding: 22px 0;
+}
+
+.voucher-card-copy .eyebrow {
+  margin-bottom: 7px;
+  color: var(--beige);
+}
+
+.voucher-card--light .voucher-card-copy .eyebrow {
+  color: var(--coffee-brown);
+}
+
+.voucher-card-copy h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.voucher-card-copy > p:last-child {
+  margin: 9px 0 0;
+  color: rgba(243, 233, 216, 0.76);
+  font-size: 13px;
+}
+
+.voucher-card--light .voucher-card-copy > p:last-child {
+  color: var(--muted);
+}
+
+.voucher-code-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px dashed rgba(216, 195, 165, 0.48);
+}
+
+.voucher-card--light .voucher-code-row {
+  border-color: rgba(101, 67, 47, 0.3);
+}
+
+.voucher-code-row span {
+  color: var(--beige);
+}
+
+.voucher-card--light .voucher-code-row span {
+  color: var(--muted);
+}
+
+.voucher-code-row strong {
+  color: var(--off-white);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.voucher-card--light .voucher-code-row strong {
+  color: var(--dark-chocolate);
+}
+
+.voucher-terms {
+  min-height: 38px;
+  margin: 0 0 18px;
+  color: rgba(243, 233, 216, 0.68);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.voucher-card--light .voucher-terms {
+  color: var(--muted);
+}
+
+.voucher-claim {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: auto;
+  justify-content: center;
+}
+
+.voucher-claim.is-claimed {
+  border-color: var(--beige);
+  color: var(--dark-chocolate);
+  background: var(--beige);
+}
+
+.voucher-status {
+  min-height: 24px;
+  margin: 22px auto 0;
+  color: var(--coffee-brown);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.voucher-status.is-error {
+  color: #9b3427;
+}
+
+.voucher-note {
+  max-width: 740px;
+  margin: 8px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.promo-page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
 /* ==========================================================================
    Responsive Breakpoints (Laptop, Tablet, Mobile)
    ========================================================================== */
@@ -3277,9 +3702,19 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
   .footer-main {
     grid-template-columns: 1.2fr 1fr;
     gap: 32px;
+  }
+}
+
+@media (min-width: 781px) and (max-width: 1024px) {
+  .nav-link--guide {
+    display: none;
   }
 }
 
@@ -3303,6 +3738,21 @@ a:focus-visible {
 }
 
 @media (max-width: 780px) {
+  .welcome-audio-controls {
+    bottom: 74px;
+    left: 12px;
+    max-width: calc(100vw - 24px);
+    gap: 3px;
+    padding: 4px;
+    border-radius: 18px;
+  }
+
+  .welcome-audio-button {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 10px;
+  }
+
   .site-header--cinematic {
     height: 72px;
   }
@@ -3469,7 +3919,8 @@ a:focus-visible {
   .schedule-grid,
   .product-grid,
   .page-cta,
-  .rsvp-form-row {
+  .rsvp-form-row,
+  .contact-form {
     grid-template-columns: 1fr;
   }
 
