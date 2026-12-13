@@ -2947,6 +2947,34 @@ a:focus-visible {
 .contact-page .page-hero { background-image: url("assets/images/cafe-evening.jpg"); }
 .guide-page .page-hero { background-image: url("assets/images/cafe-interior.jpg"); }
 
+.promo-page .promo-hero {
+  background: radial-gradient(ellipse at 76% 48%, #674831 0, var(--dark-chocolate) 58%);
+}
+
+.promo-hero::before {
+  background: linear-gradient(90deg, rgba(39, 25, 18, 0.18), rgba(39, 25, 18, 0.02));
+}
+
+.promo-hero-inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.promo-hero-copy {
+  max-width: 650px;
+}
+
+.promo-hero-image {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  justify-self: end;
+  object-fit: contain;
+  filter: drop-shadow(0 26px 34px rgba(13, 9, 6, 0.32));
+}
+
 .page-section {
   padding: 96px max(28px, calc((100% - 1220px) / 2));
   background: var(--off-white);
@@ -3661,6 +3689,37 @@ a:focus-visible {
 }
 
 @media (max-width: 780px) {
+  .promo-hero {
+    min-height: 0;
+  }
+
+  .promo-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 46px 0 18px;
+    text-align: center;
+  }
+
+  .promo-hero-copy {
+    margin: 0 auto;
+  }
+
+  .promo-hero h1 {
+    font-size: clamp(38px, 10.5vw, 58px);
+  }
+
+  .promo-hero p:not(.eyebrow) {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .promo-hero-image {
+    width: min(88vw, 440px);
+    max-height: 290px;
+    margin: -8px auto 0;
+    justify-self: center;
+  }
+
   .site-header--cinematic {
     height: 72px;
   }
