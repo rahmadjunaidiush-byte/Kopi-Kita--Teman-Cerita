@@ -262,25 +262,6 @@
             </article>
 
             <article class="product-card reveal" data-product-card data-index="5">
-              <button class="product-image product-image--contain image-zoom" type="button" aria-label="Perbesar foto Cappuccino">
-                <img src="assets/images/cappuccino-chatgpt.png" alt="Cappuccino dengan latte art" loading="lazy">
-                <span class="product-tag">Kopi</span>
-              </button>
-              <div class="product-info">
-                <p class="product-category">COFFEE</p>
-                <h3>Cappuccino</h3>
-                <p>Espresso lembut dengan susu creamy dan busa susu yang halus.</p>
-                <div class="product-bottom">
-                  <strong>Rp18.000</strong>
-                  <div class="product-card-actions">
-                    <div class="order-quantity" data-id="matcha-latte" aria-label="Jumlah Cappuccino"><button type="button" data-action="decrease" data-id="matcha-latte" aria-label="Kurangi Cappuccino">−</button><span data-product-quantity>0</span><button type="button" data-action="increase" data-id="matcha-latte" aria-label="Tambah Cappuccino">+</button></div>
-                    <button class="button button-gold add-to-cart card-order-btn" type="button" data-id="matcha-latte">Pesan Sekarang</button>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <article class="product-card reveal" data-product-card data-index="6">
               <button class="product-image product-image--contain image-zoom" type="button" aria-label="Perbesar foto Roti Bakar Cokelat Keju">
                 <img src="assets/images/roti-bakar-cokelat-keju.jpeg" alt="Roti bakar dengan saus cokelat dan parutan keju" loading="lazy">
                 <span class="product-tag">Camilan</span>
@@ -299,7 +280,7 @@
               </div>
             </article>
 
-            <article class="product-card reveal" data-product-card data-index="7">
+            <article class="product-card reveal" data-product-card data-index="6">
               <button class="product-image product-image--contain image-zoom" type="button" aria-label="Perbesar foto Kentang Goreng">
                 <img src="assets/images/kentang-goreng.jpeg" alt="Kentang goreng renyah dengan saus tomat" loading="lazy">
                 <span class="product-tag">Camilan</span>
@@ -318,7 +299,7 @@
               </div>
             </article>
 
-            <article class="product-card reveal" data-product-card data-index="8">
+            <article class="product-card reveal" data-product-card data-index="7">
               <button class="product-image product-image--contain image-zoom" type="button" aria-label="Perbesar foto Donat Cokelat">
                 <img src="assets/images/donat-cokelat.jpeg" alt="Donat dengan taburan cokelat dan saus cokelat" loading="lazy">
                 <span class="product-tag">Camilan manis</span>
@@ -553,6 +534,11 @@
     </div>
     <div class="cart-summary">
       <div class="summary-heading"><strong>Ringkasan pesanan</strong><span>Harga dalam Rupiah</span></div>
+      <label class="cart-customer-name" for="cart-customer-name">
+        <span class="cart-customer-name-heading">Atas nama <small>Wajib diisi</small></span>
+        <input id="cart-customer-name" name="customerName" type="text" autocomplete="name" maxlength="60" placeholder="Masukkan nama pemesan" required>
+        <small class="cart-customer-name-help">Nama ini akan disertakan dalam pesan WhatsApp.</small>
+      </label>
       <div class="summary-row"><span>Subtotal</span><strong class="cart-subtotal">Rp0</strong></div>
       <div class="summary-row voucher-discount-row" hidden><span class="voucher-discount-label"></span><strong class="voucher-discount">−Rp0</strong></div>
       <div class="summary-row"><span>Total</span><strong class="cart-total">Rp0</strong></div>

@@ -189,6 +189,15 @@
       <button class="menu-button menu-button-dark menu-continue" type="button">Lihat Menu</button>
     </div>
     <div class="menu-cart-summary">
+      <div class="menu-cart-summary-heading">
+        <span class="menu-eyebrow">KOPI KITA · RINGKASAN</span>
+        <h3>Pesanan kamu</h3>
+      </div>
+      <label class="cart-customer-name" for="menu-customer-name">
+        <span class="cart-customer-name-heading">Atas nama <small>Wajib diisi</small></span>
+        <input id="menu-customer-name" name="customerName" type="text" autocomplete="name" maxlength="60" placeholder="Masukkan nama pemesan" required>
+        <small class="cart-customer-name-help">Nama ini akan disertakan dalam pesan WhatsApp.</small>
+      </label>
       <div><span>Subtotal</span><strong id="menu-cart-subtotal">Rp0</strong></div>
       <div class="menu-cart-voucher" id="menu-cart-voucher" hidden><span id="menu-voucher-label"></span><strong id="menu-voucher-discount">−Rp0</strong></div>
       <div><span>Total</span><strong id="menu-cart-total">Rp0</strong></div>

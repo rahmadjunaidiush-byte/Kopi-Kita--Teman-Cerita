@@ -60,18 +60,6 @@ const menuItems = [
     featured: false
   },
   {
-    id: "matcha-latte",
-    name: "Cappuccino",
-    category: "coffee",
-    categoryLabel: "COFFEE",
-    badge: "Kopi",
-    price: 18000,
-    unit: "gelas",
-    description: "Espresso lembut dengan susu creamy dan busa susu yang halus.",
-    image: "../assets/images/cappuccino-chatgpt.png",
-    featured: false
-  },
-  {
     id: "pandan-latte",
     name: "Pandan Latte",
     category: "non-coffee",
@@ -270,11 +258,13 @@ const cartItemsEl = document.getElementById("menu-cart-items");
 const cartEmptyEl = document.getElementById("menu-cart-empty");
 const cartTotalEl = document.getElementById("menu-cart-total");
 const cartSubtotalEl = document.getElementById("menu-cart-subtotal");
+const cartSummaryEl = document.querySelector(".menu-cart-summary");
 const cartVoucherEl = document.getElementById("menu-cart-voucher");
 const cartVoucherLabelEl = document.getElementById("menu-voucher-label");
 const cartVoucherDiscountEl = document.getElementById("menu-voucher-discount");
 const cartQrisEl = document.getElementById("menu-cart-qris");
 const checkoutEl = document.getElementById("menu-checkout");
+const customerNameInput = document.getElementById("menu-customer-name");
 const drawerCountEl = document.getElementById("drawer-item-count");
 const cartCountEl = document.querySelector(".menu-cart-count");
 const cartTriggerEl = document.querySelector(".menu-cart-trigger");
@@ -288,11 +278,13 @@ function loadMenuCart() {
   try {
     const raw = JSON.parse(localStorage.getItem(storageKey) || "{}");
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-    return Object.fromEntries(
-      Object.entries(raw)
-        .filter(([id, qty]) => itemMap[id] && Number.isInteger(qty) && qty > 0)
-        .map(([id, qty]) => [id, Math.min(qty, 99)])
-    );
+    const normalizedCart = {};
+    for (const [savedId, qty] of Object.entries(raw)) {
+      const id = savedId === "matcha-latte" ? "cappuccino" : savedId;
+      if (!itemMap[id] || !Number.isInteger(qty) || qty <= 0) continue;
+      normalizedCart[id] = Math.min((normalizedCart[id] || 0) + Math.min(qty, 99), 99);
+    }
+    return normalizedCart;
   } catch {
     return {};
   }
@@ -399,7 +391,7 @@ function renderCatalog() {
   }
 }
 
-function createCheckoutUrl(entries, subtotal, voucherResult) {
+function createCheckoutUrl(entries, subtotal, voucherResult, customerName) {
   const lines = entries.map(([id, qty]) => {
     const item = itemMap[id];
     return `- ${item.name} x${qty} — ${formatRupiah(item.price * qty)}`;
@@ -415,6 +407,7 @@ function createCheckoutUrl(entries, subtotal, voucherResult) {
     : [];
   const message = [
     "Halo Kopi Kita! Saya ingin memesan:",
+    `Atas nama: ${customerName}`,
     "",
     ...lines,
     "",
@@ -429,6 +422,7 @@ function createCheckoutUrl(entries, subtotal, voucherResult) {
 
 function renderMenuCart() {
   const entries = Object.entries(cart);
+  const customerName = customerNameInput?.value.trim() || "";
   const totalItems = entries.reduce((sum, [, qty]) => sum + qty, 0);
   const totalPrice = entries.reduce((sum, [id, qty]) => sum + itemMap[id].price * qty, 0);
   const highestDrinkPrice = entries.reduce((highest, [id]) => {
@@ -455,10 +449,24 @@ function renderMenuCart() {
     if (cartVoucherDiscountEl) cartVoucherDiscountEl.textContent = `−${formatRupiah(voucherResult.discount)}`;
   }
   if (cartEmptyEl) cartEmptyEl.hidden = entries.length > 0;
+  if (cartSummaryEl) cartSummaryEl.hidden = entries.length === 0;
   if (cartQrisEl) cartQrisEl.hidden = entries.length === 0;
   if (cartItemsEl) {
     cartItemsEl.hidden = entries.length === 0;
-    cartItemsEl.innerHTML = entries.map(([id, qty]) => {
+    const itemsHeading = entries.length
+      ? `<div class="menu-cart-items-heading"><span>Daftar pesanan</span><span>${totalItems} item</span></div>`
+      : "";
+    const cartBanner = entries.length
+      ? `<figure class="cart-brand-banner">
+          <img src="../assets/images/kopi-kita-coffee-cart-banner.png" alt="Keranjang berisi racikan Kopi Kita di atas meja kayu" loading="lazy">
+          <figcaption>
+            <span class="menu-eyebrow">KOPI KITA · TEMAN CERITA</span>
+            <h3>Hangatkan ceritamu.</h3>
+            <p>Racikan pilihanmu siap menemani waktu yang berarti.</p>
+          </figcaption>
+        </figure>`
+      : "";
+    cartItemsEl.innerHTML = `${cartBanner}${itemsHeading}${entries.map(([id, qty]) => {
       const item = itemMap[id];
       return `
         <article class="menu-cart-line">
@@ -482,13 +490,16 @@ function renderMenuCart() {
           </div>
         </article>
       `;
-    }).join("");
+    }).join("")}`;
   }
 
   if (checkoutEl) {
-    checkoutEl.classList.toggle("is-disabled", entries.length === 0);
-    checkoutEl.setAttribute("aria-disabled", String(entries.length === 0));
-    checkoutEl.href = entries.length ? createCheckoutUrl(entries, totalPrice, voucherResult) : "#";
+    const canCheckout = entries.length > 0 && Boolean(customerName);
+    checkoutEl.classList.toggle("is-disabled", !canCheckout);
+    checkoutEl.setAttribute("aria-disabled", String(!canCheckout));
+    checkoutEl.href = canCheckout
+      ? createCheckoutUrl(entries, totalPrice, voucherResult, customerName)
+      : "#";
   }
 }
 
@@ -621,6 +632,16 @@ const yearEl = document.getElementById("menu-year");
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
 document.addEventListener("kopi-kita:voucher-change", renderMenuCart);
+customerNameInput?.addEventListener("input", () => {
+  customerNameInput.setCustomValidity(customerNameInput.value.trim() ? "" : "Masukkan nama pemesan.");
+  renderMenuCart();
+});
+checkoutEl?.addEventListener("click", (event) => {
+  if (customerNameInput?.value.trim()) return;
+  event.preventDefault();
+  customerNameInput?.reportValidity();
+  customerNameInput?.focus();
+});
 initPageTransitions();
 renderFeatured();
 renderCatalog();

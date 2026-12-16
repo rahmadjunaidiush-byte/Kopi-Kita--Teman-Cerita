@@ -4,7 +4,6 @@ const products = {
   americano: { name: "Americano", price: 19000, image: "assets/images/Americano.png" },
   cappuccino: { name: "Cappuccino", price: 18000, image: "assets/images/cappuccino-latte-art.png" },
   "taro-latte": { name: "Taro Latte", price: 20000, image: "assets/images/Taro Latte.jpeg" },
-  "matcha-latte": { name: "Cappuccino", price: 18000, image: "assets/images/cappuccino-chatgpt.png" },
   "roti-bakar-cokelat-keju": { name: "Roti Bakar Cokelat Keju", price: 10000, image: "assets/images/roti-bakar-cokelat-keju.jpeg", unit: "porsi" },
   "kentang-goreng": { name: "Kentang Goreng", price: 10000, image: "assets/images/kentang-goreng.jpeg", unit: "porsi" },
   "donat-cokelat": { name: "Donat Cokelat", price: 10000, image: "assets/images/donat-cokelat.jpeg", unit: "porsi" }
@@ -18,6 +17,7 @@ const cartItems = document.querySelector(".cart-items");
 const cartEmpty = document.querySelector(".cart-empty");
 const cartTotal = document.querySelector(".cart-total");
 const cartSubtotal = document.querySelector(".cart-subtotal");
+const cartSummary = document.querySelector(".cart-summary");
 const voucherDiscountRow = document.querySelector(".voucher-discount-row");
 const voucherDiscountLabel = document.querySelector(".voucher-discount-label");
 const voucherDiscount = document.querySelector(".voucher-discount");
@@ -27,6 +27,7 @@ const cartTriggers = [...document.querySelectorAll(".cart-trigger")];
 const menuCartSummary = document.querySelector(".menu-cart-summary");
 const cartTrigger = document.querySelector(".cart-trigger");
 const checkoutButton = document.querySelector(".checkout-button");
+const customerNameInput = document.getElementById("cart-customer-name");
 const toast = document.querySelector(".toast");
 const lightbox = document.querySelector(".image-lightbox");
 let toastTimer;
@@ -36,11 +37,13 @@ function loadCart() {
     const savedCart = JSON.parse(localStorage.getItem(storageKey) || "{}");
     if (!savedCart || typeof savedCart !== "object" || Array.isArray(savedCart)) return {};
 
-    return Object.fromEntries(
-      Object.entries(savedCart)
-        .filter(([id, quantity]) => products[id] && Number.isInteger(quantity) && quantity > 0)
-        .map(([id, quantity]) => [id, Math.min(quantity, 99)])
-    );
+    const normalizedCart = {};
+    for (const [savedId, quantity] of Object.entries(savedCart)) {
+      const id = savedId === "matcha-latte" ? "cappuccino" : savedId;
+      if (!products[id] || !Number.isInteger(quantity) || quantity <= 0) continue;
+      normalizedCart[id] = Math.min((normalizedCart[id] || 0) + Math.min(quantity, 99), 99);
+    }
+    return normalizedCart;
   } catch (error) {
     console.warn("Keranjang tersimpan tidak dapat dibaca; keranjang dimulai dari kosong.", error);
     return {};
@@ -66,6 +69,7 @@ function saveCart() {
 
 function renderCart() {
   const entries = Object.entries(cart);
+  const customerName = customerNameInput?.value.trim() || "";
   const totalItems = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
   const totalPrice = entries.reduce((sum, [id, quantity]) => sum + products[id].price * quantity, 0);
   const highestDrinkPrice = entries.reduce((highest, [id]) => {
@@ -101,6 +105,14 @@ function renderCart() {
   const imagePrefix = isSubpage ? "../" : "";
 
   cartItems.innerHTML = entries.length ? `
+    <figure class="cart-brand-banner">
+      <img src="${imagePrefix}assets/images/kopi-kita-coffee-cart-banner.png" alt="Keranjang berisi racikan Kopi Kita di atas meja kayu" loading="lazy">
+      <figcaption>
+        <span class="eyebrow">KOPI KITA · TEMAN CERITA</span>
+        <h3>Hangatkan ceritamu.</h3>
+        <p>Racikan pilihanmu siap menemani waktu yang berarti.</p>
+      </figcaption>
+    </figure>
     <div class="cart-items-heading"><span>Pesanan kamu</span><span>${totalItems} item</span></div>
     ${entries.map(([id, quantity]) => {
       const product = products[id];
@@ -128,6 +140,7 @@ function renderCart() {
   if (drawerCount) drawerCount.textContent = `${totalItems} item`;
   if (cartEmpty) cartEmpty.classList.toggle("is-visible", entries.length === 0);
   cartItems.hidden = entries.length === 0;
+  if (cartSummary) cartSummary.hidden = entries.length === 0;
   if (cartQris) cartQris.hidden = entries.length === 0;
   if (cartSubtotal) cartSubtotal.textContent = formatRupiah(totalPrice);
   if (cartTotal) cartTotal.textContent = formatRupiah(finalTotal);
@@ -142,13 +155,16 @@ function renderCart() {
     if (voucherDiscount) voucherDiscount.textContent = `−${formatRupiah(voucherResult.discount)}`;
   }
   if (checkoutButton) {
-    checkoutButton.classList.toggle("is-disabled", entries.length === 0);
-    checkoutButton.setAttribute("aria-disabled", String(entries.length === 0));
-    checkoutButton.href = entries.length ? createCheckoutUrl(entries, totalPrice, voucherResult) : "#";
+    const canCheckout = entries.length > 0 && Boolean(customerName);
+    checkoutButton.classList.toggle("is-disabled", !canCheckout);
+    checkoutButton.setAttribute("aria-disabled", String(!canCheckout));
+    checkoutButton.href = canCheckout
+      ? createCheckoutUrl(entries, totalPrice, voucherResult, customerName)
+      : "#";
   }
 }
 
-function createCheckoutUrl(entries, subtotal, voucherResult) {
+function createCheckoutUrl(entries, subtotal, voucherResult, customerName) {
   const lines = entries.map(([id, quantity]) => {
     const product = products[id];
     return `- ${product.name} x${quantity} — ${formatRupiah(product.price * quantity)}`;
@@ -164,6 +180,7 @@ function createCheckoutUrl(entries, subtotal, voucherResult) {
     : [];
   const message = [
     "Halo Kopi Kita! Saya ingin memesan:",
+    `Atas nama: ${customerName}`,
     "",
     ...lines,
     "",
@@ -822,6 +839,16 @@ function initContactForm() {
 }
 
 document.addEventListener("kopi-kita:voucher-change", renderCart);
+customerNameInput?.addEventListener("input", () => {
+  customerNameInput.setCustomValidity(customerNameInput.value.trim() ? "" : "Masukkan nama pemesan.");
+  renderCart();
+});
+checkoutButton?.addEventListener("click", (event) => {
+  if (customerNameInput?.value.trim()) return;
+  event.preventDefault();
+  customerNameInput?.reportValidity();
+  customerNameInput?.focus();
+});
 renderCart();
 initLoaderAndTransitions();
 initParallax();
