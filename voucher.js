@@ -18,6 +18,14 @@
       type: "fixed",
       value: 5000,
       minimum: 40000
+    },
+    EVENTKITA10: {
+      code: "EVENTKITA10",
+      title: "Momen Kopi Kita",
+      description: "Diskon 10% untuk satu minuman saat event Kopi Kita, tanpa minimum belanja.",
+      terms: "Berlaku untuk satu minuman per transaksi, tanpa minimum belanja.",
+      type: "single-coffee-percent",
+      value: 10
     }
   };
   let expiryTimer;

@@ -1,6 +1,6 @@
 # Kopi Kita — Teman Cerita
 
-Website statis responsif untuk kedai kopi Kopi Kita. Project menggunakan HTML, CSS, dan JavaScript tanpa framework atau dependency Node.js.
+Website responsif Kopi Kita menggunakan HTML, CSS, dan JavaScript. Konten halamannya statis; satu Vercel Function menangani webhook WhatsApp Business untuk mengirim QRIS setelah pelanggan mengirim pesanan.
 
 ## Isi project
 
@@ -11,7 +11,9 @@ Website statis responsif untuk kedai kopi Kopi Kita. Project menggunakan HTML, C
 - `pages/about.html` — informasi tentang Kopi Kita
 - `pages/promo.html` — halaman promo dan klaim voucher
 - `pages/contact.html` — kontak, peta, dan formulir masukan
-- `pages/panduan.html` — panduan pelanggan menggunakan fitur website
+- `pages/panduan.html` — ketentuan pemesanan, voucher, dan kebijakan privasi
+- `api/whatsapp-webhook.mjs` — verifikasi webhook Meta dan pengiriman QRIS
+- `assets/images/kopi-kita-qris.jpeg` — gambar QRIS pembayaran
 - `style.css`, `pages/menu.css` — styling website
 - `script.js`, `pages/menu.js` — interaksi dan fitur website
 - `welcome.js` — percobaan otomatis suara sambutan sekali per sesi kunjungan dengan Text-to-Speech browser
@@ -24,9 +26,13 @@ Website statis responsif untuk kedai kopi Kopi Kita. Project menggunakan HTML, C
 
 1. Buka folder project di Visual Studio Code.
 2. Jalankan `index.html` dengan ekstensi **Live Server**.
-3. Buka alamat lokal yang ditampilkan Live Server, lalu uji navigasi ke halaman Menu, Pesan, Ruang, Tentang Kami, Promo, Panduan, dan Kontak.
+3. Buka alamat lokal yang ditampilkan Live Server, lalu uji navigasi ke halaman Menu, Pesan, Ruang, Tentang Kami, Promo, Ketentuan, dan Kontak.
 
 Project tidak memerlukan `npm install` atau perintah build. Menjalankannya melalui server lokal lebih disarankan daripada membuka file langsung agar navigasi dan penyimpanan keranjang berperilaku konsisten.
+
+Pengiriman QRIS otomatis hanya berjalan setelah checkout dikirim ke WhatsApp dan Meta WhatsApp Business Cloud API serta Redis sudah dikonfigurasi. Fitur webhook hanya tersedia pada deployment Vercel; GitHub Pages dan Live Server tidak menjalankan API.
+
+Saat keranjang berisi pesanan, gambar QRIS juga tampil di ringkasan keranjang. Pelanggan tetap perlu menunggu konfirmasi pesanan dan total akhir sebelum membayar.
 
 ## Deploy ke Vercel
 
@@ -38,6 +44,8 @@ Hubungkan repository GitHub ke Vercel dan gunakan pengaturan situs statis:
 - Output Directory: root project (`.`) bila Vercel meminta nilai
 
 Tidak ada `vercel.json` khusus yang dibutuhkan. Halaman utama tersedia di root, dan halaman lainnya ditautkan sebagai berkas HTML di `pages/`.
+
+Untuk mengaktifkan webhook QRIS, siapkan environment variables Vercel sesuai `.env.example`, hubungkan Redis melalui Vercel, lalu set callback Meta ke `https://kopi-kita-teman-cerita.vercel.app/api/whatsapp-webhook` dan berlangganan field `messages`. Panduan konfigurasi lengkap ada di `PANDUAN_WEBSITE.md`. Jangan masukkan nilai rahasia ke repository atau chat.
 
 ## GitHub
 

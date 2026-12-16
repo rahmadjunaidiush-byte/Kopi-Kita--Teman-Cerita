@@ -2754,6 +2754,70 @@ a:focus-visible {
   font-size: 22px;
 }
 
+.cart-qris,
+.menu-cart-qris {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 10px;
+  border: 1px solid rgba(101, 67, 47, 0.16);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.cart-qris[hidden],
+.menu-cart-qris[hidden] {
+  display: none;
+}
+
+.cart-qris-image,
+.menu-cart-qris-image {
+  display: block;
+  width: 84px;
+  height: 84px;
+  flex: 0 0 84px;
+  padding: 4px;
+  border: 1px solid rgba(101, 67, 47, 0.12);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cart-qris-image img,
+.menu-cart-qris-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cart-qris > div,
+.menu-cart-qris-copy {
+  min-width: 0;
+}
+
+.cart-qris strong,
+.menu-cart-qris-copy strong {
+  color: var(--dark-chocolate);
+  font-size: 12px;
+}
+
+.cart-qris p,
+.menu-cart-qris-copy p {
+  margin: 4px 0;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.cart-qris-link,
+.menu-cart-qris-copy a {
+  color: var(--coffee-brown);
+  font-size: 10px;
+  font-weight: 700;
+  text-underline-offset: 2px;
+}
+
 .summary-note {
   margin: 6px 0 14px;
   color: var(--muted);
@@ -2945,7 +3009,100 @@ a:focus-visible {
 .space-page .page-hero { background-image: url("assets/images/cafe-interior.jpg"); }
 .about-page .page-hero { background-image: url("assets/images/team.jpg"); }
 .contact-page .page-hero { background-image: url("assets/images/cafe-evening.jpg"); }
-.guide-page .page-hero { background-image: url("assets/images/cafe-interior.jpg"); }
+.policies-page .page-hero { background-image: url("assets/images/cafe-interior.jpg"); }
+
+.policy-toc {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto 28px;
+}
+
+.policy-toc a {
+  padding: 8px 14px;
+  border: 1px solid rgba(101, 67, 47, 0.18);
+  border-radius: 999px;
+  color: var(--dark-chocolate);
+  background: var(--pure-ivory);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.policy-toc a:hover {
+  border-color: var(--coffee-brown);
+  color: var(--off-white);
+  background: var(--coffee-brown);
+}
+
+.policy-toc a:focus-visible {
+  outline: 2px solid var(--coffee-brown);
+  outline-offset: 3px;
+}
+
+.policy-content {
+  display: grid;
+  max-width: 900px;
+  gap: 18px;
+  margin: 0 auto;
+}
+
+.policy-card {
+  scroll-margin-top: 100px;
+  padding: clamp(22px, 4vw, 32px);
+  border: 1px solid rgba(101, 67, 47, 0.12);
+  border-radius: 22px;
+  background: var(--pure-ivory);
+  box-shadow: var(--shadow-soft);
+}
+
+.policy-number {
+  color: var(--coffee-brown);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.policy-card h3 {
+  margin: 8px 0 14px;
+  color: var(--dark-chocolate);
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 28px);
+  line-height: 1.25;
+}
+
+.policy-card p,
+.policy-card li {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.policy-card p {
+  margin: 0 0 12px;
+}
+
+.policy-card ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 20px;
+}
+
+.policy-card li {
+  padding-left: 4px;
+}
+
+.policy-card .text-link {
+  display: inline-flex;
+  margin-top: 18px;
+}
+
+.policy-card .button {
+  margin-top: 8px;
+}
 
 .promo-page .promo-hero {
   background: radial-gradient(ellipse at 76% 48%, #674831 0, var(--dark-chocolate) 58%);
@@ -3186,7 +3343,7 @@ a:focus-visible {
 
 .rsvp-form {
   display: grid;
-  gap: 16px;
+  gap: 22px;
   padding: 32px;
   border: 1px solid rgba(101, 67, 47, 0.14);
   border-radius: 24px;
@@ -3194,43 +3351,80 @@ a:focus-visible {
   box-shadow: var(--shadow-soft);
 }
 
+.rsvp-form-heading .eyebrow {
+  margin: 0 0 4px;
+  color: var(--coffee-brown);
+}
+
+.rsvp-form-heading h2 {
+  margin: 0;
+  color: var(--dark-chocolate);
+  font-family: var(--serif);
+  font-size: clamp(24px, 3vw, 30px);
+  line-height: 1.2;
+}
+
+.rsvp-form-heading > p:last-child {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
 .rsvp-form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 18px;
 }
 
 .rsvp-field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 
 .rsvp-field label {
   color: var(--dark-chocolate);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .rsvp-field input,
 .rsvp-field select,
 .rsvp-field textarea {
   width: 100%;
-  padding: 12px 14px;
-  border: 1px solid rgba(101, 67, 47, 0.22);
-  border-radius: 12px;
+  min-height: 54px;
+  padding: 13px 15px;
+  border: 1px solid rgba(101, 67, 47, 0.24);
+  border-radius: 14px;
   color: var(--dark-chocolate);
-  background: var(--off-white);
+  background: #fff;
   font: inherit;
-  font-size: 14px;
+  font-size: 15px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rsvp-field select {
+  cursor: pointer;
+}
+
+.rsvp-field textarea {
+  min-height: 116px;
+  resize: vertical;
+}
+
+.rsvp-field input::placeholder,
+.rsvp-field textarea::placeholder {
+  color: #806b5e;
 }
 
 .rsvp-field input:focus,
 .rsvp-field select:focus,
 .rsvp-field textarea:focus {
-  outline: 2px solid var(--beige);
+  outline: 3px solid rgba(216, 195, 165, 0.5);
+  outline-offset: 1px;
   border-color: var(--coffee-brown);
+  box-shadow: 0 0 0 1px var(--coffee-brown);
 }
 
 .page-cta {
@@ -3453,6 +3647,13 @@ a:focus-visible {
     var(--pure-ivory);
 }
 
+.voucher-card--event {
+  border-color: rgba(216, 195, 165, 0.72);
+  background:
+    radial-gradient(circle at 100% 0, rgba(216, 195, 165, 0.3), transparent 38%),
+    linear-gradient(145deg, #38251C, #76543B);
+}
+
 .voucher-card--light::after {
   border-color: rgba(101, 67, 47, 0.14);
   background: var(--off-white);
@@ -3559,13 +3760,23 @@ a:focus-visible {
 }
 
 .voucher-code-row strong {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  padding: 6px 10px;
+  border: 1px dashed rgba(216, 195, 165, 0.55);
+  border-radius: 9px;
   color: var(--off-white);
-  font-size: 14px;
-  letter-spacing: 0.08em;
+  background: rgba(216, 195, 165, 0.08);
+  font-size: 12px;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
 }
 
 .voucher-card--light .voucher-code-row strong {
+  border-color: rgba(101, 67, 47, 0.32);
   color: var(--dark-chocolate);
+  background: rgba(101, 67, 47, 0.04);
 }
 
 .voucher-terms {

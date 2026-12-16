@@ -273,6 +273,7 @@ const cartSubtotalEl = document.getElementById("menu-cart-subtotal");
 const cartVoucherEl = document.getElementById("menu-cart-voucher");
 const cartVoucherLabelEl = document.getElementById("menu-voucher-label");
 const cartVoucherDiscountEl = document.getElementById("menu-voucher-discount");
+const cartQrisEl = document.getElementById("menu-cart-qris");
 const checkoutEl = document.getElementById("menu-checkout");
 const drawerCountEl = document.getElementById("drawer-item-count");
 const cartCountEl = document.querySelector(".menu-cart-count");
@@ -420,6 +421,7 @@ function createCheckoutUrl(entries, subtotal, voucherResult) {
     `Subtotal: ${formatRupiah(subtotal)}`,
     ...voucherLines,
     `Total: ${formatRupiah(subtotal - voucherResult.discount)}`,
+    "Mohon kirim QRIS otomatis untuk pembayaran pesanan ini.",
     "Mohon info ketersediaan dan biaya pengantaran. Terima kasih!"
   ].join("\n");
   return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
@@ -453,6 +455,7 @@ function renderMenuCart() {
     if (cartVoucherDiscountEl) cartVoucherDiscountEl.textContent = `−${formatRupiah(voucherResult.discount)}`;
   }
   if (cartEmptyEl) cartEmptyEl.hidden = entries.length > 0;
+  if (cartQrisEl) cartQrisEl.hidden = entries.length === 0;
   if (cartItemsEl) {
     cartItemsEl.hidden = entries.length === 0;
     cartItemsEl.innerHTML = entries.map(([id, qty]) => {

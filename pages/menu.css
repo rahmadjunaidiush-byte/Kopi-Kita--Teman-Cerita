@@ -1035,6 +1035,30 @@
   font-weight: 700;
 }
 
+.menu-cart-qris[hidden] {
+  display: none;
+}
+
+.menu-cart-qris-image {
+  flex: 0 0 84px;
+}
+
+.menu-cart-qris-copy strong {
+  color: var(--menu-ink);
+  font-size: 12px;
+}
+
+.menu-cart-qris-copy p {
+  margin: 4px 0;
+  color: #77746b;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.menu-cart-qris-copy a {
+  color: var(--menu-coffee);
+}
+
 .menu-cart-summary > p {
   margin: 5px 0 13px;
   color: #8a867c;
