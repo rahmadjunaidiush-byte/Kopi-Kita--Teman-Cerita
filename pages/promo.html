@@ -12,13 +12,14 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
   <script src="../voucher.js" defer></script>
+  <script src="promo-carousel.js" defer></script>
   <script src="../script.js" defer></script>
   <script src="../welcome.js" defer></script>
 </head>
 <body class="promo-page">
   <header class="site-header page-header">
     <div class="header-inner">
-      <a class="brand" href="../index.html" aria-label="Kopi Kita, ke beranda">
+      <a class="brand" href="index.html" aria-label="Kopi Kita, ke beranda">
         <svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true">
           <path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/>
           <path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
@@ -29,7 +30,7 @@
         <span></span><span></span><span></span>
       </button>
       <nav class="main-nav" aria-label="Navigasi utama">
-        <a class="nav-link" href="../index.html">Beranda</a>
+        <a class="nav-link" href="index.html">Beranda</a>
         <a class="nav-link" href="menu.html">Menu</a>
         <a class="nav-link is-active" href="promo.html" aria-current="page">Promo</a>
         <a class="nav-link" href="rsvp.html">Pesan</a>
@@ -45,14 +46,38 @@
   </header>
 
   <main>
-    <section class="page-hero promo-hero">
+    <section class="page-hero promo-hero" aria-labelledby="promo-carousel-title">
       <div class="page-hero-inner promo-hero-inner">
-        <div class="promo-hero-copy">
-          <p class="eyebrow">Hadiah Kecil dari Kopi Kita</p>
-          <h1>Lebih hemat, <em>lebih banyak cerita.</em></h1>
-          <p>Klaim satu voucher, tambahkan pesananmu ke keranjang, lalu diskonnya otomatis dihitung saat checkout via WhatsApp.</p>
+        <div class="promo-feature-layout">
+          <div class="promo-carousel-copy">
+            <p class="eyebrow">Promo Spesial Kopi Kita</p>
+            <h1 id="promo-carousel-title">Pilih promo <em>favoritmu.</em></h1>
+            <p>Geser untuk melihat tiga promo dan pilih yang paling pas untuk momenmu.</p>
+            <a class="button button-gold" href="#voucher-teman10">Lihat Voucher</a>
+          </div>
+
+          <div class="promo-carousel" role="region" aria-roledescription="carousel" aria-label="Promo unggulan Kopi Kita">
+            <div class="promo-carousel-track" data-promo-track tabindex="0" aria-label="Geser untuk melihat promo">
+              <a class="promo-carousel-slide is-current" data-promo-slide href="#voucher-teman10" role="group" aria-roledescription="slide" aria-label="1 dari 3: Teman Ngopi, diskon minuman 10%">
+                <img src="../assets/images/promo-slide-teman-ngopi.png" alt="Promo Teman Ngopi: diskon 10% untuk minuman favorit." width="260" height="520">
+              </a>
+              <a class="promo-carousel-slide" data-promo-slide href="#voucher-cerita5000" role="group" aria-roledescription="slide" aria-label="2 dari 3: Teman Cerita, potongan Rp5.000">
+                <img src="../assets/images/promo-slide-teman-cerita.png" alt="Promo Teman Cerita: potongan Rp5.000 untuk pesanan menu." width="305" height="530" loading="lazy">
+              </a>
+              <a class="promo-carousel-slide" data-promo-slide href="#voucher-eventkita10" role="group" aria-roledescription="slide" aria-label="3 dari 3: Momen Kopi Kita, diskon minuman 10%">
+                <img src="../assets/images/promo-slide-momen-kopi-kita.png" alt="Promo Momen Kopi Kita: diskon 10% untuk minuman favorit." width="295" height="515" loading="lazy">
+              </a>
+            </div>
+            <div class="promo-carousel-controls">
+              <div class="promo-carousel-dots" role="group" aria-label="Pilih promo">
+                <button class="promo-carousel-dot is-current" type="button" data-promo-slide-to="0" aria-label="Tampilkan promo Teman Ngopi" aria-current="true">01</button>
+                <button class="promo-carousel-dot" type="button" data-promo-slide-to="1" aria-label="Tampilkan promo Teman Cerita" aria-current="false">02</button>
+                <button class="promo-carousel-dot" type="button" data-promo-slide-to="2" aria-label="Tampilkan promo Momen Kopi Kita" aria-current="false">03</button>
+              </div>
+            </div>
+            <p class="promo-carousel-hint">Geser untuk melihat promo lain</p>
+          </div>
         </div>
-        <img class="promo-hero-image" src="../assets/images/kopi-kita-promo-photo.png" alt="Gelas kopi Kopi Kita dengan biji kopi dan daun" width="630" height="620">
       </div>
     </section>
 
@@ -64,7 +89,7 @@
       </div>
 
       <div class="promo-voucher-grid">
-        <article class="voucher-card reveal">
+        <article class="voucher-card reveal" id="voucher-teman10">
           <div class="voucher-card-top">
             <span class="voucher-label">UNTUK MINUMAN FAVORIT</span>
             <span class="voucher-discount-value">10<small>%</small></span>
@@ -82,7 +107,7 @@
           <button class="button button-gold voucher-claim" type="button" data-claim-voucher="TEMAN10" aria-pressed="false">Klaim Voucher</button>
         </article>
 
-        <article class="voucher-card voucher-card--light reveal">
+        <article class="voucher-card voucher-card--light reveal" id="voucher-cerita5000">
           <div class="voucher-card-top">
             <span class="voucher-label">UNTUK PESANAN BERSAMA</span>
             <span class="voucher-discount-value"><small>Rp</small>5.000</span>
@@ -100,7 +125,7 @@
           <button class="button button-dark voucher-claim" type="button" data-claim-voucher="CERITA5000" aria-pressed="false">Klaim Voucher</button>
         </article>
 
-        <article class="voucher-card voucher-card--event reveal">
+        <article class="voucher-card voucher-card--event reveal" id="voucher-eventkita10">
           <div class="voucher-card-top">
             <span class="voucher-label">KHUSUS EVENT KOPI KITA</span>
             <span class="voucher-discount-value">10<small>%</small></span>
@@ -122,18 +147,18 @@
       <p class="voucher-status" id="voucher-status" role="status" aria-live="polite"></p>
       <p class="voucher-note">Masa berlaku mengikuti waktu pada perangkat yang digunakan. Klaim voucher untuk mengaktifkannya di keranjang; diskon dan kode tercantum di pesan WhatsApp, lalu dikonfirmasi oleh tim Kopi Kita.</p>
       <div class="promo-page-actions">
-        <a class="button button-gold" href="menu.html">Pilih Menu <span aria-hidden="true">→</span></a>
-        <a class="text-link" href="rsvp.html">Pesan atau reservasi <span aria-hidden="true">↗</span></a>
+        <a class="button button-gold" href="menu.html">Pilih Menu</a>
+        <a class="text-link" href="rsvp.html">Pesan atau reservasi</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-main">
-      <div class="footer-brand"><a class="brand brand-light" href="../index.html"><svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/><path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-text-script">Kopi Kita</span></a><p>Tempat cerita di setiap gelas. Nikmati kopi, suasana hangat, dan waktu yang lebih berarti.</p></div>
+      <div class="footer-brand"><a class="brand brand-light" href="index.html"><svg class="brand-cup-icon" viewBox="0 0 52 52" fill="none" aria-hidden="true"><path d="M12 20h27v12a11 11 0 0 1-11 11h-5a11 11 0 0 1-11-11V20Z" stroke="currentColor" stroke-width="2.2"/><path d="M39 23h3a6 6 0 0 1 0 12h-5M20 14c0-3 4-3 4-7m5 7c0-2 3-3 3-6M10 46h32M22 25c4 2 4 5 0 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span class="brand-text-script">Kopi Kita</span></a><p>Tempat cerita di setiap gelas. Nikmati kopi, suasana hangat, dan waktu yang lebih berarti.</p></div>
       <div class="footer-column"><h3>Jam Buka</h3><p>Setiap hari<br><strong>15.00–23.00 WIB</strong></p></div>
-      <div class="footer-column"><h3>Jelajahi</h3><a href="../index.html">Beranda</a><a href="menu.html">Semua Menu</a><a href="rsvp.html">Pesan</a><a href="space.html">Ruang</a><a href="panduan.html">Ketentuan &amp; Kebijakan</a><a href="contact.html">Kontak</a></div>
-      <div class="footer-column footer-location"><h3>Hubungi &amp; Lokasi</h3><p>Sukoharjo · Tanya promo atau pesan melalui WhatsApp.</p><a class="button button-footer" href="https://maps.google.com/?q=Kedai+Kopi+Kita+Sukoharjo" target="_blank" rel="noopener noreferrer">Cari di Google Maps <span aria-hidden="true">↗</span></a><a class="footer-wa" href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">WhatsApp: +62 895-2790-7852</a></div>
+      <div class="footer-column"><h3>Jelajahi</h3><a href="index.html">Beranda</a><a href="menu.html">Semua Menu</a><a href="rsvp.html">Pesan</a><a href="space.html">Ruang</a><a href="panduan.html">Ketentuan &amp; Kebijakan</a><a href="contact.html">Kontak</a></div>
+      <div class="footer-column footer-location"><h3>Hubungi &amp; Lokasi</h3><p>Sukoharjo · Tanya promo atau pesan melalui WhatsApp.</p><a class="button button-footer" href="https://maps.google.com/?q=Kedai+Kopi+Kita+Sukoharjo" target="_blank" rel="noopener noreferrer">Cari di Google Maps</a><a class="footer-wa" href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">WhatsApp: +62 895-2790-7852</a></div>
     </div>
     <div class="footer-bottom"><span>© <span id="current-year">2026</span> Kopi Kita. Teman cerita, setiap hari.</span><a href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">WhatsApp +62 895-2790-7852</a></div>
   </footer>

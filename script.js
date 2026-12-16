@@ -420,58 +420,154 @@ if (hero && heroBackground && !window.matchMedia("(prefers-reduced-motion: reduc
 
 const searchPanel = document.querySelector("#header-search-panel");
 const searchToggle = document.querySelector(".search-toggle");
-const searchInput = document.querySelector("#homepage-search");
-const searchStatus = document.querySelector(".product-search-status");
-const searchableProducts = [...document.querySelectorAll(".favorite-carousel [data-product-card]")];
+const searchInput = document.querySelector("#site-search-input");
+const searchResults = document.querySelector("#site-search-results");
+const searchCount = document.querySelector("#site-search-count");
+const searchResultList = document.querySelector("#site-search-result-list");
+const siteSearchEntries = [
+  { title: "Caramel Latte", category: "Menu · Kopi", description: "Rp20.000/gelas. Espresso lembut dengan susu segar dan karamel.", terms: "latte espresso susu karamel kopi manis", href: "pages/menu.html#daftar-menu" },
+  { title: "Mocha", category: "Menu · Kopi", description: "Rp20.000/gelas. Espresso pekat, cokelat klasik, dan krim lembut.", terms: "kopi cokelat chocolate espresso", href: "pages/menu.html#daftar-menu" },
+  { title: "Americano", category: "Menu · Kopi", description: "Rp19.000/gelas. Espresso murni dengan rasa kopi yang tegas.", terms: "kopi hitam espresso tanpa gula", href: "pages/menu.html#daftar-menu" },
+  { title: "Cappuccino", category: "Menu · Kopi", description: "Rp18.000/gelas. Espresso, susu hangat, dan microfoam bertabur cokelat.", terms: "kopi susu klasik foam", href: "pages/menu.html#daftar-menu" },
+  { title: "Taro Latte", category: "Menu · Non-kopi", description: "Rp20.000/gelas. Talas lembut dengan susu creamy dan manis ringan.", terms: "taro talas non kopi susu", href: "pages/menu.html#daftar-menu" },
+  { title: "Pandan Latte", category: "Menu · Non-kopi", description: "Rp20.000/gelas. Pandan harum dengan susu creamy dan manis tropis.", terms: "non kopi susu pandan", href: "pages/menu.html#daftar-menu" },
+  { title: "Milk Oreo", category: "Menu · Non-kopi", description: "Rp20.000/gelas. Susu dingin segar dengan remahan biskuit Oreo.", terms: "non kopi susu biskuit creamy", href: "pages/menu.html#daftar-menu" },
+  { title: "Red Velvet", category: "Menu · Non-kopi", description: "Rp20.000/gelas. Cokelat ringan dengan sentuhan vanila.", terms: "non kopi cokelat chocolate vanila", href: "pages/menu.html#daftar-menu" },
+  { title: "Chocolate Milk", category: "Menu · Non-kopi", description: "Rp15.000/gelas. Susu cokelat dingin dengan rasa cokelat pekat.", terms: "es cokelat susu coklat minuman dingin", href: "pages/menu.html#daftar-menu" },
+  { title: "Es Teh Original", category: "Menu · Teh", description: "Rp8.000/gelas. Teh hitam dingin yang segar dan ringan.", terms: "tea teh minuman dingin", href: "pages/menu.html#daftar-menu" },
+  { title: "Es Lemon Tea", category: "Menu · Teh", description: "Rp12.000/gelas. Teh hitam dan lemon segar dengan rasa manis-asam.", terms: "tea teh lemon jeruk citrus", href: "pages/menu.html#daftar-menu" },
+  { title: "Es Milk Tea", category: "Menu · Teh", description: "Rp15.000/gelas. Teh hitam berpadu susu creamy.", terms: "tea teh susu minuman dingin", href: "pages/menu.html#daftar-menu" },
+  { title: "Roti Bakar Cokelat Keju", category: "Menu · Camilan", description: "Rp10.000/porsi. Roti panggang dengan cokelat manis dan keju gurih.", terms: "roti makanan snack camilan coklat", href: "pages/menu.html#daftar-menu" },
+  { title: "Kentang Goreng", category: "Menu · Camilan", description: "Rp10.000/porsi. Kentang keemasan yang garing dengan saus cocol.", terms: "kentang makanan snack gurih", href: "pages/menu.html#daftar-menu" },
+  { title: "Pisang Cokelat Lumer", category: "Menu · Camilan", description: "Rp12.000/porsi. Pisang goreng renyah dengan isian cokelat lumer.", terms: "pisang makanan snack coklat manis", href: "pages/menu.html#daftar-menu" },
+  { title: "Mozzarella Sticks", category: "Menu · Camilan", description: "Rp15.000/porsi. Stik mozzarella renyah dengan saus cocol.", terms: "keju makanan snack gurih", href: "pages/menu.html#daftar-menu" },
+  { title: "Donat Cokelat", category: "Menu · Dessert", description: "Rp10.000/porsi. Donat empuk berlapis glasir cokelat.", terms: "donut makanan kue manis dessert", href: "pages/menu.html#daftar-menu" },
+  { title: "Brownies Cokelat", category: "Menu · Dessert", description: "Rp10.000/porsi. Brownies cokelat lembut dengan taburan meses.", terms: "brownie makanan kue manis dessert", href: "pages/menu.html#daftar-menu" },
+  { title: "Croissant Cokelat", category: "Menu · Dessert", description: "Rp12.000/porsi. Croissant renyah dengan cokelat dan meses.", terms: "pastry makanan kue manis dessert", href: "pages/menu.html#daftar-menu" },
+  { title: "Lava Cake Cokelat", category: "Menu · Dessert", description: "Rp15.000/porsi. Kue cokelat lembut dengan bagian tengah yang lumer.", terms: "cake makanan kue manis dessert", href: "pages/menu.html#daftar-menu" },
+  { title: "Voucher Teman Ngopi · TEMAN10", category: "Promo · Voucher", description: "Diskon 10% untuk satu minuman favorit. Berlaku 3 hari sejak diklaim.", terms: "promo diskon sepuluh persen kopi minuman", href: "pages/promo.html" },
+  { title: "Voucher Teman Cerita · CERITA5000", category: "Promo · Voucher", description: "Potongan Rp5.000 dengan minimal belanja Rp40.000. Berlaku 3 hari.", terms: "promo diskon lima ribu 5000 pesanan bersama", href: "pages/promo.html" },
+  { title: "Voucher Momen Kopi Kita · EVENTKITA10", category: "Promo · Voucher", description: "Diskon 10% untuk satu minuman, tanpa minimum belanja.", terms: "promo diskon event sepuluh persen", href: "pages/promo.html" },
+  { title: "Beranda Kopi Kita", category: "Halaman", description: "Menu favorit, suasana kedai, promo, jam operasional, dan ulasan pelanggan.", terms: "home halaman utama cerita kopi", href: "#beranda" },
+  { title: "Menu Kopi Kita", category: "Halaman", description: "Jelajahi kopi, minuman non-kopi, teh, camilan, dan dessert beserta harganya.", terms: "daftar menu makanan minuman harga", href: "pages/menu.html#daftar-menu" },
+  { title: "Promo & Voucher", category: "Halaman", description: "Lihat promo, kode voucher, diskon minuman, dan potongan pesanan.", terms: "hemat spesial diskon teman ngopi teman cerita", href: "pages/promo.html" },
+  { title: "Pesan & Reservasi", category: "Halaman", description: "Pesan menu, reservasi meja, dan konfirmasi pesanan melalui WhatsApp.", terms: "order pemesanan meja qris pembayaran whatsapp", href: "pages/rsvp.html" },
+  { title: "Ruang & Suasana", category: "Halaman", description: "Kenali ruang untuk bekerja, berkumpul, mengobrol, atau beristirahat.", terms: "tempat kedai area nyaman kerja kumpul", href: "pages/space.html" },
+  { title: "Tentang Kopi Kita", category: "Halaman", description: "Cerita, identitas, dan suasana kedai Kopi Kita di Sukoharjo.", terms: "about cerita kedai identitas sukoharjo", href: "pages/about.html" },
+  { title: "Kontak & Lokasi", category: "Informasi", description: "WhatsApp +62 895-2790-7852, peta, dan lokasi Kopi Kita di Sukoharjo.", terms: "alamat hubungi telepon maps google 6289527907852 89527907852", href: "pages/contact.html" },
+  { title: "Jam Operasional", category: "Informasi", description: "Kedai buka setiap hari pukul 15.00–23.00 WIB.", terms: "jam buka operasional kapan hari", href: "pages/contact.html" },
+  { title: "Ketentuan & Kebijakan", category: "Informasi", description: "Informasi pesanan, reservasi, voucher, privasi, dan layanan pihak ketiga.", terms: "syarat aturan kebijakan privasi layanan", href: "pages/panduan.html" },
+  { title: "Ulasan Pelanggan", category: "Halaman", description: "Baca cerita dan pengalaman teman-teman Kopi Kita.", terms: "review testimoni pengalaman pelanggan", href: "#reviews-title" }
+];
 
-function filterHomepageProducts(query) {
-  if (!searchableProducts.length) return 0;
-  const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("id");
-  const term = normalize(query.trim());
-  const matches = searchableProducts.filter((card) => normalize(card.textContent).includes(term));
+function normalizeSearchText(value) {
+  return value
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("id")
+    .replace(/(\d)[.,](?=\d)/g, "$1")
+    .replace(/coklat/g, "cokelat")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
 
-  searchableProducts.forEach((card) => {
-    card.hidden = term.length > 0 && !matches.includes(card);
-    if (!card.hidden) card.classList.add("is-visible");
+function renderSiteSearchResults(query) {
+  if (!searchResults || !searchCount || !searchResultList) return [];
+  const rawQuery = query.trim();
+  const normalizedQuery = normalizeSearchText(rawQuery);
+  searchPanel?.classList.toggle("has-results", normalizedQuery.length > 0);
+  searchResults.hidden = normalizedQuery.length === 0;
+  searchResultList.replaceChildren();
+
+  if (!normalizedQuery) {
+    searchCount.textContent = "";
+    return [];
+  }
+
+  const terms = normalizedQuery.split(/\s+/);
+  if (terms.join("").length < 2) {
+    searchCount.textContent = "Ketik minimal 2 karakter untuk mencari.";
+    return [];
+  }
+
+  const matches = siteSearchEntries
+    .map((entry) => {
+      const title = normalizeSearchText(entry.title);
+      const searchableText = normalizeSearchText(`${entry.title} ${entry.category} ${entry.description} ${entry.terms}`);
+      return {
+        entry,
+        score: title === normalizedQuery ? 0 : title.startsWith(normalizedQuery) ? 1 : title.includes(normalizedQuery) ? 2 : 3,
+        matches: terms.every((term) => searchableText.includes(term))
+      };
+    })
+    .filter((result) => result.matches)
+    .sort((first, second) => first.score - second.score);
+  const visibleMatches = matches.slice(0, 8);
+
+  searchCount.textContent = matches.length
+    ? `Menampilkan ${visibleMatches.length} dari ${matches.length} hasil.`
+    : `Belum ada hasil untuk “${rawQuery}”. Coba kata kunci lain.`;
+
+  visibleMatches.forEach(({ entry }) => {
+    const link = document.createElement("a");
+    link.className = "site-search-result";
+    link.href = entry.href.startsWith("pages/")
+      ? entry.href.slice("pages/".length)
+      : entry.href;
+
+    const category = document.createElement("span");
+    category.textContent = entry.category;
+    const title = document.createElement("strong");
+    title.textContent = entry.title;
+    const description = document.createElement("small");
+    description.textContent = entry.description;
+
+    link.append(category, title, description);
+    searchResultList.append(link);
   });
 
-  const carousel = document.querySelector(".favorite-carousel");
-  if (carousel) carousel.classList.toggle("is-searching", term.length > 0);
-
-  if (searchStatus) {
-    searchStatus.hidden = term.length === 0;
-    searchStatus.textContent = matches.length
-      ? `${matches.length} menu ditemukan untuk “${query.trim()}”.`
-      : `Belum ada menu yang cocok dengan “${query.trim()}”. Coba kata kunci lain.`;
-  }
-  return matches.length;
+  return visibleMatches;
 }
 
 if (searchPanel && searchToggle && searchInput) {
+  const closeSearch = () => {
+    searchPanel.hidden = true;
+    searchToggle.setAttribute("aria-expanded", "false");
+    searchToggle.setAttribute("aria-label", "Buka pencarian");
+    searchInput.value = "";
+    renderSiteSearchResults("");
+  };
+
   searchToggle.addEventListener("click", () => {
     const shouldOpen = searchPanel.hidden;
     searchPanel.hidden = !shouldOpen;
     searchToggle.setAttribute("aria-expanded", String(shouldOpen));
     searchToggle.setAttribute("aria-label", shouldOpen ? "Tutup pencarian" : "Buka pencarian");
     if (shouldOpen) requestAnimationFrame(() => searchInput.focus());
-    else {
-      searchInput.value = "";
-      filterHomepageProducts("");
-    }
+    else closeSearch();
   });
 
-  searchInput.addEventListener("input", () => filterHomepageProducts(searchInput.value));
+  searchInput.addEventListener("input", () => renderSiteSearchResults(searchInput.value));
+  searchInput.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown") {
+      const firstResult = searchResultList?.querySelector("a");
+      if (firstResult) {
+        event.preventDefault();
+        firstResult.focus();
+      }
+    } else if (event.key === "Escape") {
+      closeSearch();
+      searchToggle.focus();
+    }
+  });
   searchPanel.addEventListener("submit", (event) => {
     event.preventDefault();
-    filterHomepageProducts(searchInput.value);
-    document.querySelector("#menu")?.scrollIntoView({ behavior: "smooth" });
+    searchResultList?.querySelector("a")?.click();
   });
 
   document.addEventListener("click", (event) => {
     if (!searchPanel.hidden && !searchPanel.contains(event.target) && !searchToggle.contains(event.target)) {
-      searchPanel.hidden = true;
-      searchToggle.setAttribute("aria-expanded", "false");
-      searchToggle.setAttribute("aria-label", "Buka pencarian");
+      closeSearch();
     }
   });
 }
@@ -647,7 +743,6 @@ function initGlassy3DCarousel() {
 
   cards.forEach((card, index) => {
     card.addEventListener("click", (event) => {
-      if (favoriteWrap.classList.contains("is-searching")) return;
       if (index !== activeIndex) {
         event.preventDefault();
         event.stopPropagation();
@@ -679,7 +774,6 @@ function initGlassy3DCarousel() {
   }
 
   track.addEventListener("pointerdown", (event) => {
-    if (favoriteWrap.classList.contains("is-searching")) return;
     if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
 
     suppressClickUntil = 0;

@@ -4,7 +4,8 @@ Website responsif Kopi Kita menggunakan HTML, CSS, dan JavaScript. Konten halama
 
 ## Isi project
 
-- `index.html` — halaman utama
+- `index.html` — pengarah dari alamat utama situs ke beranda
+- `pages/index.html` — halaman utama
 - `pages/menu.html` — katalog menu dan keranjang
 - `pages/rsvp.html` — formulir pesan dan reservasi
 - `pages/space.html` — informasi ruang kedai
@@ -25,7 +26,7 @@ Website responsif Kopi Kita menggunakan HTML, CSS, dan JavaScript. Konten halama
 ## Menjalankan secara lokal
 
 1. Buka folder project di Visual Studio Code.
-2. Jalankan `index.html` dengan ekstensi **Live Server**.
+2. Jalankan `index.html` dengan ekstensi **Live Server**; beranda akan terbuka di `pages/index.html`.
 3. Buka alamat lokal yang ditampilkan Live Server, lalu uji navigasi ke halaman Menu, Pesan, Ruang, Tentang Kami, Promo, Ketentuan, dan Kontak.
 
 Project tidak memerlukan `npm install` atau perintah build. Menjalankannya melalui server lokal lebih disarankan daripada membuka file langsung agar navigasi dan penyimpanan keranjang berperilaku konsisten.

@@ -385,9 +385,7 @@ function renderCatalog() {
     const hasMore = filtered.length > visibleLimit;
     showMoreBtn.hidden = !hasMore;
     showMoreBtn.setAttribute("aria-expanded", String(expanded));
-    showMoreBtn.innerHTML = expanded
-      ? 'Tampilkan Lebih Sedikit <span aria-hidden="true">↑</span>'
-      : 'Lihat Menu Lainnya <span aria-hidden="true">↓</span>';
+    showMoreBtn.textContent = expanded ? "Tampilkan Lebih Sedikit" : "Lihat Menu Lainnya";
   }
 }
 
