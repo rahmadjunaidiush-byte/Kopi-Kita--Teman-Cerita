@@ -414,13 +414,13 @@ function createCheckoutUrl(entries, subtotal, voucherResult, customerName) {
     `Subtotal: ${formatRupiah(subtotal)}`,
     ...voucherLines,
     `Total: ${formatRupiah(subtotal - voucherResult.discount)}`,
-    "Mohon kirim QRIS otomatis untuk pembayaran pesanan ini.",
-    "Mohon info ketersediaan dan biaya pengantaran. Terima kasih!"
+    "Mohon konfirmasi ketersediaan menu dan biaya pengantaran.",
+    "Setelah pesanan dikonfirmasi, mohon kirimkan QRIS untuk pembayaran. Terima kasih!"
   ].join("\n");
   return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
 }
 
-function renderMenuCart() {
+function renderMenuCart(renderItems = true) {
   const entries = Object.entries(cart);
   const customerName = customerNameInput?.value.trim() || "";
   const totalItems = entries.reduce((sum, [, qty]) => sum + qty, 0);
@@ -451,8 +451,8 @@ function renderMenuCart() {
   if (cartEmptyEl) cartEmptyEl.hidden = entries.length > 0;
   if (cartSummaryEl) cartSummaryEl.hidden = entries.length === 0;
   if (cartQrisEl) cartQrisEl.hidden = entries.length === 0;
-  if (cartItemsEl) {
-    cartItemsEl.hidden = entries.length === 0;
+  if (cartItemsEl) cartItemsEl.hidden = entries.length === 0;
+  if (cartItemsEl && renderItems) {
     const itemsHeading = entries.length
       ? `<div class="menu-cart-items-heading"><span>Daftar pesanan</span><span>${totalItems} item</span></div>`
       : "";
@@ -634,7 +634,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 document.addEventListener("kopi-kita:voucher-change", renderMenuCart);
 customerNameInput?.addEventListener("input", () => {
   customerNameInput.setCustomValidity(customerNameInput.value.trim() ? "" : "Masukkan nama pemesan.");
-  renderMenuCart();
+  renderMenuCart(false);
 });
 checkoutEl?.addEventListener("click", (event) => {
   if (customerNameInput?.value.trim()) return;

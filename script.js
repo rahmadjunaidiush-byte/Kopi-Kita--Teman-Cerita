@@ -67,7 +67,7 @@ function saveCart() {
   }
 }
 
-function renderCart() {
+function renderCart(renderItems = true) {
   const entries = Object.entries(cart);
   const customerName = customerNameInput?.value.trim() || "";
   const totalItems = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
@@ -104,7 +104,8 @@ function renderCart() {
   const isSubpage = window.location.pathname.includes("/pages/");
   const imagePrefix = isSubpage ? "../" : "";
 
-  cartItems.innerHTML = entries.length ? `
+  if (renderItems) {
+    cartItems.innerHTML = entries.length ? `
     <figure class="cart-brand-banner">
       <img src="${imagePrefix}assets/images/kopi-kita-coffee-cart-banner.png" alt="Keranjang berisi racikan Kopi Kita di atas meja kayu" loading="lazy">
       <figcaption>
@@ -135,6 +136,7 @@ function renderCart() {
           </div>
         </article>`;
     }).join("")}` : "";
+  }
 
   const drawerCount = document.querySelector(".drawer-count");
   if (drawerCount) drawerCount.textContent = `${totalItems} item`;
@@ -187,8 +189,8 @@ function createCheckoutUrl(entries, subtotal, voucherResult, customerName) {
     `Subtotal: ${formatRupiah(subtotal)}`,
     ...voucherLines,
     `Total: ${formatRupiah(subtotal - voucherResult.discount)}`,
-    "Mohon kirim QRIS otomatis untuk pembayaran pesanan ini.",
-    "Mohon info ketersediaan dan biaya pengantaran. Terima kasih!"
+    "Mohon konfirmasi ketersediaan menu dan biaya pengantaran.",
+    "Setelah pesanan dikonfirmasi, mohon kirimkan QRIS untuk pembayaran. Terima kasih!"
   ].join("\n");
   return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
 }
@@ -841,7 +843,7 @@ function initContactForm() {
 document.addEventListener("kopi-kita:voucher-change", renderCart);
 customerNameInput?.addEventListener("input", () => {
   customerNameInput.setCustomValidity(customerNameInput.value.trim() ? "" : "Masukkan nama pemesan.");
-  renderCart();
+  renderCart(false);
 });
 checkoutButton?.addEventListener("click", (event) => {
   if (customerNameInput?.value.trim()) return;
