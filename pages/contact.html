@@ -83,8 +83,8 @@
         <form class="contact-form reveal" id="contact-form">
           <div class="contact-form-heading">
             <p class="eyebrow">Kirim Pesan</p>
-            <h2>Ceritakan kebutuhanmu</h2>
-            <p>Pesanmu akan dibuka langsung melalui WhatsApp.</p>
+            <h2>Komplain &amp; Kepuasan Pelanggan</h2>
+            <p>Ceritakan pengalamanmu. Pesan akan dibuka langsung melalui WhatsApp.</p>
           </div>
           <div class="contact-field">
             <label for="contact-name">Nama</label>
@@ -95,24 +95,138 @@
             <input id="contact-email" name="contact" type="text" placeholder="Contoh: 0812..." required>
           </div>
           <div class="contact-field contact-field-full">
-            <label for="contact-subject">Keperluan</label>
-            <select id="contact-subject" name="subject">
-              <option>Pertanyaan Umum</option>
-              <option>Masukan tentang Menu</option>
-              <option>Masukan tentang Pelayanan</option>
-              <option>Keluhan Pelanggan</option>
-              <option>Reservasi Meja</option>
-              <option>Pesanan atau Menu</option>
-              <option>Kerja Sama</option>
-              <option>Acara Khusus</option>
+            <label for="contact-feedback-type">Jenis Pesan</label>
+            <select id="contact-feedback-type" name="feedbackType">
+              <option value="😊 Kepuasan Pelanggan">😊 Kepuasan Pelanggan</option>
+              <option value="⚠️ Komplain Pelanggan">⚠️ Komplain Pelanggan</option>
+              <option value="🍽️ Masukan tentang Menu">🍽️ Masukan tentang Menu</option>
+              <option value="🤝 Masukan tentang Pelayanan">🤝 Masukan tentang Pelayanan</option>
+              <option value="💬 Pertanyaan Umum">💬 Pertanyaan Umum</option>
+              <option value="🪑 Reservasi Meja">🪑 Reservasi Meja</option>
+              <option value="🛍️ Pesanan atau Menu">🛍️ Pesanan atau Menu</option>
+              <option value="🤝 Kerja Sama">🤝 Kerja Sama</option>
+              <option value="🎉 Acara Khusus">🎉 Acara Khusus</option>
             </select>
           </div>
           <div class="contact-field contact-field-full">
-            <label for="contact-message">Pesan</label>
-            <textarea id="contact-message" name="message" rows="5" placeholder="Tulis pesan atau pertanyaanmu..." required></textarea>
+            <span class="contact-label">Tingkat Kepuasan</span>
+            <fieldset class="rating-picker" aria-label="Tingkat kepuasan">
+              <legend class="visually-hidden">Pilih tingkat kepuasan</legend>
+              <label>
+                <input type="radio" name="rating" value="1 - Tidak Puas">
+                <span>⭐<small>Tidak Puas</small></span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="2 - Kurang Puas">
+                <span>⭐⭐<small>Kurang Puas</small></span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="3 - Cukup Puas">
+                <span>⭐⭐⭐<small>Cukup Puas</small></span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="4 - Puas">
+                <span>⭐⭐⭐⭐<small>Puas</small></span>
+              </label>
+              <label>
+                <input type="radio" name="rating" value="5 - Sangat Puas" checked>
+                <span>⭐⭐⭐⭐⭐<small>Sangat Puas</small></span>
+              </label>
+            </fieldset>
+          </div>
+          <div class="contact-field">
+            <label for="contact-visit-date">Tanggal Kunjungan</label>
+            <input id="contact-visit-date" name="visitDate" type="date">
+          </div>
+          <div class="contact-field">
+            <label for="contact-area">Bagian yang Dinilai</label>
+            <select id="contact-area" name="area">
+              <option value="Pelayanan">Pelayanan</option>
+              <option value="Menu / Rasa">Menu / Rasa</option>
+              <option value="Suasana / Fasilitas">Suasana / Fasilitas</option>
+              <option value="Pesanan / Pembayaran">Pesanan / Pembayaran</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="contact-field">
+            <label for="contact-menu">Menu yang Dikomplain atau Dinilai</label>
+            <select id="contact-menu" name="menu">
+              <option value="Tidak ada / belum memilih">Tidak ada / belum memilih</option>
+              <option>Caramel Latte</option>
+              <option>Mocha</option>
+              <option>Americano</option>
+              <option>Cappuccino</option>
+              <option>Taro Latte</option>
+              <option>Pandan Latte</option>
+              <option>Milk Oreo</option>
+              <option>Red Velvet</option>
+              <option>Chocolate Milk</option>
+              <option>Es Teh Original</option>
+              <option>Es Lemon Tea</option>
+              <option>Es Milk Tea</option>
+              <option>Roti Bakar Cokelat Keju</option>
+              <option>Kentang Goreng</option>
+              <option>Pisang Cokelat Lumer</option>
+              <option>Mozzarella Sticks</option>
+              <option>Donat Cokelat</option>
+              <option>Brownies Cokelat</option>
+              <option>Croissant Cokelat</option>
+              <option>Lava Cake Cokelat</option>
+            </select>
+          </div>
+          <div class="contact-field contact-field-full">
+            <label for="contact-photo">Foto Menu atau Pelayanan</label>
+            <input id="contact-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+            <p class="contact-file-note">Setelah WhatsApp terbuka, lampirkan foto yang dipilih agar tim dapat memeriksanya. Maksimal 1 foto per pesan.</p>
+          </div>
+          <div class="contact-field contact-field-full">
+            <label for="contact-message">Cerita, Komplain, atau Penilaian</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Tuliskan detail pengalamanmu, menu atau pelayanan yang dinilai, serta tindak lanjut yang diharapkan..." required></textarea>
           </div>
           <button class="button button-dark" type="submit">Kirim via WhatsApp</button>
         </form>
+      </div>
+    </section>
+
+    <section class="page-section soft reviews-section contact-stories" aria-labelledby="contact-stories-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow">Cerita dari teman Kopi Kita</p>
+        <h2 id="contact-stories-title">Momen kecil, rasa yang <em>berarti.</em></h2>
+        <p>Tempat yang nyaman, kopi favorit, dan waktu untuk berbagi cerita. Bagaimana pengalamanmu?</p>
+      </div>
+      <div class="review-grid">
+        <article class="review-card reveal">
+          <img class="contact-review-image" src="../assets/images/contact-cafe-day.jpeg" alt="Area duduk outdoor Kopi Kita di siang hari" loading="lazy">
+          <div class="review-top">
+            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <span class="quote-glyph" aria-hidden="true">”</span>
+          </div>
+          <blockquote>“Tempatnya nyaman buat ngobrol santai. Kopinya jadi teman yang pas untuk melepas penat.”</blockquote>
+          <div class="review-author"><span class="avatar">A</span><span><strong>Andini P.</strong><small>Teman Kopi Kita</small></span></div>
+        </article>
+        <article class="review-card reveal">
+          <img class="contact-review-image" src="../assets/images/contact-cafe-evening.jpeg" alt="Suasana area duduk Kopi Kita pada malam hari" loading="lazy">
+          <div class="review-top">
+            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <span class="quote-glyph" aria-hidden="true">”</span>
+          </div>
+          <blockquote>“Suasana hangat dan bikin betah. Cocok buat menikmati waktu bersama teman.”</blockquote>
+          <div class="review-author"><span class="avatar">R</span><span><strong>Raka M.</strong><small>Teman Kopi Kita</small></span></div>
+        </article>
+        <article class="review-card reveal">
+          <img class="contact-review-image" src="../assets/images/contact-cafe-patio.jpeg" alt="Area patio outdoor Kopi Kita" loading="lazy">
+          <div class="review-top">
+            <div class="stars" aria-label="5 dari 5 bintang">★★★★★</div>
+            <span class="quote-glyph" aria-hidden="true">”</span>
+          </div>
+          <blockquote>“Senang menemukan tempat untuk berhenti sejenak, pesan kopi, dan berbagi cerita.”</blockquote>
+          <div class="review-author"><span class="avatar">N</span><span><strong>Nadia S.</strong><small>Teman Kopi Kita</small></span></div>
+        </article>
+      </div>
+      <p class="review-disclaimer">Cerita dan nama di atas adalah contoh ilustrasi, bukan ulasan pelanggan terverifikasi.</p>
+      <div class="contact-stories-cta">
+        <p>Punya cerita atau masukan untuk kami? Kami senang mendengarnya ⭐</p>
+        <a class="button button-dark" href="https://wa.me/6289527907852?text=Halo%20Kopi%20Kita%2C%20saya%20ingin%20berbagi%20pengalaman..." target="_blank" rel="noopener noreferrer">💬 Bagikan Ceritamu via WhatsApp</a>
       </div>
     </section>
 

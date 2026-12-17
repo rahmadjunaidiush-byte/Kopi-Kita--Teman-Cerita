@@ -910,11 +910,27 @@ function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
 
+  const visitDateInput = form.querySelector("#contact-visit-date");
+  if (visitDateInput) {
+    const today = new Date();
+    const localDate = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+    visitDateInput.max = localDate;
+  }
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = form.querySelector("#contact-name")?.value.trim() || "Pengunjung Kopi Kita";
     const email = form.querySelector("#contact-email")?.value.trim() || "-";
-    const subject = form.querySelector("#contact-subject")?.value || "Pertanyaan Umum";
+    const feedbackType = form.querySelector("#contact-feedback-type")?.value || "Pertanyaan Umum";
+    const rating = form.querySelector('input[name="rating"]:checked')?.value || "-";
+    const visitDate = form.querySelector("#contact-visit-date")?.value || "-";
+    const area = form.querySelector("#contact-area")?.value || "-";
+    const menu = form.querySelector("#contact-menu")?.value || "-";
+    const photo = form.querySelector("#contact-photo")?.files?.[0];
     const message = form.querySelector("#contact-message")?.value.trim() || "-";
 
     const text = [
@@ -922,11 +938,16 @@ function initContactForm() {
       "",
       `Nama: ${name}`,
       `Email / kontak: ${email}`,
-      `Keperluan: ${subject}`,
+      `Jenis pesan: ${feedbackType}`,
+      `Tingkat kepuasan: ${rating}`,
+      `Tanggal kunjungan: ${visitDate}`,
+      `Bagian dinilai: ${area}`,
+      `Menu dinilai: ${menu}`,
+      photo ? "Dokumentasi: 1 foto akan dilampirkan setelah pesan ini dibuka" : "Dokumentasi: Tidak ada foto",
       "",
-      `Pesan: ${message}`,
+      `Detail: ${message}`,
       "",
-      "Terima kasih!"
+      "Mohon dibantu tindak lanjutnya. Terima kasih!"
     ].join("\n");
 
     window.open(`https://wa.me/6289527907852?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
