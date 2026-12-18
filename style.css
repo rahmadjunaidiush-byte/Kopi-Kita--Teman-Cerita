@@ -3381,7 +3381,7 @@ a:focus-visible {
   background: linear-gradient(96deg, rgba(39, 25, 18, 0.84) 0%, rgba(56, 37, 28, 0.58) 58%, rgba(56, 37, 28, 0.38) 100%);
 }
 .space-page .page-hero { background-image: url("assets/images/cafe-interior.jpg"); }
-.about-page .page-hero { background-image: url("assets/images/team.jpg"); }
+.about-page .page-hero { background-image: url("assets/images/cafe-interior.jpg"); }
 .contact-page .page-hero { background-image: url("assets/images/cafe-evening.jpg"); }
 .policies-page .page-hero {
   background: var(--dark-chocolate);
@@ -3747,15 +3747,13 @@ a:focus-visible {
 }
 
 .feature-grid,
-.schedule-grid,
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
-.feature-card,
-.schedule-card {
+.feature-card {
   padding: 28px;
   border: 1px solid rgba(101, 67, 47, 0.14);
   border-radius: 22px;
@@ -3764,14 +3762,12 @@ a:focus-visible {
   transition: transform 0.3s var(--ease-luxury), box-shadow 0.3s ease;
 }
 
-.feature-card:hover,
-.schedule-card:hover {
+.feature-card:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-deep);
 }
 
-.feature-card span,
-.schedule-card small {
+.feature-card span {
   color: var(--coffee-brown);
   font-size: 10px;
   font-weight: 700;
@@ -3779,16 +3775,14 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
-.feature-card h3,
-.schedule-card h3 {
+.feature-card h3 {
   margin: 18px 0 8px;
   color: var(--dark-chocolate);
   font-family: var(--serif);
   font-size: 24px;
 }
 
-.feature-card p,
-.schedule-card p {
+.feature-card p {
   margin: 0;
   color: var(--muted);
   font-size: 13px;
@@ -5583,7 +5577,6 @@ a:focus-visible {
   .review-grid,
   .split-feature,
   .feature-grid,
-  .schedule-grid,
   .product-grid,
   .page-cta,
   .rsvp-form-row,
