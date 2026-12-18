@@ -21,7 +21,6 @@ const cartSummary = document.querySelector(".cart-summary");
 const voucherDiscountRow = document.querySelector(".voucher-discount-row");
 const voucherDiscountLabel = document.querySelector(".voucher-discount-label");
 const voucherDiscount = document.querySelector(".voucher-discount");
-const cartQris = document.querySelector(".cart-qris");
 const cartCounts = [...document.querySelectorAll(".cart-count")];
 const cartTriggers = [...document.querySelectorAll(".cart-trigger")];
 const menuCartSummary = document.querySelector(".menu-cart-summary");
@@ -143,7 +142,6 @@ function renderCart(renderItems = true) {
   if (cartEmpty) cartEmpty.classList.toggle("is-visible", entries.length === 0);
   cartItems.hidden = entries.length === 0;
   if (cartSummary) cartSummary.hidden = entries.length === 0;
-  if (cartQris) cartQris.hidden = entries.length === 0;
   if (cartSubtotal) cartSubtotal.textContent = formatRupiah(totalPrice);
   if (cartTotal) cartTotal.textContent = formatRupiah(finalTotal);
   if (voucherDiscountRow) {
@@ -189,8 +187,7 @@ function createCheckoutUrl(entries, subtotal, voucherResult, customerName) {
     `Subtotal: ${formatRupiah(subtotal)}`,
     ...voucherLines,
     `Total: ${formatRupiah(subtotal - voucherResult.discount)}`,
-    "Mohon konfirmasi ketersediaan menu dan biaya pengantaran.",
-    "Setelah pesanan dikonfirmasi, mohon kirimkan QRIS untuk pembayaran. Terima kasih!"
+    "Mohon konfirmasi ketersediaan menu dan biaya pengantaran."
   ].join("\n");
   return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
 }
@@ -451,7 +448,7 @@ const siteSearchEntries = [
   { title: "Beranda Kopi Kita", category: "Halaman", description: "Menu favorit, suasana kedai, promo, jam operasional, dan ulasan pelanggan.", terms: "home halaman utama cerita kopi", href: "#beranda" },
   { title: "Menu Kopi Kita", category: "Halaman", description: "Jelajahi kopi, minuman non-kopi, teh, camilan, dan dessert beserta harganya.", terms: "daftar menu makanan minuman harga", href: "pages/menu.html#daftar-menu" },
   { title: "Promo & Voucher", category: "Halaman", description: "Lihat promo, kode voucher, diskon minuman, dan potongan pesanan.", terms: "hemat spesial diskon teman ngopi teman cerita", href: "pages/promo.html" },
-  { title: "Pesan & Reservasi", category: "Halaman", description: "Pesan menu, reservasi meja, dan konfirmasi pesanan melalui WhatsApp.", terms: "order pemesanan meja qris pembayaran whatsapp", href: "pages/rsvp.html" },
+  { title: "Pesan & Reservasi", category: "Halaman", description: "Pesan menu, reservasi meja, dan konfirmasi pesanan melalui WhatsApp.", terms: "order pemesanan meja pembayaran whatsapp", href: "pages/rsvp.html" },
   { title: "Ruang & Suasana", category: "Halaman", description: "Kenali ruang untuk bekerja, berkumpul, mengobrol, atau beristirahat.", terms: "tempat kedai area nyaman kerja kumpul", href: "pages/space.html" },
   { title: "Tentang Kopi Kita", category: "Halaman", description: "Cerita, identitas, dan suasana kedai Kopi Kita di Sukoharjo.", terms: "about cerita kedai identitas sukoharjo", href: "pages/about.html" },
   { title: "Kontak & Lokasi", category: "Informasi", description: "WhatsApp +62 895-2790-7852, peta, dan lokasi Kopi Kita di Sukoharjo.", terms: "alamat hubungi telepon maps google 6289527907852 89527907852", href: "pages/contact.html" },
@@ -881,34 +878,111 @@ function initRsvpForm() {
   const form = document.getElementById("rsvp-form");
   if (!form) return;
 
+  const serviceSelect = form.querySelector("#rsvp-type");
+  const timeLabel = form.querySelector("#rsvp-time-label");
+  const quantityLabel = form.querySelector("#rsvp-guests-label");
+  const noteLabel = form.querySelector("#rsvp-note-label");
+  const timeInput = form.querySelector("#rsvp-time");
+  const quantityInput = form.querySelector("#rsvp-guests");
+  const noteInput = form.querySelector("#rsvp-note");
+  const fieldCopy = {
+    "Pesan Minuman": {
+      time: "Jam pengambilan",
+      quantity: "Jumlah gelas",
+      quantityPlaceholder: "Contoh: 2 gelas",
+      note: "Catatan menu",
+      notePlaceholder: "Contoh: 1 Caramel Latte less sugar, 1 Americano"
+    },
+    "Reservasi Meja": {
+      time: "Jam kedatangan",
+      quantity: "Jumlah tamu",
+      quantityPlaceholder: "Contoh: 4 orang",
+      note: "Catatan reservasi",
+      notePlaceholder: "Contoh: meja untuk 4 orang, area outdoor"
+    },
+    "Pesan & Reservasi": {
+      time: "Jam kedatangan",
+      quantity: "Jumlah tamu dan gelas",
+      quantityPlaceholder: "Contoh: 4 orang dan 3 gelas",
+      note: "Catatan menu dan reservasi",
+      notePlaceholder: "Contoh: 3 Caramel Latte less sugar, meja untuk 4 orang"
+    }
+  };
+
+  const updateRsvpFieldCopy = () => {
+    const copy = fieldCopy[serviceSelect?.value] || fieldCopy["Pesan Minuman"];
+    if (timeLabel) timeLabel.textContent = copy.time;
+    if (quantityLabel) quantityLabel.textContent = copy.quantity;
+    if (quantityInput) quantityInput.placeholder = copy.quantityPlaceholder;
+    if (noteLabel) noteLabel.textContent = copy.note;
+    if (noteInput) noteInput.placeholder = copy.notePlaceholder;
+  };
+
+  serviceSelect?.addEventListener("change", updateRsvpFieldCopy);
+  updateRsvpFieldCopy();
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const name = form.querySelector("#rsvp-name")?.value.trim() || "Tamu Kopi Kita";
     const service = form.querySelector("#rsvp-type")?.value || "Pesan Minuman";
-    const time = form.querySelector("#rsvp-time")?.value || "19.00 WIB";
-    const guests = form.querySelector("#rsvp-guests")?.value || "2 orang";
-    const note = form.querySelector("#rsvp-note")?.value.trim() || "-";
+    const serviceLabel = form.querySelector("#rsvp-type option:checked")?.textContent.trim() || service;
+    const time = timeInput?.value.trim() || "Belum ditentukan";
+    const quantity = quantityInput?.value.trim() || "Belum ditentukan";
+    const quantityDescription = quantityLabel?.textContent.trim() || "Jumlah tamu / gelas";
+    const noteDescription = noteLabel?.textContent.trim() || "Catatan";
+    const note = noteInput?.value.trim() || "Tidak ada catatan tambahan";
 
     const message = [
-      `Halo Kopi Kita! Saya ingin ${service}:`,
+      "Halo Kopi Kita! Saya ingin mengajukan:",
       "",
+      `Keperluan: ${serviceLabel}`,
       `Nama: ${name}`,
-      `Jam kedatangan: ${time}`,
-      `Jumlah tamu / porsi: ${guests}`,
-      `Catatan pesanan: ${note}`,
+      `${timeLabel?.textContent.trim() || "Perkiraan waktu"}: ${time}`,
+      `${quantityDescription}: ${quantity}`,
+      `${noteDescription}: ${note}`,
       "",
-      "Mohon konfirmasinya. Terima kasih!"
+      "Mohon konfirmasi ketersediaan dan detailnya. Terima kasih!"
     ].join("\n");
 
     const url = `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
-    showToast("Membuka WhatsApp dengan detail pesananmu...");
+    showToast("Tinjau pesannya, lalu tekan Kirim di WhatsApp.");
   });
 }
 
 function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
+
+  const progressLinks = [...form.querySelectorAll(".contact-form-progress a")];
+  const progressTargets = progressLinks
+    .map((link) => form.querySelector(link.hash))
+    .filter(Boolean);
+
+  const setCurrentProgressLink = (activeLink) => {
+    progressLinks.forEach((link) => {
+      const isActive = link === activeLink;
+      link.classList.toggle("is-current", isActive);
+      if (isActive) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  progressLinks.forEach((link) => {
+    link.addEventListener("click", () => setCurrentProgressLink(link));
+  });
+
+  if ("IntersectionObserver" in window && progressTargets.length === progressLinks.length) {
+    const progressObserver = new IntersectionObserver((entries) => {
+      const activeTarget = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0]?.target;
+      if (!activeTarget) return;
+      const activeLink = progressLinks.find((link) => link.hash === `#${activeTarget.id}`);
+      if (activeLink) setCurrentProgressLink(activeLink);
+    }, { rootMargin: "-140px 0px -60% 0px" });
+    progressTargets.forEach((target) => progressObserver.observe(target));
+  }
 
   const visitDateInput = form.querySelector("#contact-visit-date");
   if (visitDateInput) {
@@ -925,11 +999,12 @@ function initContactForm() {
     event.preventDefault();
     const name = form.querySelector("#contact-name")?.value.trim() || "Pengunjung Kopi Kita";
     const email = form.querySelector("#contact-email")?.value.trim() || "-";
-    const feedbackType = form.querySelector("#contact-feedback-type")?.value || "Pertanyaan Umum";
+    const feedbackType = form.querySelector('input[name="feedbackType"]:checked')?.value || "Pertanyaan Umum";
     const rating = form.querySelector('input[name="rating"]:checked')?.value || "-";
     const visitDate = form.querySelector("#contact-visit-date")?.value || "-";
     const area = form.querySelector("#contact-area")?.value || "-";
-    const menu = form.querySelector("#contact-menu")?.value || "-";
+    const menu = [...form.querySelectorAll('input[name="menu"]:checked')]
+      .map((input) => input.value);
     const photo = form.querySelector("#contact-photo")?.files?.[0];
     const message = form.querySelector("#contact-message")?.value.trim() || "-";
 
@@ -942,7 +1017,7 @@ function initContactForm() {
       `Tingkat kepuasan: ${rating}`,
       `Tanggal kunjungan: ${visitDate}`,
       `Bagian dinilai: ${area}`,
-      `Menu dinilai: ${menu}`,
+      `Menu terkait: ${menu.length ? menu.join(", ") : "Tidak ada / belum memilih"}`,
       photo ? "Dokumentasi: 1 foto akan dilampirkan setelah pesan ini dibuka" : "Dokumentasi: Tidak ada foto",
       "",
       `Detail: ${message}`,

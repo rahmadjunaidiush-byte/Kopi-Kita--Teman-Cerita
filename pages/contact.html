@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
+  <script src="menu-data.js" defer></script>
+  <script src="contact-menu.js" defer></script>
   <script src="../script.js" defer></script>
   <script src="../welcome.js" defer></script>
 </head>
@@ -44,72 +46,110 @@
   </header>
 
   <main>
-    <section class="page-hero">
-      <div class="page-hero-inner">
-        <p class="eyebrow">Mari Terhubung</p>
-        <h1>Ada cerita, pertanyaan, atau <em>undangan singgah?</em></h1>
-        <p>Tim Kopi Kita siap membantu tentang reservasi, menu, ketersediaan ruang, dan kerja sama.</p>
+    <section class="page-hero contact-hero">
+      <div class="page-hero-inner contact-hero-inner">
+        <div class="contact-hero-copy">
+          <p class="eyebrow">Kopi Kita · Sukoharjo</p>
+          <h1>Ada cerita? Kami siap <em>mendengarkan.</em></h1>
+          <p>Punya pertanyaan, masukan, atau ingin merencanakan kunjungan? Pilih cara yang paling nyaman untuk menghubungi kami.</p>
+          <div class="contact-hero-actions">
+            <a class="button button-gold" href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>
+            <a class="contact-hero-secondary" href="#contact-form">Kirim masukan <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <div class="contact-hours-badge" aria-label="Buka setiap hari pukul 15.00 sampai 23.00 WIB">
+          <span class="contact-hours-dot" aria-hidden="true"></span>
+          <span class="contact-hours-caption">Kami buka setiap hari</span>
+          <strong>15<span>:</span>00</strong>
+          <span class="contact-hours-divider" aria-hidden="true"></span>
+          <strong>23<span>:</span>00</strong>
+          <span class="contact-hours-caption">Waktu Indonesia Barat</span>
+        </div>
       </div>
     </section>
 
-    <section class="page-section">
+    <section class="page-section contact-intake-section">
       <div class="contact-grid">
-        <div class="contact-cards reveal">
+        <aside class="contact-cards reveal" aria-label="Informasi kontak Kopi Kita">
+          <div class="contact-aside-heading">
+            <p class="eyebrow">Pilih cara menghubungi</p>
+            <h2>Selalu ada ruang untuk <em>cerita.</em></h2>
+            <p>Kami siap membantu sebelum, saat, maupun setelah kunjunganmu.</p>
+          </div>
           <article class="contact-card">
-            <span class="contact-card-icon" aria-hidden="true">W</span>
-            <div>
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M20 11.5a7.5 7.5 0 0 1-11.2 6.5L4 19l1.1-4.1A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 9.2c.4 1.7 2.1 3.4 3.8 3.8l1-1 1.8.8-.2 1.5c-3.1.6-6.9-3.2-6.3-6.3l1.5-.2.8 1.8-1 1Z" fill="currentColor"/></svg>
+            </span>
+            <div class="contact-card-copy">
+              <span class="contact-card-kicker">RESPON LANGSUNG</span>
               <h3>WhatsApp</h3>
-              <p>Pesan dan konfirmasi pesanan dengan cepat.</p>
+              <p>Untuk bertanya atau konfirmasi pesanan.</p>
               <a href="https://wa.me/6289527907852" target="_blank" rel="noopener noreferrer">+62 895-2790-7852</a>
             </div>
           </article>
           <article class="contact-card">
-            <span class="contact-card-icon" aria-hidden="true">L</span>
-            <div>
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M19 10.2c0 5-7 11-7 11s-7-6-7-11a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="10" r="2.4" stroke="currentColor" stroke-width="1.7"/></svg>
+            </span>
+            <div class="contact-card-copy">
+              <span class="contact-card-kicker">SINGGAH LANGSUNG</span>
               <h3>Lokasi</h3>
               <p>Sukoharjo, Jawa Tengah</p>
               <a href="https://maps.google.com/?q=Kedai+Kopi+Kita+Sukoharjo" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
             </div>
           </article>
           <article class="contact-card">
-            <span class="contact-card-icon" aria-hidden="true">J</span>
-            <div>
+            <span class="contact-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3.2 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div class="contact-card-copy">
+              <span class="contact-card-kicker">SETIAP HARI</span>
               <h3>Jam Buka</h3>
-              <p>Setiap hari, pukul 15.00–23.00 WIB</p>
+              <p>15.00–23.00 WIB</p>
             </div>
           </article>
-        </div>
+          <div class="contact-aside-note">
+            <span aria-hidden="true">✦</span>
+            <p>Lebih nyaman bercerita lewat formulir? Pesanmu akan disiapkan untuk dikirim melalui WhatsApp.</p>
+          </div>
+        </aside>
 
-        <form class="contact-form reveal" id="contact-form">
+        <form class="contact-form contact-form-redesign reveal" id="contact-form">
           <div class="contact-form-heading">
-            <p class="eyebrow">Kirim Pesan</p>
-            <h2>Komplain &amp; Kepuasan Pelanggan</h2>
-            <p>Ceritakan pengalamanmu. Pesan akan dibuka langsung melalui WhatsApp.</p>
+            <span class="contact-form-kicker"><span aria-hidden="true"></span> FORMULIR KOMPLAIN &amp; LAYANAN</span>
+            <h2>Cerita kamu berarti.</h2>
+            <p>Sampaikan pertanyaan atau pengalamanmu. Kami akan membuka pesan ini di WhatsApp.</p>
           </div>
-          <div class="contact-field">
-            <label for="contact-name">Nama</label>
-            <input id="contact-name" name="name" type="text" placeholder="Nama kamu" required>
+          <nav class="contact-form-progress contact-field-full" aria-label="Navigasi formulir">
+            <a class="is-current" href="#contact-step-topic" aria-current="step"><b>01</b><span>Pilih topik</span></a>
+            <a href="#contact-step-details"><b>02</b><span>Detail pengalaman</span></a>
+            <a href="#contact-step-message"><b>03</b><span>Kirim cerita</span></a>
+          </nav>
+          <p class="contact-step-hint contact-field-full">Klik salah satu langkah untuk langsung menuju bagiannya.</p>
+          <div class="contact-step-heading contact-field-full" id="contact-step-topic">
+            <span>01</span>
+            <div><h3>Pilih topik layanan</h3><p>Apa yang ingin kamu sampaikan?</p></div>
           </div>
-          <div class="contact-field">
-            <label for="contact-email">Email atau Nomor</label>
-            <input id="contact-email" name="contact" type="text" placeholder="Contoh: 0812..." required>
+          <fieldset class="contact-topic-picker contact-field-full">
+            <legend class="visually-hidden">Pilih topik layanan</legend>
+            <div class="contact-topic-options">
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="⚠️ Komplain Pelanggan" checked><span>Komplain Resto</span></label>
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="🍽️ Masukan tentang Menu"><span>Tanya Menu</span></label>
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="🤝 Masukan tentang Pelayanan"><span>Saran Layanan</span></label>
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="😊 Kepuasan Pelanggan"><span>Kepuasan</span></label>
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="💬 Pertanyaan Umum"><span>Pertanyaan Umum</span></label>
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="🪑 Reservasi Meja"><span>Reservasi</span></label>
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="🛍️ Pesanan atau Menu"><span>Pesanan</span></label>
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="🤝 Kerja Sama"><span>Kerja Sama</span></label>
+              <label class="contact-topic-option"><input type="radio" name="feedbackType" value="🎉 Acara Khusus"><span>Acara Khusus</span></label>
+            </div>
+          </fieldset>
+          <div class="contact-step-heading contact-field-full" id="contact-step-details">
+            <span>02</span>
+            <div><h3>Detail pengalaman</h3><p>Bantu kami memahami konteks ceritamu.</p></div>
           </div>
           <div class="contact-field contact-field-full">
-            <label for="contact-feedback-type">Jenis Pesan</label>
-            <select id="contact-feedback-type" name="feedbackType">
-              <option value="😊 Kepuasan Pelanggan">😊 Kepuasan Pelanggan</option>
-              <option value="⚠️ Komplain Pelanggan">⚠️ Komplain Pelanggan</option>
-              <option value="🍽️ Masukan tentang Menu">🍽️ Masukan tentang Menu</option>
-              <option value="🤝 Masukan tentang Pelayanan">🤝 Masukan tentang Pelayanan</option>
-              <option value="💬 Pertanyaan Umum">💬 Pertanyaan Umum</option>
-              <option value="🪑 Reservasi Meja">🪑 Reservasi Meja</option>
-              <option value="🛍️ Pesanan atau Menu">🛍️ Pesanan atau Menu</option>
-              <option value="🤝 Kerja Sama">🤝 Kerja Sama</option>
-              <option value="🎉 Acara Khusus">🎉 Acara Khusus</option>
-            </select>
-          </div>
-          <div class="contact-field contact-field-full">
-            <span class="contact-label">Tingkat Kepuasan</span>
+            <span class="contact-label">Bagaimana pengalamanmu?</span>
             <fieldset class="rating-picker" aria-label="Tingkat kepuasan">
               <legend class="visually-hidden">Pilih tingkat kepuasan</legend>
               <label>
@@ -135,11 +175,11 @@
             </fieldset>
           </div>
           <div class="contact-field">
-            <label for="contact-visit-date">Tanggal Kunjungan</label>
+            <label for="contact-visit-date">Tanggal kunjungan</label>
             <input id="contact-visit-date" name="visitDate" type="date">
           </div>
           <div class="contact-field">
-            <label for="contact-area">Bagian yang Dinilai</label>
+            <label for="contact-area">Bagian yang dinilai</label>
             <select id="contact-area" name="area">
               <option value="Pelayanan">Pelayanan</option>
               <option value="Menu / Rasa">Menu / Rasa</option>
@@ -148,42 +188,53 @@
               <option value="Lainnya">Lainnya</option>
             </select>
           </div>
+          <fieldset class="contact-product-selector contact-field-full">
+            <legend>Menu terkait <span>(bisa pilih lebih dari satu)</span></legend>
+            <p class="contact-product-help">Pilih menu yang ingin kamu sampaikan. Foto dan nama mengikuti katalog.</p>
+            <div class="contact-product-toolbar">
+              <div class="contact-product-filters" role="group" aria-label="Filter kategori menu">
+                <button class="is-active" type="button" data-contact-menu-filter="all" aria-pressed="true">Semua</button>
+                <button type="button" data-contact-menu-filter="coffee" aria-pressed="false">Kopi</button>
+                <button type="button" data-contact-menu-filter="non-coffee" aria-pressed="false">Non-kopi</button>
+                <button type="button" data-contact-menu-filter="tea" aria-pressed="false">Teh</button>
+                <button type="button" data-contact-menu-filter="snack" aria-pressed="false">Camilan</button>
+                <button type="button" data-contact-menu-filter="dessert" aria-pressed="false">Dessert</button>
+              </div>
+              <label class="contact-product-search">
+                <span class="visually-hidden">Cari menu</span>
+                <input id="contact-menu-search" type="search" placeholder="Cari menu..." autocomplete="off">
+              </label>
+            </div>
+            <div class="contact-product-grid" id="contact-menu-grid"></div>
+            <p class="contact-product-empty" id="contact-menu-empty" hidden>Menu tidak ditemukan. Coba kata kunci lain.</p>
+            <div class="contact-product-selection">
+              <span class="contact-product-selection-label" id="contact-menu-selection" aria-live="polite">Belum ada menu dipilih.</span>
+              <button type="button" id="contact-menu-clear" hidden>Hapus pilihan</button>
+            </div>
+          </fieldset>
+          <div class="contact-step-heading contact-field-full" id="contact-step-message">
+            <span>03</span>
+            <div><h3>Ceritakan lebih lanjut</h3><p>Detail kecil dapat membantu kami menindaklanjuti.</p></div>
+          </div>
           <div class="contact-field">
-            <label for="contact-menu">Menu yang Dikomplain atau Dinilai</label>
-            <select id="contact-menu" name="menu">
-              <option value="Tidak ada / belum memilih">Tidak ada / belum memilih</option>
-              <option>Caramel Latte</option>
-              <option>Mocha</option>
-              <option>Americano</option>
-              <option>Cappuccino</option>
-              <option>Taro Latte</option>
-              <option>Pandan Latte</option>
-              <option>Milk Oreo</option>
-              <option>Red Velvet</option>
-              <option>Chocolate Milk</option>
-              <option>Es Teh Original</option>
-              <option>Es Lemon Tea</option>
-              <option>Es Milk Tea</option>
-              <option>Roti Bakar Cokelat Keju</option>
-              <option>Kentang Goreng</option>
-              <option>Pisang Cokelat Lumer</option>
-              <option>Mozzarella Sticks</option>
-              <option>Donat Cokelat</option>
-              <option>Brownies Cokelat</option>
-              <option>Croissant Cokelat</option>
-              <option>Lava Cake Cokelat</option>
-            </select>
+            <label for="contact-name">Nama</label>
+            <input id="contact-name" name="name" type="text" autocomplete="name" placeholder="Nama kamu" required>
+          </div>
+          <div class="contact-field">
+            <label for="contact-email">Email atau nomor telepon</label>
+            <input id="contact-email" name="contact" type="text" autocomplete="email" placeholder="Contoh: 0812..." required>
           </div>
           <div class="contact-field contact-field-full">
-            <label for="contact-photo">Foto Menu atau Pelayanan</label>
+            <label for="contact-message">Cerita, komplain, atau pertanyaan</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Ceritakan pengalamanmu dan tindak lanjut yang kamu harapkan..." required></textarea>
+          </div>
+          <div class="contact-field contact-field-full contact-upload-field">
+            <label for="contact-photo">Foto pendukung <span>(opsional)</span></label>
             <input id="contact-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
-            <p class="contact-file-note">Setelah WhatsApp terbuka, lampirkan foto yang dipilih agar tim dapat memeriksanya. Maksimal 1 foto per pesan.</p>
+            <p class="contact-file-note">Jika memilih foto, lampirkan secara manual di WhatsApp setelah pesan terbuka. Maksimal 1 foto.</p>
           </div>
-          <div class="contact-field contact-field-full">
-            <label for="contact-message">Cerita, Komplain, atau Penilaian</label>
-            <textarea id="contact-message" name="message" rows="5" placeholder="Tuliskan detail pengalamanmu, menu atau pelayanan yang dinilai, serta tindak lanjut yang diharapkan..." required></textarea>
-          </div>
-          <button class="button button-dark" type="submit">Kirim via WhatsApp</button>
+          <button class="button button-dark contact-submit" type="submit">Lanjutkan ke WhatsApp</button>
+          <p class="contact-privacy-note contact-field-full">Pesan baru terkirim setelah kamu menekan tombol kirim di WhatsApp.</p>
         </form>
       </div>
     </section>

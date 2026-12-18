@@ -54,60 +54,93 @@
     <section class="page-hero">
       <div class="page-hero-inner">
         <p class="eyebrow">Pesan &amp; Reservasi</p>
-        <h1>Buat waktumu <em>lebih nikmat.</em></h1>
-        <p>Pesan kopi pilihanmu lebih dulu atau reservasi meja hangat untuk berkumpul bersama teman di Kopi Kita.</p>
-        <a class="button button-gold" href="menu.html">Jelajahi Semua Menu</a>
+        <h1>Pesan menu atau <em>amankan mejamu.</em></h1>
+        <p>Pilih kebutuhanmu, isi jumlah dan waktu, lalu kirim permintaan lewat WhatsApp. Tim Kopi Kita akan mengonfirmasi ketersediaannya.</p>
+        <div class="rsvp-hero-actions">
+          <a class="button button-gold" href="#rsvp-form">Buat pesanan</a>
+          <a class="rsvp-hero-link" href="menu.html">Lihat semua menu</a>
+        </div>
       </div>
     </section>
 
     <section class="page-section">
       <div class="rsvp-grid">
         <div class="rsvp-summary-panel reveal">
-          <p class="eyebrow">Konfirmasi Cepat</p>
-          <h2>Siapkan mejamu sebelum tiba</h2>
-          <p>Isi detail singkat di samping, lalu kirim langsung ke WhatsApp barista kami agar pesanan atau meja favoritmu siap saat kamu datang.</p>
-          <div class="rsvp-highlights">
-            <span>✦ Buka setiap hari · 15.00 — 23.00 WIB</span>
-            <span>✦ Sukoharjo · Tersedia area indoor &amp; meja cerita</span>
-            <span>✦ Potongan khusus pengunjung baru di kasir kedai</span>
+          <p class="eyebrow">Gampang, hanya 3 langkah</p>
+          <h2>Rencanakan kunjunganmu.</h2>
+          <p>Pilih jenis permintaan dan beri detail yang kami perlukan. Kamu akan diarahkan ke WhatsApp untuk mengirimkannya.</p>
+          <ol class="rsvp-howto">
+            <li>
+              <span>01</span>
+              <div><strong>Pilih keperluan</strong><small>Pesan menu, reservasi meja, atau keduanya.</small></div>
+            </li>
+            <li>
+              <span>02</span>
+              <div><strong>Isi waktu dan jumlah</strong><small>Berikan perkiraan jam datang atau pengambilan.</small></div>
+            </li>
+            <li>
+              <span>03</span>
+              <div><strong>Kirim lewat WhatsApp</strong><small>Tunggu konfirmasi dari tim Kopi Kita.</small></div>
+            </li>
+          </ol>
+          <div class="rsvp-hours-card">
+            <span>Jam operasional</span>
+            <strong>Setiap hari · 15.00–23.00 WIB</strong>
+            <small>Sukoharjo</small>
           </div>
+          <p class="rsvp-confirm-note">Permintaan belum terkonfirmasi sampai tim kami membalas pesanmu.</p>
         </div>
 
         <form class="rsvp-form reveal" id="rsvp-form">
           <div class="rsvp-form-heading">
             <p class="eyebrow">Pesanan &amp; Reservasi</p>
-            <h2>Lengkapi detailmu</h2>
-            <p>Isi informasi berikut agar kami bisa menyiapkan pesanan atau mejamu.</p>
+            <h2>Mulai dari kebutuhanmu</h2>
+            <p>Isi formulir ini. Kami akan menyiapkan pesan yang bisa kamu tinjau sebelum dikirim di WhatsApp.</p>
+          </div>
+          <div class="rsvp-step-heading">
+            <span>01</span>
+            <div><strong>Pilih keperluan</strong><small>Pesan menu atau reservasi meja.</small></div>
           </div>
           <div class="rsvp-form-row">
             <div class="rsvp-field">
-              <label for="rsvp-name">Nama Kamu</label>
-              <input id="rsvp-name" type="text" placeholder="Contoh: Raka" required>
-            </div>
-            <div class="rsvp-field">
-              <label for="rsvp-type">Keperluan</label>
+              <label for="rsvp-type">Saya ingin</label>
               <select id="rsvp-type">
-                <option value="Pesan Minuman">Pesan Minuman</option>
-                <option value="Reservasi Meja">Reservasi Meja</option>
-                <option value="Pesan &amp; Reservasi">Pesan &amp; Reservasi Meja</option>
+                <option value="Pesan Minuman">Pesan menu</option>
+                <option value="Reservasi Meja">Reservasi meja</option>
+                <option value="Pesan &amp; Reservasi">Pesan menu dan reservasi meja</option>
               </select>
+              <small class="rsvp-field-hint">Pilih satu. Kamu bisa menuliskan beberapa menu di catatan.</small>
             </div>
+            <div class="rsvp-field">
+              <label for="rsvp-name">Nama kamu</label>
+              <input id="rsvp-name" type="text" autocomplete="name" placeholder="Contoh: Raka" required>
+            </div>
+          </div>
+          <div class="rsvp-step-heading">
+            <span>02</span>
+            <div><strong>Atur waktu dan jumlah</strong><small>Perkiraan saja, tim kami akan mengonfirmasi.</small></div>
           </div>
           <div class="rsvp-form-row">
             <div class="rsvp-field">
-              <label for="rsvp-time">Perkiraan Jam</label>
-              <input id="rsvp-time" type="text" value="19.00 WIB" required>
+              <label id="rsvp-time-label" for="rsvp-time">Jam pengambilan</label>
+              <input id="rsvp-time" type="text" placeholder="Contoh: 19.00 WIB" required>
             </div>
             <div class="rsvp-field">
-              <label for="rsvp-guests">Jumlah Tamu / Gelas</label>
-              <input id="rsvp-guests" type="text" value="2 orang">
+              <label id="rsvp-guests-label" for="rsvp-guests">Jumlah gelas</label>
+              <input id="rsvp-guests" type="text" placeholder="Contoh: 2 gelas" required>
             </div>
+          </div>
+          <div class="rsvp-step-heading">
+            <span>03</span>
+            <div><strong>Tambahkan detail</strong><small>Nama menu, preferensi rasa, atau kebutuhan meja.</small></div>
           </div>
           <div class="rsvp-field">
-            <label for="rsvp-note">Catatan Menu / Tempat</label>
-            <textarea id="rsvp-note" rows="3" placeholder="Contoh: 1 Caramel Latte less sugar, 1 Americano, meja sudut tenang"></textarea>
+            <label id="rsvp-note-label" for="rsvp-note">Catatan menu</label>
+            <textarea id="rsvp-note" rows="3" placeholder="Contoh: 1 Caramel Latte less sugar, 1 Americano"></textarea>
+            <small class="rsvp-field-hint">Belum menentukan menu? <a href="menu.html">Lihat daftar menu</a> terlebih dahulu.</small>
           </div>
-          <button class="button button-dark" type="submit">Kirim via WhatsApp</button>
+          <button class="button button-dark rsvp-submit" type="submit">Lanjutkan ke WhatsApp</button>
+          <p class="rsvp-submit-note">Pesan baru terkirim setelah kamu menekan tombol kirim di WhatsApp.</p>
         </form>
       </div>
     </section>
@@ -116,7 +149,7 @@
       <div class="section-heading reveal">
         <p class="eyebrow">Favorit hari ini</p>
         <h2>Pilih yang paling <em>kamu rindukan</em></h2>
-        <p>Tambahkan langsung ke keranjang atau pesan cepat lewat WhatsApp.</p>
+        <p>Tambahkan menu ke keranjang. Saat checkout, rincian pesanan akan disiapkan untuk dikirim lewat WhatsApp.</p>
       </div>
       <div class="product-grid">
         <article class="product-card reveal" data-product-card>
