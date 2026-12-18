@@ -119,9 +119,9 @@
 
         <form class="contact-form contact-form-redesign reveal" id="contact-form">
           <div class="contact-form-heading">
-            <span class="contact-form-kicker"><span aria-hidden="true"></span> FORMULIR KOMPLAIN &amp; LAYANAN</span>
-            <h2>Cerita kamu berarti.</h2>
-            <p>Sampaikan pertanyaan atau pengalamanmu. Kami akan membuka pesan ini di WhatsApp.</p>
+            <span class="contact-form-kicker"><span aria-hidden="true"></span> FORMULIR MASUKAN &amp; LAYANAN</span>
+            <h2>Kami siap mendengarkan.</h2>
+            <p>Pilih topik, lalu sampaikan kebutuhanmu. Pesan akan disiapkan untuk dikirim melalui WhatsApp.</p>
           </div>
           <nav class="contact-form-progress contact-field-full" aria-label="Navigasi formulir">
             <a class="is-current" href="#contact-step-topic" aria-current="step"><b>01</b><span>Pilih topik</span></a>
@@ -149,10 +149,10 @@
           </fieldset>
           <div class="contact-step-heading contact-field-full" id="contact-step-details">
             <span>02</span>
-            <div><h3>Detail pengalaman</h3><p>Bantu kami memahami konteks ceritamu.</p></div>
+            <div><h3>Detail pendukung</h3><p>Bagian ini menyesuaikan topik yang kamu pilih.</p></div>
           </div>
-          <div class="contact-field contact-field-full">
-            <span class="contact-label">Bagaimana pengalamanmu?</span>
+          <div class="contact-field contact-field-full" data-contact-experience hidden>
+            <span class="contact-label">Tingkat kepuasan <span>(opsional)</span></span>
             <fieldset class="rating-picker" aria-label="Tingkat kepuasan">
               <legend class="visually-hidden">Pilih tingkat kepuasan</legend>
               <label>
@@ -172,18 +172,19 @@
                 <span>⭐⭐⭐⭐<small>Puas</small></span>
               </label>
               <label>
-                <input type="radio" name="rating" value="5 - Sangat Puas" checked>
+                <input type="radio" name="rating" value="5 - Sangat Puas">
                 <span>⭐⭐⭐⭐⭐<small>Sangat Puas</small></span>
               </label>
             </fieldset>
           </div>
-          <div class="contact-field">
+          <div class="contact-field" data-contact-experience hidden>
             <label for="contact-visit-date">Tanggal kunjungan</label>
             <input id="contact-visit-date" name="visitDate" type="date">
           </div>
-          <div class="contact-field">
+          <div class="contact-field" data-contact-experience hidden>
             <label for="contact-area">Bagian yang dinilai</label>
             <select id="contact-area" name="area">
+              <option value="" selected>Pilih bagian (opsional)</option>
               <option value="Pelayanan">Pelayanan</option>
               <option value="Menu / Rasa">Menu / Rasa</option>
               <option value="Suasana / Fasilitas">Suasana / Fasilitas</option>
@@ -191,7 +192,7 @@
               <option value="Lainnya">Lainnya</option>
             </select>
           </div>
-          <fieldset class="contact-product-selector contact-field-full">
+          <fieldset class="contact-product-selector contact-field-full" data-contact-experience hidden>
             <legend>Menu terkait <span>(bisa pilih lebih dari satu)</span></legend>
             <p class="contact-product-help">Pilih menu yang ingin kamu sampaikan. Foto dan nama mengikuti katalog.</p>
             <div class="contact-product-toolbar">
@@ -217,7 +218,7 @@
           </fieldset>
           <div class="contact-step-heading contact-field-full" id="contact-step-message">
             <span>03</span>
-            <div><h3>Ceritakan lebih lanjut</h3><p>Detail kecil dapat membantu kami menindaklanjuti.</p></div>
+            <div><h3>Sampaikan kebutuhanmu</h3><p>Jelaskan hal yang perlu kami ketahui.</p></div>
           </div>
           <div class="contact-field">
             <label for="contact-name">Nama</label>
@@ -228,8 +229,8 @@
             <input id="contact-email" name="contact" type="text" autocomplete="email" placeholder="Contoh: 0812..." required>
           </div>
           <div class="contact-field contact-field-full">
-            <label for="contact-message">Cerita, komplain, atau pertanyaan</label>
-            <textarea id="contact-message" name="message" rows="5" placeholder="Ceritakan pengalamanmu dan tindak lanjut yang kamu harapkan..." required></textarea>
+            <label for="contact-message">Pesan untuk tim Kopi Kita</label>
+            <textarea id="contact-message" name="message" rows="5" placeholder="Tuliskan pesan dan kebutuhanmu..." required></textarea>
           </div>
           <div class="contact-field contact-field-full contact-upload-field">
             <label for="contact-photo">Foto pendukung <span>(opsional)</span></label>

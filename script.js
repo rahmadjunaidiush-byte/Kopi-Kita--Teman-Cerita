@@ -954,6 +954,40 @@ function initContactForm() {
   const form = document.getElementById("contact-form");
   if (!form) return;
 
+  const experienceTopics = new Set([
+    "Keluhan Pelanggan",
+    "Masukan tentang Menu",
+    "Masukan tentang Pelayanan",
+    "Kepuasan Pelanggan"
+  ]);
+  const experienceFields = [...form.querySelectorAll("[data-contact-experience]")];
+  const messageInput = form.querySelector("#contact-message");
+  const messagePlaceholders = {
+    "Keluhan Pelanggan": "Ceritakan keluhan yang kamu alami dan tindak lanjut yang diharapkan...",
+    "Masukan tentang Menu": "Ceritakan menu yang ingin kamu beri masukan...",
+    "Masukan tentang Pelayanan": "Ceritakan pelayanan yang ingin kamu sampaikan...",
+    "Kepuasan Pelanggan": "Bagikan hal yang membuatmu puas atau masukan lainnya...",
+    "Pertanyaan Umum": "Tuliskan pertanyaanmu agar tim kami dapat membantu...",
+    "Reservasi Meja": "Ceritakan tanggal, waktu, dan jumlah orang untuk reservasi...",
+    "Pesanan atau Menu": "Tuliskan pesanan atau detail menu yang ingin ditanyakan...",
+    "Kerja Sama": "Jelaskan bentuk kerja sama yang ingin kamu ajukan...",
+    "Acara Khusus": "Ceritakan rencana acara, tanggal, dan kebutuhanmu..."
+  };
+  const updateContactTopic = () => {
+    const topic = form.querySelector('input[name="feedbackType"]:checked')?.value || "Pertanyaan Umum";
+    const isExperienceTopic = experienceTopics.has(topic);
+    experienceFields.forEach((field) => {
+      field.hidden = !isExperienceTopic;
+    });
+    if (messageInput) {
+      messageInput.placeholder = messagePlaceholders[topic] || "Tuliskan pesan dan kebutuhanmu...";
+    }
+  };
+  form.querySelectorAll('input[name="feedbackType"]').forEach((input) => {
+    input.addEventListener("change", updateContactTopic);
+  });
+  updateContactTopic();
+
   const progressLinks = [...form.querySelectorAll(".contact-form-progress a")];
   const progressTargets = progressLinks
     .map((link) => form.querySelector(link.hash))
@@ -1000,9 +1034,10 @@ function initContactForm() {
     const name = form.querySelector("#contact-name")?.value.trim() || "Pengunjung Kopi Kita";
     const email = form.querySelector("#contact-email")?.value.trim() || "-";
     const feedbackType = form.querySelector('input[name="feedbackType"]:checked')?.value || "Pertanyaan Umum";
-    const rating = form.querySelector('input[name="rating"]:checked')?.value || "-";
-    const visitDate = form.querySelector("#contact-visit-date")?.value || "-";
-    const area = form.querySelector("#contact-area")?.value || "-";
+    const isExperienceTopic = experienceTopics.has(feedbackType);
+    const rating = form.querySelector('input[name="rating"]:checked')?.value || "Tidak diisi (opsional)";
+    const visitDate = form.querySelector("#contact-visit-date")?.value || "Tidak dicantumkan";
+    const area = form.querySelector("#contact-area")?.value || "Tidak ditentukan";
     const menu = [...form.querySelectorAll('input[name="menu"]:checked')]
       .map((input) => input.value);
     const photo = form.querySelector("#contact-photo")?.files?.[0];
@@ -1014,10 +1049,12 @@ function initContactForm() {
       `Nama: ${name}`,
       `Email / kontak: ${email}`,
       `Jenis pesan: ${feedbackType}`,
-      `Tingkat kepuasan: ${rating}`,
-      `Tanggal kunjungan: ${visitDate}`,
-      `Bagian dinilai: ${area}`,
-      `Menu terkait: ${menu.length ? menu.join(", ") : "Tidak ada / belum memilih"}`,
+      ...(isExperienceTopic ? [
+        `Tingkat kepuasan: ${rating}`,
+        `Tanggal kunjungan: ${visitDate}`,
+        `Bagian dinilai: ${area}`,
+        `Menu terkait: ${menu.length ? menu.join(", ") : "Tidak ada / belum memilih"}`
+      ] : []),
       photo ? "Dokumentasi: 1 foto akan dilampirkan setelah pesan ini dibuka" : "Dokumentasi: Tidak ada foto",
       "",
       `Detail: ${message}`,

@@ -4744,6 +4744,10 @@ a:focus-visible {
   min-width: 0;
 }
 
+.contact-form [hidden] {
+  display: none !important;
+}
+
 .contact-field label,
 .contact-label {
   color: #584536;
