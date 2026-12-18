@@ -3392,8 +3392,20 @@ a:focus-visible {
 }
 
 .policies-page .page-hero-copy {
-  max-width: 760px;
+  max-width: 900px;
   min-width: 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.policies-page .page-hero-copy h1 {
+  max-width: 860px;
+  margin: 4px auto 16px;
+}
+
+.policies-page .page-hero-copy > p:not(.eyebrow) {
+  max-width: 640px;
+  margin: 0 auto 24px;
 }
 
 @media (max-width: 780px) {
@@ -3501,6 +3513,86 @@ a:focus-visible {
 
 .policy-card .button {
   margin-top: 8px;
+}
+
+.policy-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 1100px;
+  gap: 18px;
+  margin: 0 auto 60px;
+}
+
+.policy-overview-card {
+  min-width: 0;
+}
+
+.policy-overview-menu {
+  grid-column: 1 / -1;
+}
+
+.policy-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin: 18px 0 0;
+}
+
+.policy-menu-category {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background: var(--off-white);
+}
+
+.policy-menu-category h4 {
+  margin: 0 0 10px;
+  color: var(--dark-chocolate);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.policy-menu-category ul {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.policy-menu-category li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  padding-left: 0;
+  border-bottom: 1px solid rgba(101, 67, 47, 0.12);
+  font-size: 12px;
+}
+
+.policy-menu-category li:last-child {
+  border-bottom: 0;
+}
+
+.policy-menu-category li span {
+  min-width: 0;
+}
+
+.policy-menu-category li strong {
+  color: var(--dark-chocolate);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+  .policy-overview-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .policy-overview-menu {
+    grid-column: auto;
+  }
 }
 
 .promo-page .promo-hero {
@@ -4235,11 +4327,6 @@ a:focus-visible {
   color: var(--cream);
   font-size: 13px;
   font-weight: 700;
-}
-
-.contact-hero-secondary span {
-  margin-left: 6px;
-  color: var(--beige);
 }
 
 .contact-hours-badge {
