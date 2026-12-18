@@ -451,7 +451,7 @@ const siteSearchEntries = [
   { title: "Pesan & Reservasi", category: "Halaman", description: "Pesan menu, reservasi meja, dan konfirmasi pesanan melalui WhatsApp.", terms: "order pemesanan meja pembayaran whatsapp", href: "pages/rsvp.html" },
   { title: "Ruang & Suasana", category: "Halaman", description: "Kenali ruang untuk bekerja, berkumpul, mengobrol, atau beristirahat.", terms: "tempat kedai area nyaman kerja kumpul", href: "pages/space.html" },
   { title: "Tentang Kopi Kita", category: "Halaman", description: "Cerita, identitas, dan suasana kedai Kopi Kita di Sukoharjo.", terms: "about cerita kedai identitas sukoharjo", href: "pages/about.html" },
-  { title: "Kontak & Lokasi", category: "Informasi", description: "WhatsApp +62 895-2790-7852, peta, dan lokasi Kopi Kita di Sukoharjo.", terms: "alamat hubungi telepon maps google 6289527907852 89527907852", href: "pages/contact.html" },
+  { title: "Kontak & Lokasi", category: "Informasi", description: "WhatsApp: +62 895-2790-7852, peta, dan lokasi Kopi Kita di Sukoharjo.", terms: "alamat hubungi telepon maps google 6289527907852 89527907852", href: "pages/contact.html" },
   { title: "Jam Operasional", category: "Informasi", description: "Kedai buka setiap hari pukul 15.00–23.00 WIB.", terms: "jam buka operasional kapan hari", href: "pages/contact.html" },
   { title: "Ketentuan & Kebijakan", category: "Informasi", description: "Informasi pesanan, reservasi, voucher, privasi, dan layanan pihak ketiga.", terms: "syarat aturan kebijakan privasi layanan", href: "pages/panduan.html" },
   { title: "Ulasan Pelanggan", category: "Halaman", description: "Baca cerita dan pengalaman teman-teman Kopi Kita.", terms: "review testimoni pengalaman pelanggan", href: "#reviews-title" }
