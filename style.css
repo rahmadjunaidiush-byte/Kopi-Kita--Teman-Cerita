@@ -5410,6 +5410,10 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 
+  .rsvp-form-row {
+    grid-template-columns: 1fr;
+  }
+
   .rsvp-form {
     order: 1;
   }
