@@ -78,6 +78,7 @@ function saveCart() {
 function renderCart(renderItems = true) {
   const entries = Object.entries(cart);
   const isRsvpPage = document.body.classList.contains("rsvp-page");
+  const rsvpPath = window.location.pathname.includes("/pages/") ? "rsvp.html" : "pages/rsvp.html";
   const customerName = customerNameInput?.value.trim() || "";
   const totalItems = entries.reduce((sum, [, quantity]) => sum + quantity, 0);
   const totalPrice = entries.reduce((sum, [id, quantity]) => sum + products[id].price * quantity, 0);
@@ -176,37 +177,9 @@ function renderCart(renderItems = true) {
     checkoutButton.setAttribute("aria-disabled", String(!canCheckout));
     checkoutButton.href = isRsvpPage
       ? (canCheckout ? "#rsvp-form" : "#")
-      : (canCheckout ? createCheckoutUrl(entries, totalPrice, voucherResult, customerName) : "#");
+      : (canCheckout ? `${rsvpPath}?from=cart#rsvp-form` : "#");
   }
   document.dispatchEvent(new Event("kopi-kita:cart-updated"));
-}
-
-function createCheckoutUrl(entries, subtotal, voucherResult, customerName) {
-  const lines = entries.map(([id, quantity]) => {
-    const product = products[id];
-    return `- ${product.name} x${quantity} — ${formatRupiah(product.price * quantity)}`;
-  });
-  const voucherLines = voucherResult.voucher
-    ? [
-      `Voucher: ${voucherResult.voucher.code} — ${voucherResult.voucher.title}`,
-      `Berlaku sampai: ${window.KopiKitaVoucher.formatExpiry(voucherResult.voucher.expiresAt)}`,
-      voucherResult.eligible
-        ? `Diskon: -${formatRupiah(voucherResult.discount)}`
-        : `Diskon belum diterapkan: ${voucherResult.message}`
-    ]
-    : [];
-  const message = [
-    "Halo Kopi Kita! Saya ingin memesan:",
-    `Atas nama: ${customerName}`,
-    "",
-    ...lines,
-    "",
-    `Subtotal: ${formatRupiah(subtotal)}`,
-    ...voucherLines,
-    `Total: ${formatRupiah(subtotal - voucherResult.discount)}`,
-    "Mohon konfirmasi ketersediaan menu dan biaya pengantaran."
-  ].join("\n");
-  return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
 }
 
 function showToast(message) {
@@ -1002,13 +975,14 @@ function initRsvpForm() {
   document.addEventListener("kopi-kita:cart-updated", updateRsvpFieldCopy);
   updateRsvpFieldCopy();
 
-  if (new URLSearchParams(window.location.search).get("from") === "menu") {
+  const orderSource = new URLSearchParams(window.location.search).get("from");
+  if (orderSource === "menu" || orderSource === "cart") {
     try {
       const transferredName = sessionStorage.getItem("kopi-kita-order-name");
       if (transferredName && nameInput) nameInput.value = transferredName;
       sessionStorage.removeItem("kopi-kita-order-name");
     } catch (error) {
-      console.warn("Nama pemesan dari halaman Menu tidak dapat dipindahkan.", error);
+      console.warn("Nama pemesan dari halaman sebelumnya tidak dapat dipindahkan.", error);
     }
   }
 
@@ -1231,10 +1205,18 @@ checkoutButton?.addEventListener("click", (event) => {
     document.getElementById("rsvp-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
     return;
   }
-  if (customerNameInput?.value.trim()) return;
-  event.preventDefault();
-  customerNameInput?.reportValidity();
-  customerNameInput?.focus();
+  const customerName = customerNameInput?.value.trim();
+  if (!customerName) {
+    event.preventDefault();
+    customerNameInput?.reportValidity();
+    customerNameInput?.focus();
+    return;
+  }
+  try {
+    sessionStorage.setItem("kopi-kita-order-name", customerName);
+  } catch (error) {
+    console.warn("Nama pemesan tidak dapat dibawa ke halaman Pesan.", error);
+  }
 });
 renderCart();
 initLoaderAndTransitions();
