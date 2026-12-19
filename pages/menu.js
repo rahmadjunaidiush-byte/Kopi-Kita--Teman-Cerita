@@ -146,34 +146,6 @@ function renderCatalog() {
   }
 }
 
-function createCheckoutUrl(entries, subtotal, voucherResult, customerName) {
-  const lines = entries.map(([id, qty]) => {
-    const item = itemMap[id];
-    return `- ${item.name} x${qty} — ${formatRupiah(item.price * qty)}`;
-  });
-  const voucherLines = voucherResult.voucher
-    ? [
-      `Voucher: ${voucherResult.voucher.code} — ${voucherResult.voucher.title}`,
-      `Berlaku sampai: ${window.KopiKitaVoucher.formatExpiry(voucherResult.voucher.expiresAt)}`,
-      voucherResult.eligible
-        ? `Diskon: -${formatRupiah(voucherResult.discount)}`
-        : `Diskon belum diterapkan: ${voucherResult.message}`
-    ]
-    : [];
-  const message = [
-    "Halo Kopi Kita! Saya ingin memesan:",
-    `Atas nama: ${customerName}`,
-    "",
-    ...lines,
-    "",
-    `Subtotal: ${formatRupiah(subtotal)}`,
-    ...voucherLines,
-    `Total: ${formatRupiah(subtotal - voucherResult.discount)}`,
-    "Mohon konfirmasi ketersediaan menu dan biaya pengantaran."
-  ].join("\n");
-  return `https://wa.me/6289527907852?text=${encodeURIComponent(message)}`;
-}
-
 function renderMenuCart(renderItems = true) {
   const entries = Object.entries(cart);
   const customerName = customerNameInput?.value.trim() || "";
@@ -251,7 +223,7 @@ function renderMenuCart(renderItems = true) {
     checkoutEl.classList.toggle("is-disabled", !canCheckout);
     checkoutEl.setAttribute("aria-disabled", String(!canCheckout));
     checkoutEl.href = canCheckout
-      ? createCheckoutUrl(entries, totalPrice, voucherResult, customerName)
+      ? "rsvp.html?from=menu#rsvp-form"
       : "#";
   }
 }
@@ -390,10 +362,18 @@ customerNameInput?.addEventListener("input", () => {
   renderMenuCart(false);
 });
 checkoutEl?.addEventListener("click", (event) => {
-  if (customerNameInput?.value.trim()) return;
-  event.preventDefault();
-  customerNameInput?.reportValidity();
-  customerNameInput?.focus();
+  const customerName = customerNameInput?.value.trim();
+  if (!customerName) {
+    event.preventDefault();
+    customerNameInput?.reportValidity();
+    customerNameInput?.focus();
+    return;
+  }
+  try {
+    sessionStorage.setItem("kopi-kita-order-name", customerName);
+  } catch (error) {
+    console.warn("Nama pemesan tidak dapat dibawa ke halaman Pesan.", error);
+  }
 });
 initPageTransitions();
 renderFeatured();

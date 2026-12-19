@@ -125,7 +125,7 @@
           </div>
           <nav class="contact-form-progress contact-field-full" aria-label="Navigasi formulir">
             <a class="is-current" href="#contact-step-topic" aria-current="step"><b>01</b><span>Pilih topik</span></a>
-            <a href="#contact-step-details"><b>02</b><span>Detail pengalaman</span></a>
+            <a href="#contact-step-details"><b>02</b><span>Detail topik</span></a>
             <a href="#contact-step-message"><b>03</b><span>Kirim cerita</span></a>
           </nav>
           <p class="contact-step-hint contact-field-full">Klik salah satu langkah untuk langsung menuju bagiannya.</p>
@@ -151,50 +151,302 @@
             <span>02</span>
             <div><h3>Detail pendukung</h3><p>Bagian ini menyesuaikan topik yang kamu pilih.</p></div>
           </div>
-          <div class="contact-field contact-field-full" data-contact-experience hidden>
-            <span class="contact-label">Tingkat kepuasan <span>(opsional)</span></span>
-            <fieldset class="rating-picker" aria-label="Tingkat kepuasan">
-              <legend class="visually-hidden">Pilih tingkat kepuasan</legend>
-              <label>
-                <input type="radio" name="rating" value="1 - Tidak Puas">
-                <span>⭐<small>Tidak Puas</small></span>
-              </label>
-              <label>
-                <input type="radio" name="rating" value="2 - Kurang Puas">
-                <span>⭐⭐<small>Kurang Puas</small></span>
-              </label>
-              <label>
-                <input type="radio" name="rating" value="3 - Cukup Puas">
-                <span>⭐⭐⭐<small>Cukup Puas</small></span>
-              </label>
-              <label>
-                <input type="radio" name="rating" value="4 - Puas">
-                <span>⭐⭐⭐⭐<small>Puas</small></span>
-              </label>
-              <label>
-                <input type="radio" name="rating" value="5 - Sangat Puas">
-                <span>⭐⭐⭐⭐⭐<small>Sangat Puas</small></span>
-              </label>
-            </fieldset>
-          </div>
-          <div class="contact-field" data-contact-experience hidden>
-            <label for="contact-visit-date">Tanggal kunjungan</label>
-            <input id="contact-visit-date" name="visitDate" type="date">
-          </div>
-          <div class="contact-field" data-contact-experience hidden>
-            <label for="contact-area">Bagian yang dinilai</label>
-            <select id="contact-area" name="area">
-              <option value="" selected>Pilih bagian (opsional)</option>
-              <option value="Pelayanan">Pelayanan</option>
-              <option value="Menu / Rasa">Menu / Rasa</option>
-              <option value="Suasana / Fasilitas">Suasana / Fasilitas</option>
-              <option value="Pesanan / Pembayaran">Pesanan / Pembayaran</option>
-              <option value="Lainnya">Lainnya</option>
-            </select>
-          </div>
-          <fieldset class="contact-product-selector contact-field-full" data-contact-experience hidden>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Keluhan Pelanggan" aria-label="Detail keluhan pelanggan" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">💬</span>
+              <div><h4>Ceritakan pengalamanmu</h4><p>Detail ini membantu kami memahami dan menindaklanjuti keluhanmu.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-complaint-date">Tanggal kunjungan</label>
+                <input id="contact-complaint-date" name="complaintDate" type="date">
+              </div>
+              <div class="contact-field">
+                <label for="contact-complaint-area">Bagian yang dikeluhkan</label>
+                <select id="contact-complaint-area" name="complaintArea">
+                  <option value="" selected>Pilih bagian (opsional)</option>
+                  <option value="Pelayanan">Pelayanan</option>
+                  <option value="Menu / Rasa">Menu / Rasa</option>
+                  <option value="Suasana / Fasilitas">Suasana / Fasilitas</option>
+                  <option value="Pesanan / Pembayaran">Pesanan / Pembayaran</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Masukan tentang Menu" aria-label="Detail pertanyaan menu" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">☕</span>
+              <div><h4>Ada menu yang menarik perhatianmu?</h4><p>Pilih menu terkait, lalu beri tahu apa yang ingin kamu ketahui.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-menu-question">Yang ingin diketahui</label>
+                <select id="contact-menu-question" name="menuQuestion">
+                  <option value="" selected>Pilih pertanyaan (opsional)</option>
+                  <option value="Ketersediaan menu">Ketersediaan menu</option>
+                  <option value="Komposisi atau bahan">Komposisi atau bahan</option>
+                  <option value="Harga">Harga</option>
+                  <option value="Rekomendasi menu">Rekomendasi menu</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Masukan tentang Pelayanan" aria-label="Detail saran layanan" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">✨</span>
+              <div><h4>Bantu kami melayani lebih baik</h4><p>Pilih bagian layanan yang ingin kamu beri masukan.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-service-date">Tanggal kunjungan</label>
+                <input id="contact-service-date" name="serviceDate" type="date">
+              </div>
+              <div class="contact-field">
+                <label for="contact-service-area">Bagian layanan</label>
+                <select id="contact-service-area" name="serviceArea">
+                  <option value="" selected>Pilih bagian (opsional)</option>
+                  <option value="Keramahan staf">Keramahan staf</option>
+                  <option value="Kecepatan pelayanan">Kecepatan pelayanan</option>
+                  <option value="Kebersihan">Kebersihan</option>
+                  <option value="Kenyamanan tempat">Kenyamanan tempat</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Kepuasan Pelanggan" aria-label="Detail kepuasan pelanggan" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">💛</span>
+              <div><h4>Bagikan momen favoritmu</h4><p>Senang mendengar hal yang membuat kunjunganmu berkesan.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-satisfaction-date">Tanggal kunjungan</label>
+                <input id="contact-satisfaction-date" name="satisfactionDate" type="date">
+              </div>
+              <div class="contact-field contact-field-full">
+                <span class="contact-label">Tingkat kepuasan <span>(opsional)</span></span>
+                <fieldset class="rating-picker" aria-label="Tingkat kepuasan">
+                  <legend class="visually-hidden">Pilih tingkat kepuasan</legend>
+                  <label><input type="radio" name="rating" value="1 - Tidak Puas"><span>⭐<small>Tidak Puas</small></span></label>
+                  <label><input type="radio" name="rating" value="2 - Kurang Puas"><span>⭐⭐<small>Kurang Puas</small></span></label>
+                  <label><input type="radio" name="rating" value="3 - Cukup Puas"><span>⭐⭐⭐<small>Cukup Puas</small></span></label>
+                  <label><input type="radio" name="rating" value="4 - Puas"><span>⭐⭐⭐⭐<small>Puas</small></span></label>
+                  <label><input type="radio" name="rating" value="5 - Sangat Puas"><span>⭐⭐⭐⭐⭐<small>Sangat Puas</small></span></label>
+                </fieldset>
+              </div>
+              <div class="contact-field">
+                <label for="contact-satisfaction-part">Yang paling kamu sukai</label>
+                <select id="contact-satisfaction-part" name="satisfactionPart">
+                  <option value="" selected>Pilih pengalaman (opsional)</option>
+                  <option value="Kopi dan minuman">Kopi dan minuman</option>
+                  <option value="Makanan dan camilan">Makanan dan camilan</option>
+                  <option value="Pelayanan">Pelayanan</option>
+                  <option value="Suasana tempat">Suasana tempat</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="contact-field contact-field-full">
+                <label for="contact-satisfaction-note">Cerita singkat <span>(opsional)</span></label>
+                <input id="contact-satisfaction-note" name="satisfactionNote" type="text" placeholder="Momen atau hal yang paling berkesan...">
+              </div>
+            </div>
+          </section>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Pertanyaan Umum" aria-label="Detail pertanyaan umum" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">❔</span>
+              <div><h4>Apa yang ingin kamu tanyakan?</h4><p>Pilih topik agar kami bisa menyiapkan jawaban yang tepat.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-general-topic">Topik pertanyaan</label>
+                <select id="contact-general-topic" name="generalTopic">
+                  <option value="" selected>Pilih topik (opsional)</option>
+                  <option value="Jam operasional">Jam operasional</option>
+                  <option value="Lokasi dan akses">Lokasi dan akses</option>
+                  <option value="Fasilitas">Fasilitas</option>
+                  <option value="Layanan">Layanan</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Reservasi Meja" aria-label="Detail reservasi meja" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">🪑</span>
+              <div><h4>Rencanakan kunjunganmu</h4><p>Isi tanggal, waktu, jumlah tamu, ruangan, dan nomor meja. Tim kami akan mengonfirmasi ketersediaan.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-reservation-date">Tanggal kedatangan</label>
+                <input id="contact-reservation-date" name="reservationDate" type="date" disabled>
+              </div>
+              <div class="contact-field">
+                <label for="contact-reservation-time">Perkiraan waktu</label>
+                <select id="contact-reservation-time" name="reservationTime" disabled>
+                  <option value="" selected>Pilih waktu</option>
+                  <option value="15:00">15.00</option>
+                  <option value="15:30">15.30</option>
+                  <option value="16:00">16.00</option>
+                  <option value="16:30">16.30</option>
+                  <option value="17:00">17.00</option>
+                  <option value="17:30">17.30</option>
+                  <option value="18:00">18.00</option>
+                  <option value="18:30">18.30</option>
+                  <option value="19:00">19.00</option>
+                  <option value="19:30">19.30</option>
+                  <option value="20:00">20.00</option>
+                  <option value="20:30">20.30</option>
+                  <option value="21:00">21.00</option>
+                  <option value="21:30">21.30</option>
+                  <option value="22:00">22.00</option>
+                  <option value="22:30">22.30</option>
+                  <option value="23:00">23.00</option>
+                </select>
+              </div>
+              <div class="contact-field">
+                <label for="contact-reservation-guests">Jumlah tamu</label>
+                <input id="contact-reservation-guests" name="reservationGuests" type="number" min="1" max="100" placeholder="Contoh: 4" disabled>
+              </div>
+              <div class="contact-field">
+                <label for="contact-reservation-room">Ruangan</label>
+                <select id="contact-reservation-room" name="reservationRoom" disabled>
+                  <option value="" selected>Pilih ruangan</option>
+                  <option value="Sudut Tenang">Sudut Tenang</option>
+                  <option value="Area Berkumpul">Area Berkumpul</option>
+                  <option value="Meja Cerita">Meja Cerita</option>
+                </select>
+              </div>
+              <div class="contact-field">
+                <label for="contact-reservation-table">Nomor meja</label>
+                <select id="contact-reservation-table" name="reservationTable" disabled>
+                  <option value="" selected>Pilih nomor meja</option>
+                  <option value="1">Meja 1</option>
+                  <option value="2">Meja 2</option>
+                  <option value="3">Meja 3</option>
+                  <option value="4">Meja 4</option>
+                  <option value="5">Meja 5</option>
+                  <option value="6">Meja 6</option>
+                  <option value="7">Meja 7</option>
+                  <option value="8">Meja 8</option>
+                  <option value="9">Meja 9</option>
+                  <option value="10">Meja 10</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Pesanan atau Menu" aria-label="Detail pesanan" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">🛍️</span>
+              <div><h4>Siapkan pesanan favoritmu</h4><p>Pilih menu dan beri tahu kapan kamu berencana mengambilnya.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-order-date">Tanggal pengambilan</label>
+                <input id="contact-order-date" name="orderDate" type="date">
+              </div>
+              <div class="contact-field">
+                <label for="contact-order-time">Perkiraan waktu</label>
+                <select id="contact-order-time" name="orderTime">
+                  <option value="" selected>Pilih waktu (opsional)</option>
+                  <option value="15:00">15.00</option>
+                  <option value="15:30">15.30</option>
+                  <option value="16:00">16.00</option>
+                  <option value="16:30">16.30</option>
+                  <option value="17:00">17.00</option>
+                  <option value="17:30">17.30</option>
+                  <option value="18:00">18.00</option>
+                  <option value="18:30">18.30</option>
+                  <option value="19:00">19.00</option>
+                  <option value="19:30">19.30</option>
+                  <option value="20:00">20.00</option>
+                  <option value="20:30">20.30</option>
+                  <option value="21:00">21.00</option>
+                  <option value="21:30">21.30</option>
+                  <option value="22:00">22.00</option>
+                  <option value="22:30">22.30</option>
+                  <option value="23:00">23.00</option>
+                </select>
+              </div>
+              <div class="contact-field">
+                <label for="contact-order-quantity">Jumlah gelas / porsi</label>
+                <input id="contact-order-quantity" name="orderQuantity" type="number" min="1" max="100" placeholder="Contoh: 2">
+              </div>
+            </div>
+          </section>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Kerja Sama" aria-label="Detail kerja sama" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">🤝</span>
+              <div><h4>Mari tumbuh bersama</h4><p>Ceritakan siapa kamu dan bentuk kolaborasi yang ingin dijajaki.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-partnership-name">Nama usaha / komunitas</label>
+                <input id="contact-partnership-name" name="partnershipName" type="text" autocomplete="organization" placeholder="Nama usaha atau komunitas">
+              </div>
+              <div class="contact-field">
+                <label for="contact-partnership-type">Bentuk kolaborasi</label>
+                <select id="contact-partnership-type" name="partnershipType">
+                  <option value="" selected>Pilih bentuk (opsional)</option>
+                  <option value="Kolaborasi produk">Kolaborasi produk</option>
+                  <option value="Acara atau komunitas">Acara atau komunitas</option>
+                  <option value="Supplier">Supplier</option>
+                  <option value="Promosi">Promosi</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="contact-field contact-field-full">
+                <label for="contact-partnership-link">Media sosial / situs <span>(opsional)</span></label>
+                <input id="contact-partnership-link" name="partnershipLink" type="url" placeholder="https://...">
+              </div>
+              <div class="contact-field contact-field-full">
+                <label for="contact-partnership-description">Ceritakan konsep kerja sama</label>
+                <textarea id="contact-partnership-description" name="partnershipDescription" rows="3" placeholder="Tuliskan ide, tujuan, manfaat, dan kebutuhan kolaborasi..."></textarea>
+              </div>
+            </div>
+          </section>
+          <section class="contact-topic-panel contact-field-full" data-contact-topic-panel="Acara Khusus" aria-label="Detail acara khusus" hidden>
+            <div class="contact-topic-panel-heading">
+              <span aria-hidden="true">🎉</span>
+              <div><h4>Wujudkan acara spesialmu</h4><p>Bagikan rencana awal agar kami bisa membantu menyiapkan tempat dan suasana.</p></div>
+            </div>
+            <div class="contact-topic-panel-fields">
+              <div class="contact-field">
+                <label for="contact-event-date">Tanggal acara</label>
+                <input id="contact-event-date" name="eventDate" type="date">
+              </div>
+              <div class="contact-field">
+                <label for="contact-event-type">Jenis acara</label>
+                <select id="contact-event-type" name="eventType">
+                  <option value="" selected>Pilih jenis acara (opsional)</option>
+                  <option value="Ulang tahun">Ulang tahun</option>
+                  <option value="Pertemuan komunitas">Pertemuan komunitas</option>
+                  <option value="Gathering">Gathering</option>
+                  <option value="Acara keluarga">Acara keluarga</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+              </div>
+              <div class="contact-field">
+                <label for="contact-event-guests">Perkiraan jumlah tamu</label>
+                <input id="contact-event-guests" name="eventGuests" type="number" min="1" max="100" placeholder="Contoh: 15">
+              </div>
+              <div class="contact-field">
+                <label for="contact-event-setup">Kebutuhan tempat</label>
+                <select id="contact-event-setup" name="eventSetup">
+                  <option value="" selected>Pilih kebutuhan (opsional)</option>
+                  <option value="Area indoor">Area indoor</option>
+                  <option value="Area outdoor">Area outdoor</option>
+                  <option value="Dekorasi sederhana">Dekorasi sederhana</option>
+                  <option value="Belum ditentukan">Belum ditentukan</option>
+                </select>
+              </div>
+            </div>
+          </section>
+          <fieldset class="contact-product-selector contact-field-full" data-contact-menu-selector hidden>
             <legend>Menu terkait <span>(bisa pilih lebih dari satu)</span></legend>
-            <p class="contact-product-help">Pilih menu yang ingin kamu sampaikan. Foto dan nama mengikuti katalog.</p>
+            <p class="contact-product-help">Pilih menu yang ingin kamu tanyakan atau masukkan ke pesanan.</p>
             <div class="contact-product-toolbar">
               <div class="contact-product-filters" role="group" aria-label="Filter kategori menu">
                 <button class="is-active" type="button" data-contact-menu-filter="all" aria-pressed="true">Semua</button>
@@ -231,11 +483,6 @@
           <div class="contact-field contact-field-full">
             <label for="contact-message">Pesan untuk tim Kopi Kita</label>
             <textarea id="contact-message" name="message" rows="5" placeholder="Tuliskan pesan dan kebutuhanmu..." required></textarea>
-          </div>
-          <div class="contact-field contact-field-full contact-upload-field">
-            <label for="contact-photo">Foto pendukung <span>(opsional)</span></label>
-            <input id="contact-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
-            <p class="contact-file-note">Jika memilih foto, lampirkan secara manual di WhatsApp setelah pesan terbuka. Maksimal 1 foto.</p>
           </div>
           <button class="button button-dark contact-submit" type="submit">Lanjutkan ke WhatsApp</button>
           <p class="contact-privacy-note contact-field-full">Pesan baru terkirim setelah kamu menekan tombol kirim di WhatsApp.</p>
